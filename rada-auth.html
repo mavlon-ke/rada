@@ -401,6 +401,10 @@ body::after{content:'';position:fixed;top:-200px;left:50%;transform:translateX(-
       </div>
     </div>
 
+    <!-- Cloudflare Turnstile bot check: invisible for almost everyone; a small box appears here only if a visitor has to be asked. -->
+    <div id="rcTsHint" role="status" aria-live="polite" style="display:none;text-align:center;font-size:0.8rem;color:var(--text-dim);margin-top:10px;">Please tick the box below to confirm you are human.</div>
+    <div id="rcTurnstile" style="display:flex;justify-content:center;"></div>
+
     <!-- FOOTER -->
     <div class="auth-footer">
       <span>CheckRada · Kenya's 1st Forecasting Platform</span><br>
@@ -480,13 +484,7 @@ function sendOTP() {
   // registered + the user's first name, enabling enumeration and targeted phishing.
   // The OTP-verify response tells us if this is a returning user (user.name set)
   // so a personalised greeting can be shown after identity is actually established.
-  fetch(API_BASE + '/api/auth/otp/request', {
-    method:  'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body:    JSON.stringify({ phone: currentFullPhone }),
-  })
-    .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
-    .then(function(res) {
+  rcTsRequest(currentFullPhone, function(res) {
       btn.textContent = 'Send OTP →';
       btn.disabled = false;
 
@@ -501,13 +499,12 @@ function sendOTP() {
 
       document.getElementById('otpSentTo').textContent = 'WhatsApp code sent to +' + currentFullPhone + '.';
       document.getElementById('otp1').focus();
-    })
-    .catch(function(e) {
+  }, function(e) {
       btn.textContent = 'Send OTP →';
       btn.disabled = false;
       err.textContent = 'Network error. Please check your connection and try again.';
       err.style.display = 'block';
-    });
+  }, function(msg) { btn.textContent = msg; });
 }
 
 function otpStep(el, prevId, nextId) {
@@ -588,20 +585,28 @@ function verifyOTP() {
 }
 
 function resendOTP() {
+  if (window.rcResendBusy) return;   // a resend is already on its way: ignore extra taps (each extra code would cancel the last one)
   ['otp1','otp2','otp3','otp4','otp5','otp6'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('otp1').focus();
   document.getElementById('otpErr').style.display = 'none';
 
-  fetch(API_BASE + '/api/auth/otp/request', {
-    method:  'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body:    JSON.stringify({ phone: currentFullPhone }),
-  }).then(function(r) { return r.json(); }).then(function(d) {
+  var rcHint = document.querySelector('.otp-hint'), rcHintHtml = rcHint ? rcHint.innerHTML : '', rcHintChanged = false;
+  function rcRestoreHint() { if (rcHint && rcHintChanged) { rcHint.style.color = ''; rcHint.innerHTML = rcHintHtml; rcHintChanged = false; } }
+  window.rcResendBusy = true;
+  var rcBusyGuard = setTimeout(function() { window.rcResendBusy = false; }, 65000);
+  function rcFree() { window.rcResendBusy = false; clearTimeout(rcBusyGuard); }
+  rcTsRequest(currentFullPhone, function(res) {
+    rcFree();
+    var d = res.data;
     if (!d.error) {
       var hint = document.querySelector('.otp-hint');
       if (hint) { hint.style.color = '#16a34a'; hint.textContent = 'New code sent to your WhatsApp.'; setTimeout(function() { hint.style.color = ''; hint.innerHTML = 'Didn\'t receive it? <a onclick="resendOTP()">Resend</a> · <a onclick="goBack(\'step1\',\'step2\')">Change number</a>'; }, 4000); }
-    }
-  }).catch(function() {});
+    } else if (d.code === 'BOT_CHECK') {
+      rcRestoreHint();
+      var oe = document.getElementById('otpErr');
+      if (oe) { oe.textContent = d.error; oe.style.display = 'block'; }
+    } else { rcRestoreHint(); }
+  }, function() { rcFree(); rcRestoreHint(); }, function(msg) { if (rcHint) { rcHintChanged = true; rcHint.style.color = ''; rcHint.textContent = msg; } });
 }
 
 function goBack(showId, hideId) {
@@ -735,6 +740,76 @@ function openGetHelp() {
       window.location.href = 'rada-faq.html';
     });
 }
+</script>
+<script>
+// Cloudflare Turnstile (bot check for requesting a sign-in code). Invisible for almost everyone. If a visitor has to be asked, a
+// short message and the box appear and the page scrolls to them. If the check cannot run (blocked, offline, unsupported browser)
+// sign-in still works and the server decides what a missing token means. The server alone enforces; nothing here can skip it.
+(function () {
+  var SITE_KEY = '0x4AAAAAAGcLRZbZJciQMV6e';   // public by design; the secret key lives only on the server
+  var ts = window.rcTs = { token: null, id: null, state: 'loading', interactive: false };
+  function showHint(on) { var h = document.getElementById('rcTsHint'); if (h) h.style.display = on ? 'block' : 'none'; }
+  function render() {
+    try {
+      ts.id = window.turnstile.render('#rcTurnstile', {
+        sitekey: SITE_KEY,
+        appearance: 'interaction-only',
+        theme: 'light',   // your sign-in page is light-only: never show a dark box on it
+        callback: function (t) { ts.token = t; ts.state = 'ready'; ts.interactive = false; showHint(false); },
+        'error-callback': function () { ts.token = null; ts.state = 'failed'; ts.interactive = false; showHint(false); },
+        'unsupported-callback': function () { ts.token = null; ts.state = 'failed'; },
+        'expired-callback': function () { ts.token = null; },
+        'timeout-callback': function () { ts.token = null; },
+        'before-interactive-callback': function () {
+          ts.interactive = true; showHint(true);
+          try { document.getElementById('rcTurnstile').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        },
+        'after-interactive-callback': function () { showHint(false); }
+      });
+    } catch (e) { ts.state = 'failed'; }
+  }
+  var s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  s.async = true; s.defer = true; s.onload = render; s.onerror = function () { ts.state = 'failed'; };
+  document.head.appendChild(s);
+  // Runs go() when a fresh token is ready. Waits at most maxMs (10 s by default; up to 60 s while the visitor is being asked a
+  // question), and not at all if the check could not load. onWait is called once if a wait is needed.
+  window.rcTsReady = function (go, maxMs, onWait) {
+    if (ts.token || ts.state === 'failed') return go();
+    if (onWait) { try { onWait(); } catch (e) {} }
+    var waited = 0, iv = setInterval(function () {
+      waited += 150;
+      if (ts.token || ts.state === 'failed' || waited >= (ts.interactive ? 60000 : (maxMs || 10000))) { clearInterval(iv); go(); }
+    }, 150);
+  };
+  window.rcTsBody = function (phone) { var b = { phone: phone }; if (ts.token) b.turnstileToken = ts.token; return b; };
+  // A token works once: after every request ask for a fresh one.
+  window.rcTsDone = function () { ts.token = null; try { if (window.turnstile && ts.id !== null) window.turnstile.reset(ts.id); } catch (e) {} };
+  // Sends the code request. If the server refuses the bot check (a slow phone whose token was not ready), waits up to 20 s for a
+  // fresh token and tries ONCE more before the visitor ever sees an error. onStatus(text) lets the caller show progress.
+  window.rcTsRequest = function (phone, onDone, onFail, onStatus) {
+    function attempt(isRetry) {
+      window.rcTsReady(function () {
+        fetch(API_BASE + '/api/auth/otp/request', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify(window.rcTsBody(phone)),
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            window.rcTsDone();
+            if (!res.ok && res.data && res.data.code === 'BOT_CHECK' && !isRetry) {
+              if (onStatus) { try { onStatus("Verifying you're human…"); } catch (e) {} }
+              return attempt(true);
+            }
+            onDone(res);
+          })
+          .catch(function (e) { window.rcTsDone(); onFail(e); });
+      }, isRetry ? 20000 : 10000, (onStatus && !isRetry) ? function () { onStatus('Verifying…'); } : null);
+    }
+    attempt(false);
+  };
+})();
 </script>
 </body>
 </html>
