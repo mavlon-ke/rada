@@ -1180,8 +1180,6 @@ function sendStkPush() {
   btn.textContent = '⏳ Sending to your phone...';
   btn.disabled = true;
 
-  var userPhone = (radaUser && radaUser.phone) ? String(radaUser.phone) : '';
-
   // 30s safety timeout — re-enables button if server doesn't respond
   var stkTimeout = setTimeout(function() {
     btn.textContent = '📲 Send STK Push to Phone';
@@ -1191,7 +1189,7 @@ function sendStkPush() {
 
   userFetch('/api/payments/deposit', {
     method: 'POST',
-    body: JSON.stringify({ amountKes: amount, phone: userPhone, method: 'mpesa' }),
+    body: JSON.stringify({ amountKes: amount, method: 'mpesa' }),   // the prompt always goes to the account's own number
   })
   .then(function(r) {
     var ok = r.ok, status = r.status;

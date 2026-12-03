@@ -2132,10 +2132,9 @@ function submitForecast() {
     .then(function(profileData) {
       var baseBalance = Number((profileData.user && profileData.user.balanceKes) || 0);
 
-      var userPhone = (radaUser && radaUser.phone) ? String(radaUser.phone) : '';
       return userFetch('/api/payments/deposit', {
         method: 'POST',
-        body: JSON.stringify({ amountKes: mpesaPays, phone: userPhone, method: 'mpesa' }),
+        body: JSON.stringify({ amountKes: mpesaPays, method: 'mpesa' }),   // the prompt always goes to the account's own number
       })
       .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d, baseBalance: baseBalance }; }); });
     })
