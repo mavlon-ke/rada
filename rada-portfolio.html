@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="rc-frame-guard">/* Clickjacking guard: this page is never meant to be shown inside another page. If it is, hide it completely. */try{if(window.top!==window.self){document.documentElement.style.display="none";}}catch(e){document.documentElement.style.display="none";}</script>
 <script>
 /* ── Auth Guard — redirect immediately if not logged in ── */
 (function() {
@@ -11,12 +12,20 @@
   }
 })();
 </script>
+<script id="pf-bfcache-guard">
+window.addEventListener('pageshow', function (e) {
+  if (!e.persisted) return;                     // only when Back/Forward restores this page from the browser's cache
+  var u = null; try { u = JSON.parse(localStorage.getItem('rada_user') || 'null'); } catch (x) {}
+  if (!u) { document.documentElement.style.visibility = 'hidden'; window.location.replace('rada-auth.html'); return; }
+  if (window.PFUI && PFUI.refreshAll) PFUI.refreshAll();  // still signed in: bring everything up to date
+});
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- ═══ SEO META TAGS ═══ -->
   <meta name="description" content="Track your CheckRada forecast positions, winnings and accuracy score. Your personal performance dashboard on Africa's first crowd intelligence platform.">
   <meta name="keywords" content="prediction markets Kenya, forecasting platform Kenya, Kenya crowd intelligence, National Sentiment Index Kenya, Africa first prediction market, M-Pesa forecasting, crowd forecasting Kenya, Kenya political risk data">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://checkrada.co.ke/rada-portfolio.html">
 
   <!-- Open Graph -->
@@ -984,6 +993,244 @@ nav a.active { color: #8b5cf6 !important; background: rgba(109,40,217,0.12) !imp
   body { padding-top: 100px !important; }
 }
 
+/* ── ported word for word from the old Dashboard: windows, forms, referee and dispute styling ── */
+.btn-logout{padding:6px 14px;border-radius:6px;font-size:0.78rem;font-weight:600;border:1px solid var(--border);background:transparent;color:var(--text-mid);cursor:pointer;font-family:var(--font);}
+.btn-wallet{padding:10px;border-radius:10px;font-size:0.78rem;font-weight:700;cursor:pointer;border:none;font-family:var(--font);transition:all 0.15s;}
+.btn-deposit{background:var(--ke-green);color:#fff;}
+.btn-deposit:hover{background:var(--ke-green-bright);}
+.btn-withdraw{background:var(--bg3);color:var(--text-mid);border:1px solid var(--border);}
+.btn-withdraw:hover{border-color:var(--ke-green);color:var(--ke-green);}
+.ref-requests{background:var(--bg2);border:1px solid rgba(167,139,250,0.2);border-radius:14px;padding:16px;}
+.rr-title{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6d28d9;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.rr-badge{background:var(--purple);color:#000;border-radius:4px;font-size:0.62rem;font-weight:700;padding:1px 6px;}
+.ref-item{background:var(--bg3);border:1px solid rgba(167,139,250,0.15);border-radius:10px;padding:12px;margin-bottom:8px;}
+.ri-from{font-size:0.68rem;color:var(--text-dim);margin-bottom:3px;}
+.ri-q{font-size:0.8rem;font-weight:600;margin-bottom:8px;line-height:1.35;}
+.ri-btns{display:flex;gap:6px;}
+.btn-ref-accept{flex:1;padding:6px;background:var(--ke-green-glow);color:var(--ke-green);border:1px solid rgba(109,40,217,0.14);border-radius:7px;font-size:0.72rem;font-weight:700;cursor:pointer;font-family:var(--font);}
+.btn-ref-accept:hover{background:var(--ke-green);color:#fff;}
+.btn-ref-decline{flex:1;padding:6px;background:var(--ke-red-dim);color:var(--ke-red);border:1px solid rgba(206,17,38,0.15);border-radius:7px;font-size:0.72rem;font-weight:700;cursor:pointer;font-family:var(--font);}
+.dispute-banner{background:linear-gradient(90deg,rgba(244,185,66,0.08),transparent);border:1px solid rgba(244,185,66,0.2);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.db-icon{font-size:1.4rem;flex-shrink:0;}
+.db-label{font-size:0.72rem;font-weight:700;color:var(--gold);margin-bottom:2px;}
+.db-body{font-size:0.75rem;color:var(--text-mid);line-height:1.45;flex:1;}
+.db-countdown{font-family:var(--mono);font-size:1.1rem;font-weight:700;color:var(--gold);flex-shrink:0;text-align:center;}
+.db-countdown-sub{font-size:0.6rem;color:var(--text-dim);text-align:center;}
+.btn-sm{padding:7px 14px;border-radius:8px;font-size:0.75rem;font-weight:700;cursor:pointer;border:none;font-family:var(--font);transition:all 0.15s;}
+.btn-green{background:var(--ke-green-glow);color:var(--ke-green);border:1px solid rgba(109,40,217,0.14);}
+.btn-green:hover{background:var(--ke-green);color:#fff;}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--bg2);border:1px solid var(--border-bright);border-radius:20px 20px 0 0;width:100%;max-width:560px;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);overflow:hidden;max-height:90vh;display:flex;flex-direction:column;}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-handle{width:40px;height:4px;border-radius:2px;background:var(--border-bright);margin:12px auto 0;flex-shrink:0;cursor:pointer;}
+.modal-head{padding:16px 20px 12px;border-bottom:1px solid rgba(109,40,217,0.12);flex-shrink:0;}
+.modal-title{font-weight:700;font-size:1rem;color:#6d28d9;}
+.modal-sub{font-size:0.75rem;color:var(--text-mid);margin-top:3px;}
+.modal-body{padding:20px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 80px);overflow-y:auto;flex:1;}
+.mf-label{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-dim);margin-bottom:6px;display:block;}
+.mf-input,.mf-select,.mf-textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-family:var(--font);font-size:0.85rem;outline:none;transition:border-color 0.2s;margin-bottom:16px;}
+.mf-input:focus,.mf-select:focus,.mf-textarea:focus{border-color:rgba(244,185,66,0.5);}
+.mf-input::placeholder,.mf-textarea::placeholder{color:var(--text-dim);}
+.mf-textarea{resize:vertical;min-height:80px;}
+.reward-note{background:rgba(109,40,217,0.06);border:1px solid rgba(109,40,217,0.18);border-radius:10px;padding:12px 14px;font-size:0.78rem;color:var(--gold);line-height:1.55;margin-bottom:16px;}
+.btn-submit{width:100%;padding:13px;background:var(--gold);color:#000;font-weight:700;font-size:0.88rem;border-radius:12px;border:none;cursor:pointer;font-family:var(--font);transition:all 0.2s;}
+.btn-submit:hover{background:#ffd060;}
+.char-count{font-size:0.65rem;color:var(--text-dim);text-align:right;margin-top:-12px;margin-bottom:12px;}
+.deposit-steps{display:flex;flex-direction:column;gap:3px;margin-bottom:16px;}
+.ds-step{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;background:var(--bg3);}
+.ds-num{width:22px;height:22px;border-radius:50%;background:var(--ke-green);color:#fff;font-size:0.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono);}
+.ds-text{font-size:0.78rem;color:var(--text-mid);}
+.ds-text strong{color:var(--text);}
+.amount-presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.amount-preset{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:0.75rem;font-weight:700;cursor:pointer;color:var(--text-mid);font-family:var(--mono);transition:all 0.15s;}
+.amount-preset:hover,.amount-preset.active{background:var(--ke-green-glow);color:var(--ke-green);border-color:rgba(109,40,217,0.22);}
+.btn-mpesa{width:100%;padding:14px;background:var(--ke-green);color:#fff;font-weight:700;font-size:0.9rem;border-radius:12px;border:none;cursor:pointer;font-family:var(--font);transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-mpesa:hover{background:var(--ke-green-bright);}
+/* ── Merged Portfolio page (pf-) ─────────────────────────────────────────────────────────────── */
+.pf{--pf-green:#047857;--pf-gold:#fbbf24;--pf-gold-ink:#451a03;--pf-sticky:100px;
+  /* readable on every background this page uses (each at least 4.5:1); applies inside this page only */
+  --text-dim:#665b8a;--gold:#8f5400;--blue:#1d4ed8;position:relative;z-index:1;max-width:100%;margin:0 auto;padding:12px 14px 120px;font-family:var(--font);color:var(--text)}
+@media (min-width:768px){.pf{--pf-sticky:64px}}
+.pf *{box-sizing:border-box}
+.pf button,.pf select,.pf input,.pf textarea{font-family:inherit}
+.pf button{cursor:pointer}
+.pf :focus-visible{outline:3px solid rgba(109,40,217,.45);outline-offset:2px;border-radius:8px}
+.pf .pf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pf-grid{display:block}
+.pf-pos{color:var(--pf-green)}.pf-neg{color:var(--ke-red)}.pf-pur{color:var(--primary)}.pf-goldt{color:var(--gold)}
+
+/* wallet */
+.pf-wallet{background:linear-gradient(160deg,#ede9fe,#f6f3ff);border:1px solid var(--border-bright);border-radius:20px;padding:16px 16px 12px}
+.pf-wl{font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:.8px;text-transform:uppercase}
+.pf-wv{font-size:38px;font-weight:800;margin-top:2px;letter-spacing:-1px;line-height:1.15}
+.pf-ws{font-size:12px;color:var(--text-dim);margin-top:0}
+.pf-credits{margin-top:8px;font-size:12px;color:var(--text-mid);background:rgba(255,255,255,.7);border:1px dashed var(--border-bright);border-radius:10px;padding:6px 10px}
+.pf-credits b{color:var(--primary)}
+.pf-btns{display:flex;gap:10px;margin-top:12px}
+.pf-btn{flex:1;min-height:46px;border-radius:13px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;border:0}
+.pf-b1{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(109,40,217,.3)}
+.pf-b1:hover{background:var(--primary-bright)}
+.pf-b2{background:#fff;color:var(--primary);border:1px solid var(--border-bright)}
+.pf-nm{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--text-dim)}
+.pf-nm b{color:var(--text);font-weight:600}
+.pf-link{background:none;border:0;color:var(--primary);font-weight:700;font-size:12.5px;padding:8px 4px;min-height:36px;white-space:nowrap}
+.pf-nmedit{margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.pf-nmedit label{font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:.6px}
+.pf-input{width:100%;margin-top:6px;height:44px;border:1.5px solid var(--primary);border-radius:12px;background:#fff;padding:0 12px;font-size:16px;color:var(--text);box-shadow:0 0 0 3px rgba(109,40,217,.10)}
+.pf-nbtn{display:flex;gap:8px;margin-top:10px}
+.pf-nbtn button{min-height:40px;border-radius:11px;font-weight:700;font-size:13px;padding:0 16px;border:1px solid var(--border-bright);background:#fff;color:var(--primary)}
+.pf-nbtn .pf-save{background:var(--primary);color:#fff;border-color:var(--primary);flex:1}
+.pf-hint{font-size:11px;color:var(--text-dim);margin-top:8px}
+.pf-msg{margin-top:8px;font-size:12px;display:none}
+
+/* tiles */
+.pf-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.pf-tiles.pf-tiles-2{grid-template-columns:1fr 1fr}
+.pf-tile{background:#fff;border:1px solid var(--border);border-radius:13px;padding:9px 8px;min-width:0}
+.pf-tl{font-size:10px;font-weight:700;color:var(--text-dim);letter-spacing:.4px;min-height:25px;line-height:1.25;text-transform:uppercase}
+.pf-tv{font-size:16px;font-weight:800;margin-top:3px;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-ts{font-size:10px;color:var(--text-dim);margin-top:1px;line-height:1.25}
+
+/* alerts above the tabs */
+.pf-alert{margin-top:12px;display:flex;align-items:center;gap:10px;background:#fff7e6;border:1px solid rgba(201,125,10,.35);border-radius:14px;padding:10px 12px;font-size:13px}
+.pf-alert b{color:var(--gold)}
+.pf-alert .pf-link{margin-left:auto}
+.pf .dispute-banner{margin-top:12px}
+
+/* tabs */
+.pf-tabs{position:sticky;top:var(--pf-sticky);z-index:5;background:var(--bg);margin-top:12px;display:flex;border-bottom:2px solid var(--bg4)}
+.pf-tab{flex:1;text-align:center;padding:12px 2px 11px;font-size:13px;font-weight:600;color:var(--text-dim);background:none;border:0;position:relative;min-height:44px;white-space:nowrap}
+.pf-tab[aria-selected="true"]{color:var(--primary);font-weight:700}
+.pf-tab[aria-selected="true"]:after{content:'';position:absolute;left:14%;right:14%;bottom:-2px;height:3px;border-radius:3px;background:var(--primary)}
+.pf-tab i{font-style:normal;background:var(--ke-red);color:#fff;font-size:9px;border-radius:8px;padding:1px 5px;margin-left:3px;vertical-align:2px}
+.pf-panel{margin-top:12px}
+.pf-panel[hidden]{display:none}
+
+/* chips, controls */
+.pf-chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pf-chips::-webkit-scrollbar{display:none}
+.pf-chip{flex:none;min-height:36px;padding:0 13px;border-radius:18px;background:#fff;border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--text-mid);display:flex;align-items:center;gap:6px}
+.pf-chip u{text-decoration:none;font-size:11px;opacity:.7}
+.pf-chip[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pf-chip.pf-red{background:#fdecee;border-color:#f5b5bd;color:var(--ke-red)}
+.pf-chip.pf-red[aria-pressed="true"]{background:var(--ke-red);color:#fff;border-color:var(--ke-red)}
+.pf-row2{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px;flex-wrap:nowrap}
+.pf-row2 .pf-selwrap{flex:0 1 auto;min-width:0}
+.pf-row2 .pf-sel{width:100%;max-width:230px;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.pf-row2 .pf-gold,.pf-row2 .pf-seg{flex:none;white-space:nowrap}
+.pf-selwrap{position:relative;display:inline-flex;align-items:center}
+.pf-sel{appearance:none;-webkit-appearance:none;height:38px;padding:0 30px 0 12px;border-radius:12px;background:#fff;border:1px solid var(--border-bright);font-size:12.5px;font-weight:600;color:var(--text-mid)}
+.pf-selwrap:after{content:'\25BE';position:absolute;right:11px;pointer-events:none;color:var(--text-mid);font-size:12px}
+.pf-gold{min-height:38px;padding:0 13px;border-radius:12px;background:var(--pf-gold);color:var(--pf-gold-ink);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;border:0;text-decoration:none}
+.pf-gold:hover{filter:brightness(.97)}
+.pf-seg{display:inline-flex;background:var(--bg3);border-radius:11px;padding:3px}
+.pf-seg button{min-height:32px;padding:0 11px;border-radius:8px;font-size:12px;font-weight:700;color:var(--text-dim);background:none;border:0}
+.pf-seg button[aria-pressed="true"]{background:#fff;color:var(--primary);box-shadow:0 1px 3px rgba(109,40,217,.18)}
+.pf-sum{margin-top:10px;background:#fff;border:1px solid var(--border);border-radius:13px;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--text-dim)}
+.pf-sum b{display:block;font-size:14px;margin-top:1px;color:var(--text)}
+.pf-sum b.pf-pos{color:var(--pf-green)}.pf-sum b.pf-neg{color:var(--ke-red)}
+.pf-list{margin-top:10px;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.pf-empty{padding:28px 18px;text-align:center;color:var(--text-dim);font-size:13px}
+.pf-empty a{color:var(--primary);font-weight:700}
+.pf-more{display:block;width:100%;min-height:46px;margin-top:10px;border-radius:13px;background:#fff;border:1px solid var(--border-bright);color:var(--primary);font-weight:700;font-size:13px}
+.pf-skel{height:66px;margin:10px 14px;border-radius:12px;background:linear-gradient(90deg,#f0edff 25%,#f8f6ff 37%,#f0edff 63%);background-size:400% 100%;animation:pfsk 1.3s ease infinite}
+@keyframes pfsk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+@media (prefers-reduced-motion:reduce){.pf-skel{animation:none}}
+
+/* forecasts */
+.pf-fr{padding:12px 14px;border-bottom:1px solid var(--bg3)}
+.pf-fr:last-child{border:0}
+.pf-fq{font-size:14.5px;font-weight:600;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.pf-fm{font-size:10.5px;color:var(--text-dim);margin-top:3px;letter-spacing:.3px;font-weight:600;text-transform:uppercase}
+.pf-fb{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--text-dim);flex-wrap:wrap}
+.pf-fb b{color:var(--text);font-weight:700}
+.pf-side{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:7px}
+.pf-yes{background:#ede9fe;color:var(--primary)}.pf-no{background:#fdecee;color:var(--ke-red)}
+.pf-st{margin-left:auto;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;white-space:nowrap}
+.pf-st-a{background:#e8f0ff;color:var(--blue)}.pf-st-w{background:#ede9fe;color:var(--primary)}.pf-st-l{background:#fdecee;color:var(--ke-red)}.pf-st-p{background:#fff4de;color:var(--gold)}.pf-st-v{background:#f1f1f4;color:#6b6b80}
+
+/* money */
+.pf-dg{padding:9px 14px;font-size:11px;font-weight:800;color:var(--text-dim);letter-spacing:.7px;background:var(--bg);border-bottom:1px solid var(--bg3);text-transform:uppercase}
+.pf-tx{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:1px solid var(--bg3);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;color:inherit;min-height:60px}
+.pf-tx:last-child{border-bottom:0}
+.pf-ico{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--bg3)}
+.pf-ico.in{background:#e7f8f1}.pf-ico.out{background:#fdecee}.pf-ico.cr{background:#fff4de}
+.pf-tb{flex:1;min-width:0}
+.pf-tt{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-tsb{font-size:11px;color:var(--text-dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-ta{font-size:14.5px;font-weight:800;white-space:nowrap;text-align:right}
+.pf-ta small{display:block;font-size:10px;color:var(--text-dim);font-weight:500;margin-top:1px}
+.pf-ta.cr{color:var(--gold)}
+.pf-det{background:var(--bg);border-bottom:1px solid var(--bg3);padding:6px 14px 12px 63px}
+.pf-det div{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--text-dim);padding:4px 0}
+.pf-det b{color:var(--text);font-weight:600;text-align:right;word-break:break-all}
+
+/* challenges */
+.pf-cc{padding:14px;border-bottom:1px solid var(--bg3)}
+.pf-cc:last-child{border:0}
+.pf-cc.pf-done{background:#fcfbff}
+.pf-cct{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pf-ccq{font-size:15px;font-weight:700;line-height:1.25;word-break:break-word}
+.pf-ccr{text-align:right;font-size:13px;font-weight:800;white-space:nowrap}
+.pf-ccr small{display:block;font-size:11px;font-weight:600;color:var(--text-dim)}
+.pf-pills{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.pf-pill{font-size:11.5px;font-weight:600;color:var(--text-mid);background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:12px}
+.pf-pill.a{background:#ede9fe;color:var(--primary)}.pf-pill.g{background:#fff4de;color:var(--gold);border-color:rgba(201,125,10,.3)}
+.pf-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pf-act{font-size:12.5px;font-weight:700;color:var(--primary);background:var(--bg3);border:1px solid var(--border);padding:0 13px;border-radius:11px;min-height:38px;display:inline-flex;align-items:center;text-decoration:none}
+.pf-act.pf-green{background:var(--pf-green);color:#fff;border-color:var(--pf-green)}
+.pf .ref-item{margin:0;border-radius:0;border-left:0;border-right:0}
+
+/* performance */
+.pf-card{margin-top:12px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px}
+.pf-card:first-child{margin-top:0}
+.pf-card h4{font-size:15px;font-weight:700}
+.pf-card p{font-size:11.5px;color:var(--text-dim);margin-top:1px}
+.pf-chead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pf-leg{display:flex;gap:14px;font-size:11px;color:var(--text-dim);margin-top:8px;flex-wrap:wrap}
+.pf-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pf-sg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.pf-sb{background:var(--bg3);border:1px solid var(--border);border-radius:13px;padding:11px 12px}
+.pf-sb .l{font-size:10px;font-weight:700;color:var(--text-dim);letter-spacing:.6px;text-transform:uppercase}
+.pf-sb .v{font-size:19px;font-weight:800;margin-top:3px}
+.pf-sb .s{font-size:10.5px;color:var(--text-dim);margin-top:1px}
+.pf-ring{display:flex;gap:16px;align-items:center;margin-top:12px;background:var(--bg3);border:1px solid var(--border);border-radius:13px;padding:14px}
+.pf-bar{height:8px;border-radius:4px;background:#e5e0ff;margin-top:5px;overflow:hidden}.pf-bar i{display:block;height:100%}
+.pf-barrow{display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim)}.pf-barrow b{color:var(--text)}
+
+/* money footnote */
+.pf-note{margin:12px 4px 0;font-size:12px;line-height:1.45;color:var(--text-dim)}
+.pf-note .pf-link{display:inline;min-height:0;padding:0 2px;font-size:12px;text-decoration:underline}
+/* signed-out */
+.pf-signedout{margin-top:30px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:30px 20px;text-align:center}
+.pf-signedout h2{font-size:20px;font-weight:800}
+.pf-signedout p{color:var(--text-dim);font-size:13px;margin:8px 0 16px}
+
+/* smallest phones (320-340 px): a little less padding so every sort option and button label fits in full */
+@media (max-width:340px){.pf-sel{padding:0 22px 0 9px;font-size:12px}.pf-selwrap:after{right:8px}.pf-gold{padding:0 10px;font-size:12px}.pf-row2{gap:6px}}
+/* tablet */
+@media (min-width:700px){
+  .pf{max-width:780px;padding:22px 22px 120px}
+  .pf-wv{font-size:44px}
+  .pf-tv{font-size:19px}.pf-tl{font-size:10px}.pf-ts{font-size:10.5px}
+  .pf-tab{font-size:14.5px}
+  .pf-fq{font-size:15.5px}
+}
+/* desktop: wallet on the left, activity on the right */
+@media (min-width:1100px){
+  .pf{max-width:1180px;padding:28px 28px 80px}
+  .pf-grid{display:grid;grid-template-columns:350px minmax(0,1fr);gap:24px;align-items:start}
+  .pf-col-left{position:sticky;top:calc(var(--pf-sticky) + 14px)}
+  .pf-tiles{grid-template-columns:1fr 1fr}
+  .pf-tl{min-height:0}
+  .pf-main>.pf-alert:first-child{margin-top:0}
+  .pf-tabs{margin-top:0}
+}
+/* closed windows: invisible AND out of the keyboard / screen-reader order (they were only transparent, so Tab reached hidden Deposit / Withdraw buttons). The fade-out is kept: visibility switches only after the 0.25 s fade. */
+body .modal-overlay{visibility:hidden;transition:opacity 0.25s,visibility 0s linear 0.25s}
+body .modal-overlay.open{visibility:visible;transition:opacity 0.25s,visibility 0s}
+
 </style>
 <!-- Google Analytics GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C7QXV6BHCN"></script>
@@ -1097,681 +1344,1219 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
 <!-- CAROUSEL -->
 <div id="promoCarouselWrap" class="promo-carousel-wrap"><div class="promo-track" id="promoTrack"></div><div class="promo-dots" id="promoDots"></div></div>
 
-<div class="page">
+<!-- ═══ MERGED PORTFOLIO (replaces the old Portfolio overview and the Dashboard) ═══ -->
+<div class="pf" id="pfRoot">
+  <div id="pfLive" class="pf-sr" role="status" aria-live="polite"></div>
+  <h1 class="pf-sr" id="pfTitle">My Portfolio</h1>
 
-  <!-- PAGE HEADER -->
-  <div class="page-header">
-    <div class="page-header-left">
-      <div class="page-eyebrow">My Account</div>
-      <h1 class="page-title">Portfolio <span>Overview</span></h1>
-      <p class="page-subtitle">Updated live · Last trade 2h ago</p>
-    </div>
-    <div class="header-actions">
-      <button class="btn btn-ghost" onclick="togglePeriod(this)">7D</button>
-      <button class="btn btn-ghost active-period" onclick="togglePeriod(this)">30D</button>
-      <button class="btn btn-ghost" onclick="togglePeriod(this)">All</button>
-    </div>
+  <div id="pfSignedOut" class="pf-signedout" style="display:none">
+    <h2>Sign in to see your portfolio</h2>
+    <p>Your wallet, forecasts, challenges and money history are all here once you are signed in.</p>
+    <button class="pf-btn pf-b1" style="max-width:280px;margin:0 auto" onclick="window.location.href='rada-auth.html'">Sign in or create an account</button>
   </div>
 
-  <!-- OVERVIEW CARDS -->
-  <div class="overview-grid">
-    <div class="ov-card green-tint" style="animation-delay:0s">
-      <div class="ov-icon">💰</div>
-      <div class="ov-label"><div class="ov-label-dot"></div>Wallet Balance</div>
-      <div class="ov-value" id="walletVal">KES —</div>
-      <div class="ov-change neutral">Available to trade</div>
-    </div>
-    <div class="ov-card" style="animation-delay:0.07s">
-      <div class="ov-icon">📊</div>
-      <div class="ov-label"><div class="ov-label-dot"></div>Open Positions</div>
-      <div class="ov-value" id="ovOpenValue">—</div>
-      <div class="ov-change neutral" id="ovOpenCount">Loading...</div>
-    </div>
-    <div class="ov-card green-tint" style="animation-delay:0.14s">
-      <div class="ov-icon">📈</div>
-      <div class="ov-label"><div class="ov-label-dot"></div>Total P&amp;L</div>
-      <div class="ov-value" style="color:var(--green)" id="ovPnl">—</div>
-      <div class="ov-change up" id="ovPnlSub">Loading...</div>
-    </div>
-    <div class="ov-card gold-tint" style="animation-delay:0.21s">
-      <div class="ov-icon">🏆</div>
-      <div class="ov-label"><div class="ov-label-dot"></div>Win Rate</div>
-      <div class="ov-value" style="color:var(--gold)" id="ovWinRate">—</div>
-      <div class="ov-change up" id="ovWinDetail">Loading...</div>
-    </div>
-  </div>
-
-  <!-- MAIN GRID: Chart + Positions -->
-  <div class="main-grid">
-
-    <!-- P&L CHART -->
-    <div class="chart-card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Portfolio Value</div>
-          <div class="card-sub">KES value over time</div>
+  <div id="pfApp" class="pf-grid">
+    <div class="pf-col-left">
+      <section class="pf-wallet" aria-label="Wallet">
+        <div class="pf-wl">Wallet balance</div>
+        <div class="pf-wv" id="walletBalance">KES —</div>
+        <div class="pf-ws">Cash you can forecast with or withdraw</div>
+        <div class="pf-credits" id="pfCreditsLine" style="display:none"><b id="pfCreditsVal">KES 0</b> Reward Credits &middot; can't be withdrawn</div>
+        <div class="pf-btns">
+          <button class="pf-btn pf-b1" id="pfDepositBtn" onclick="openModal('depositModal')">&#65291; Deposit</button>
+          <button class="pf-btn pf-b2" id="pfWithdrawBtn" onclick="openModal('withdrawModal')">&#8595; Withdraw</button>
         </div>
-        <div class="chart-tabs">
-          <button class="chart-tab" onclick="switchChartPeriod(this,'7d')">7D</button>
-          <button class="chart-tab active" onclick="switchChartPeriod(this,'30d')">30D</button>
-          <button class="chart-tab" onclick="switchChartPeriod(this,'all')">All</button>
+        <div class="pf-nm" id="pfNameRow">
+          <span>Leaderboard name: <b id="nameCurrentVal">&mdash;</b></span>
+          <button class="pf-link" id="pfNameEditBtn" data-act="nameedit" type="button">&#9998; Set a name</button>
         </div>
-      </div>
-      <div class="chart-legend">
-        <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Portfolio Value</div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--surface3);border:1px solid var(--border)"></div>Deposited</div>
-      </div>
-      <div class="chart-wrap">
-        <canvas id="pnlChart" height="220"></canvas>
-      </div>
-    </div>
-
-    <!-- OPEN POSITIONS -->
-    <div class="positions-card">
-      <div class="card-header" style="padding-bottom:16px">
-        <div>
-          <div class="card-title">Open Positions</div>
-          <div class="card-sub">5 active markets</div>
-        </div>
-        <span style="font-family:'Archivo',sans-serif;font-size:0.72rem;color:var(--green);background:var(--green-glow);border:1px solid rgba(109,40,217,0.14);padding:3px 8px;border-radius:6px">LIVE</span>
-      </div>
-      <div class="positions-list" id="positionsList"></div>
-    </div>
-
-  </div>
-
-  <!-- BOTTOM GRID: Stats + Transactions -->
-  <div class="bottom-grid">
-
-    <!-- STATS -->
-    <div class="stats-card">
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <div class="card-title">Trading Stats</div>
-        <div style="font-size:0.72rem;color:var(--text-dim)">All time</div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-box-label">Total Traded</div>
-          <div class="stat-box-val" id="statTotalVol">—</div>
-          <div class="stat-box-sub" id="statTotalTrades">Loading...</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-box-label">Best Trade</div>
-          <div class="stat-box-val green" id="statBestTrade">—</div>
-          <div class="stat-box-sub" id="statBestSub">—</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-box-label">Total Wins</div>
-          <div class="stat-box-val" id="statWins">—</div>
-          <div class="stat-box-sub" id="statWinsSub">Resolved markets</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-box-label">Total Losses</div>
-          <div class="stat-box-val red" id="statLosses">—</div>
-          <div class="stat-box-sub" id="statLossesSub">Resolved markets</div>
-        </div>
-
-        <div class="stat-box win-rate-box">
-          <div class="ring-wrap">
-            <canvas id="winRing" width="90" height="90"></canvas>
-            <div class="ring-label">
-              <div class="ring-pct" id="ringWinPct">—</div>
-              <div class="ring-sub-label">Win Rate</div>
-            </div>
+        <div class="pf-nmedit" id="pfNameEdit" style="display:none">
+          <label for="displayNameInput">LEADERBOARD NAME</label>
+          <input class="pf-input" type="text" id="displayNameInput" maxlength="80" autocomplete="nickname" placeholder="e.g. Baraka Mwangi (optional)">
+          <div class="pf-nbtn">
+            <button class="pf-save" type="button" data-act="namesave">Save</button>
+            <button type="button" data-act="nameclear" title="Remove name — you will show as a masked phone number">Clear</button>
+            <button type="button" data-act="namecancel">Cancel</button>
           </div>
-          <div class="win-rate-info">
-            <div class="win-rate-title">Resolved Markets</div>
-            <div class="win-bars">
-              <div class="win-bar-row">
-                <span class="win-bar-label" style="color:var(--green)">Won</span>
-                <div class="win-bar-track"><div class="win-bar-fill-green" id="winBarGreen" style="width:0%"></div></div>
-                <span class="win-bar-count" style="color:var(--green)" id="winBarWonCount">0</span>
-              </div>
-              <div class="win-bar-row">
-                <span class="win-bar-label" style="color:var(--red)">Lost</span>
-                <div class="win-bar-track"><div class="win-bar-fill-red" id="winBarRed" style="width:0%"></div></div>
-                <span class="win-bar-count" style="color:var(--red)" id="winBarLostCount">0</span>
-              </div>
-            </div>
-            <div class="badges-row">
-              <div class="badge"><span class="badge-emoji">🔥</span><span class="badge-name">5-Win Streak</span></div>
-              <div class="badge"><span class="badge-emoji">🇰🇪</span><span class="badge-name">Kenya Expert</span></div>
-              <div class="badge"><span class="badge-emoji">📊</span><span class="badge-name">Active Trader</span></div>
-            </div>
-          </div>
+          <div class="pf-hint" id="pfNameHint">Shown on the leaderboard. Leave empty to show your masked number.</div>
         </div>
+        <div class="pf-msg" id="nameMsg" role="status"></div>
+      </section>
+
+      <div class="pf-tiles" aria-label="Summary">
+        <div class="pf-tile"><div class="pf-tl">Active</div><div class="pf-tv pf-pur" id="pfTileActive">&mdash;</div><div class="pf-ts">KES staked</div></div>
+        <div class="pf-tile"><div class="pf-tl">Total Profit</div><div class="pf-tv" id="pfTilePnl">&mdash;</div><div class="pf-ts" id="pfTilePnlSub">KES, from forecasts</div></div>
+        <div class="pf-tile"><div class="pf-tl">Win rate</div><div class="pf-tv pf-goldt" id="pfTileWin">&mdash;</div><div class="pf-ts" id="pfTileWinSub">&nbsp;</div></div>
+        <div class="pf-tile"><div class="pf-tl">Reward Credits</div><div class="pf-tv pf-pur" id="pfTileCredits">&mdash;</div><div class="pf-ts">not withdrawable</div></div>
       </div>
     </div>
 
-    <!-- TRANSACTIONS -->
-    <div class="txn-card">
-      <div class="card-header" style="padding-bottom:16px">
-        <div>
-          <div class="card-title">Transaction History</div>
-          <div class="card-sub">Deposits, trades & payouts</div>
+    <div class="pf-main">
+      <div id="disputeBanners"></div>
+      <div class="pf-alert" id="pfRefAlert" style="display:none"><span>&#9878;&#65039; <b id="pfRefAlertN">0</b> <span id="pfRefAlertTxt">referee requests need your decision</span></span><button class="pf-link" type="button" data-act="judge">Review</button></div>
+
+      <div class="pf-tabs" role="tablist" aria-label="Portfolio sections" id="pfTabs">
+        <button class="pf-tab" role="tab" id="pfTab-forecasts" aria-controls="pfPanel-forecasts" aria-selected="true" data-act="tab" data-v="forecasts" type="button">Forecasts</button>
+        <button class="pf-tab" role="tab" id="pfTab-challenges" aria-controls="pfPanel-challenges" aria-selected="false" tabindex="-1" data-act="tab" data-v="challenges" type="button">Challenges<i id="pfTabBadge" style="display:none">0</i></button>
+        <button class="pf-tab" role="tab" id="pfTab-money" aria-controls="pfPanel-money" aria-selected="false" tabindex="-1" data-act="tab" data-v="money" type="button">Money</button>
+        <button class="pf-tab" role="tab" id="pfTab-performance" aria-controls="pfPanel-performance" aria-selected="false" tabindex="-1" data-act="tab" data-v="performance" type="button">Performance</button>
+      </div>
+
+      <section class="pf-panel" role="tabpanel" id="pfPanel-forecasts" aria-labelledby="pfTab-forecasts">
+        <div class="pf-chips" id="pfFcChips" role="group" aria-label="Filter forecasts"></div>
+        <div class="pf-row2">
+          <span class="pf-selwrap"><label class="pf-sr" for="pfFcSort">Sort forecasts</label><select class="pf-sel" id="pfFcSort" data-act="fcsort"><option value="close">Closing soon</option><option value="new">Newest first</option><option value="stake">Biggest stake</option></select></span>
+          <button class="pf-gold" type="button" onclick="openModal('suggestModal')">&#128161; Suggest a Question</button>
         </div>
-        <button class="btn btn-ghost" style="padding:5px 10px;font-size:0.75rem">Export CSV</button>
-      </div>
-      <div class="txn-list" id="txnList"></div>
-      <div class="view-all">View all transactions →</div>
+        <div class="pf-list" id="pfFcList"><div class="pf-skel"></div><div class="pf-skel"></div><div class="pf-skel"></div></div>
+        <button class="pf-more" id="pfFcMore" type="button" data-act="fcmore" style="display:none">Show more</button>
+      </section>
+
+      <section class="pf-panel" role="tabpanel" id="pfPanel-challenges" aria-labelledby="pfTab-challenges" hidden>
+        <div class="pf-chips" id="pfChChips" role="group" aria-label="Filter challenges"></div>
+        <div class="pf-row2">
+          <span class="pf-selwrap"><label class="pf-sr" for="pfChSort">Sort challenges</label><select class="pf-sel" id="pfChSort" data-act="chsort"><option value="new">Newest first</option><option value="time">Ending soon</option><option value="pool">Biggest pool</option></select></span>
+          <a class="pf-gold" href="rada-friends.html#create">&#129309; New Challenge</a>
+        </div>
+        <div class="pf-list" id="pfChList"><div class="pf-skel"></div><div class="pf-skel"></div></div>
+        <button class="pf-more" id="pfChMore" type="button" data-act="chmore" style="display:none">Show more</button>
+      </section>
+
+      <section class="pf-panel" role="tabpanel" id="pfPanel-money" aria-labelledby="pfTab-money" hidden>
+        <div class="pf-chips" id="pfTxChips" role="group" aria-label="Filter money records"></div>
+        <div class="pf-row2">
+          <div class="pf-seg" id="pfTxPeriod" role="group" aria-label="Period"><button type="button" data-act="txper" data-v="7d" aria-pressed="false">7D</button><button type="button" data-act="txper" data-v="30d" aria-pressed="true">30D</button><button type="button" data-act="txper" data-v="90d" aria-pressed="false">90D</button><button type="button" data-act="txper" data-v="1y" aria-pressed="false">1Y</button></div>
+          <span class="pf-selwrap"><label class="pf-sr" for="pfTxSort">Sort money records</label><select class="pf-sel" id="pfTxSort" data-act="txsort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="large">Largest first</option></select></span>
+        </div>
+        <div class="pf-sum" id="pfTxSum" aria-live="polite"></div>
+        <div class="pf-list" id="pfTxList"><div class="pf-skel"></div><div class="pf-skel"></div><div class="pf-skel"></div></div>
+        <button class="pf-more" id="pfTxMore" type="button" data-act="txmore" style="display:none">Show more</button>
+        <p class="pf-note" id="pfTxNote" style="display:none">Deposits you cancelled or that did not complete are not listed here. Money left your M-Pesa but is missing? <button class="pf-link" type="button" data-act="help">Get help</button></p>
+      </section>
+
+      <section class="pf-panel" role="tabpanel" id="pfPanel-performance" aria-labelledby="pfTab-performance" hidden>
+        <div class="pf-card">
+          <div class="pf-chead"><div><h4>Wallet over time</h4><p>KES at the end of each day</p></div>
+            <div class="pf-seg" id="pfChartPeriod" role="group" aria-label="Chart period"><button type="button" data-act="chartper" data-v="7d" aria-pressed="false">7D</button><button type="button" data-act="chartper" data-v="30d" aria-pressed="true">30D</button><button type="button" data-act="chartper" data-v="all" aria-pressed="false">All</button></div></div>
+          <div id="pfChart" style="margin-top:8px"></div>
+          <div class="pf-leg"><span><i style="background:#6d28d9"></i>Wallet balance</span><span><i style="background:#c4b5fd"></i>Net deposited (deposits &minus; withdrawals)</span></div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-chead"><h4>Forecast stats</h4><p style="margin:0">All time</p></div>
+          <div class="pf-sg"><div class="pf-sb"><div class="l">Total staked</div><div class="v" id="pfStStaked">&mdash;</div><div class="s">all forecasts</div></div><div class="pf-sb"><div class="l">Best payout</div><div class="v pf-pos" id="pfStBest">&mdash;</div><div class="s">single forecast</div></div></div>
+          <div class="pf-ring" id="pfRing"></div>
+        </div>
+      </section>
     </div>
-
   </div>
-
-  <!-- ── ACCOUNT SETTINGS — Display Name ─────────────────────────────────── -->
-  <div style="margin:24px 0 8px;">
-    <div class="stats-card" style="padding:20px 16px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-        <div class="card-title" style="margin:0;">Display Name</div>
-        <div style="font-size:0.7rem;color:var(--text-dim);">Optional · shown on leaderboard</div>
-      </div>
-      <div style="font-size:0.72rem;color:var(--text-dim);margin-bottom:14px;" id="nameCurrentDisplay">
-        Currently showing as: <span id="nameCurrentVal" style="color:var(--text);font-weight:600;">—</span>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <input
-          id="displayNameInput"
-          type="text"
-          placeholder="e.g. Baraka Mwangi (optional)"
-          maxlength="80"
-          style="flex:1;min-width:160px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:0.82rem;outline:none;"
-        >
-        <button
-          onclick="saveDisplayName()"
-          style="padding:9px 16px;border-radius:8px;background:var(--purple,#6d28d9);color:#fff;border:none;font-size:0.8rem;font-weight:600;cursor:pointer;white-space:nowrap;">
-          Save
-        </button>
-        <button
-          onclick="clearDisplayName()"
-          style="padding:9px 14px;border-radius:8px;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);font-size:0.8rem;cursor:pointer;white-space:nowrap;"
-          title="Remove name — you will show as a masked phone number">
-          Clear
-        </button>
-      </div>
-      <div id="nameMsg" style="margin-top:8px;font-size:0.72rem;display:none;"></div>
-    </div>
-  </div>
-
 </div>
 
-<script>
-// ── DATA ──────────────────────────────────────────────────────────────────────
+<!-- ── SUGGEST MODAL ── -->
+<div class="modal-overlay" id="suggestModal">
+  <div class="modal">
+    <div class="modal-handle" onclick="closeModal('suggestModal')"></div>
+    <div class="modal-head" style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div class="modal-title">💡 Suggest a Question</div>
+        <div class="modal-sub">Good suggestions get approved and earn you a reward in your wallet!</div>
+      </div>
+      <button onclick="closeModal('suggestModal')" style="background:none;border:none;font-size:1.3rem;line-height:1;color:var(--text-dim);cursor:pointer;padding:0 0 0 12px;flex-shrink:0;">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="reward-note">
+        🎁 <strong>Earn <span id="cfgSuggestionRewardBanner1">KES 50</span> when your suggestion goes live.</strong> Admin approval credits <span id="cfgSuggestionRewardBanner2">KES 50</span> to your wallet instantly. Once your question exceeds <span id="cfgThresholdBanner">KES 1,000</span> in volume, you earn <span id="cfgRatePctBanner">0.5%</span> of every trade as creator royalty.
+      </div>
 
-var POSITIONS        = [];
-var VOIDED_POSITIONS = [];
-var TRANSACTIONS = [];
+      <label class="mf-label">Your Question</label>
+      <input class="mf-input" id="suggestQ" maxlength="120" placeholder="e.g. Will Nairobi get a new BRT line by end of 2026?" oninput="updateChar()">
+      <div class="char-count"><span id="charLeft">120</span> characters remaining</div>
 
-// Hardcoded chart data as fallback; overwritten by loadPortfolioHistory()
-var CHART_DATA = {
-  '30d': { labels: [], portfolio: [], deposited: [] },
-  '7d':  { labels: [], portfolio: [], deposited: [] },
-  'all': { labels: [], portfolio: [], deposited: [] },
-};
+      <label class="mf-label">Category</label>
+      <select class="mf-select" id="suggestCat" aria-label="Category">
+        <option value="">Select category…</option>
+        <option value="GENERAL">General</option>
+        <option value="POLITICS">Politics</option>
+        <option value="ECONOMY">Economy</option>
+        <option value="ENTERTAINMENT">Entertainment</option>
+        <option value="WEATHER">Weather</option>
+        <option value="TECH">Tech</option>
+      </select>
 
+      <label class="mf-label">Resolution Source (How will we verify the answer?)</label>
+      <input class="mf-input" id="suggestSource" maxlength="300" placeholder="e.g. Official NTSA announcement, NMG article URL…">
+
+      <label class="mf-label">Why will Kenyans care about this? <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+      <textarea class="mf-textarea" id="suggestWhy" maxlength="5000" placeholder="Help us understand why this question will get traction…"></textarea>
+
+      <div id="suggestStatus" style="font-size:0.78rem;min-height:18px;margin-bottom:4px;"></div>
+      <button class="btn-submit" id="suggestBtn" onclick="submitSuggestion()">Submit Suggestion →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DEPOSIT MODAL ── -->
+<div class="modal-overlay" id="depositModal">
+  <div class="modal">
+    <div class="modal-handle" onclick="closeModal('depositModal')"></div>
+    <div class="modal-head">
+      <div class="modal-title" style="color:var(--ke-green)">📲 Deposit via M-Pesa</div>
+      <div class="modal-sub" id="depositModalSub">STK Push sent to your registered M-Pesa number</div>
+    </div>
+    <div class="modal-body">
+      <div class="deposit-steps">
+        <div class="ds-step"><div class="ds-num">1</div><div class="ds-text">Enter amount below → tap <strong>Send STK Push</strong></div></div>
+        <div class="ds-step"><div class="ds-num">2</div><div class="ds-text">M-Pesa prompt appears on your phone</div></div>
+        <div class="ds-step"><div class="ds-num">3</div><div class="ds-text">Enter your <strong>M-Pesa PIN</strong> to confirm</div></div>
+        <div class="ds-step"><div class="ds-num">4</div><div class="ds-text">Balance credited within <strong>30 seconds</strong></div></div>
+      </div>
+
+      <label class="mf-label">Amount (KES)</label>
+      <div class="amount-presets" id="depositPresets">
+        <div class="amount-preset" onclick="setDepositAmount(100,this)">100</div>
+        <div class="amount-preset" onclick="setDepositAmount(500,this)">500</div>
+        <div class="amount-preset" onclick="setDepositAmount(1000,this)">1,000</div>
+        <div class="amount-preset" onclick="setDepositAmount(5000,this)">5,000</div>
+      </div>
+      <input class="mf-input" id="depositAmount" max="70000" type="number" placeholder="Enter amount (min KES 20)" min="20" inputmode="numeric" autocomplete="off">
+
+      <button class="btn-mpesa" id="depositBtn" onclick="sendStkPush()">
+        <span>📲</span> Send STK Push to Phone
+      </button>
+      <div style="text-align:center;font-size:0.65rem;color:var(--text-dim);margin-top:10px;">Min KES 20 · Balance updates within 30 seconds</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WITHDRAW MODAL ── -->
+<div class="modal-overlay" id="withdrawModal">
+  <div class="modal">
+    <div class="modal-handle" onclick="closeModal('withdrawModal')"></div>
+    <div class="modal-head">
+      <div class="modal-title" style="color:var(--ke-red)">↓ Withdraw to M-Pesa</div>
+      <div class="modal-sub">Enter the amount you wish to withdraw to your M-Pesa.</div>
+    </div>
+    <div class="modal-body">
+
+      <div style="background:var(--bg3);border-radius:10px;padding:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.78rem;color:var(--text-mid);">Available balance</span>
+        <span style="font-family:var(--mono);font-size:1.1rem;font-weight:700;color:var(--ke-green);" id="withdrawAvailBal">KES —</span>
+      </div>
+      <div class="amount-presets" id="withdrawPresets" style="margin-bottom:12px;">
+        <div class="amount-preset" onclick="setWithdrawAmount(100,this)">100</div>
+        <div class="amount-preset" onclick="setWithdrawAmount(500,this)">500</div>
+        <div class="amount-preset" onclick="setWithdrawAmount(1000,this)">1,000</div>
+        <div class="amount-preset" onclick="setWithdrawAmount(2000,this)">2,000</div>
+      </div>
+      <label class="mf-label">Amount to Withdraw (min KES 100, max KES 70,000)</label>
+      <input class="mf-input" id="withdrawAmount" type="number" placeholder="Enter amount (min KES 100)" min="100" max="70000" oninput="calcWithdraw()" inputmode="numeric" autocomplete="off">
+      <div id="withdrawCalc" style="background:var(--bg3);border-radius:10px;padding:12px 14px;margin-bottom:16px;display:none;">
+        <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:700;">
+          <span style="color:var(--ke-green)">Amount to withdraw</span>
+          <span id="wReceive" style="font-family:var(--mono);color:var(--ke-green)">KES —</span>
+        </div>
+      </div>
+      <button class="btn-mpesa" style="background:var(--ke-red);" id="withdrawBtn" onclick="submitWithdraw()">↓ Withdraw to M-Pesa</button>
+      <div style="text-align:center;font-size:0.65rem;color:var(--text-dim);margin-top:10px;">Sent to your registered number · Min KES 100 · Max KES 70,000</div>
+    </div>
+  </div>
+</div>
+
+<script id="pf-base">
+// escapes server text before it is written into the page (also used by the shared code below)
 function esc(s) {
   return String(s === null || s === undefined ? '' : s)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;')
     .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-function loadPortfolioData() {
-  // Init display name section
-  initDisplayNameSection();
-
-  // 0. Show wallet balance immediately from localStorage, then refresh from API
-  var wEl = document.getElementById('walletVal');
-  if (wEl && radaUser && radaUser.balanceKes !== undefined) {
-    wEl.textContent = 'KES ' + Number(radaUser.balanceKes).toLocaleString();
+</script>
+<script id="pf-dashboard-functions">
+// ── carried over word for word from the old Dashboard: windows, deposit, withdraw, suggest, referee, share ──
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  // Populate live user phone in deposit modal
+  if (id === 'depositModal') {
+    var sub = document.getElementById('depositModalSub');
+    if (sub && radaUser && radaUser.phone) {
+      var p = String(radaUser.phone);
+      var masked = '+' + p.slice(0,4) + ' *** ' + p.slice(-3);
+      sub.textContent = 'STK Push sent to your registered number ' + masked;
+    }
   }
-  // Fetch fresh balance from backend
-  userFetch('/api/users/me/profile')
-  .then(function(r) { return r.json(); })
-  .then(function(d) {
-    if (d.user) {
-      var freshBal = Number(d.user.balanceKes || 0);
-      var wEl2 = document.getElementById('walletVal');
-      if (wEl2) wEl2.textContent = 'KES ' + freshBal.toLocaleString();
-      // Also update localStorage
+  // Populate live balance in withdraw modal — fetch fresh from API
+  if (id === 'withdrawModal') {
+    var balEl = document.getElementById('withdrawAvailBal');
+    // Show cached value immediately while fetching
+    var cachedBal = Number((radaUser && radaUser.balanceKes) || 0);
+    if (balEl) balEl.textContent = isFinite(cachedBal) ? 'KES ' + cachedBal.toLocaleString() : 'KES —';
+    // Fetch fresh balance from backend
+    userFetch('/api/users/me/profile')
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d.user) {
+          var freshBal = Number(d.user.balanceKes || 0);
+          if (balEl) balEl.textContent = isFinite(freshBal) ? 'KES ' + freshBal.toLocaleString() : 'KES —';
+          // Update localStorage
+          try {
+            var stored = JSON.parse(localStorage.getItem('rada_user') || 'null');
+            if (stored) {
+              stored.balanceKes = d.user.balanceKes;
+              localStorage.setItem('rada_user', JSON.stringify(stored));
+              radaUser = stored;
+            }
+          } catch(e) {}
+        }
+      }).catch(function() {}); // silent — cached value already shown
+  }
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function updateChar() {
+  const val = document.getElementById('suggestQ').value;
+  document.getElementById('charLeft').textContent = 120 - val.length;
+}
+
+function showToastDash(msg) {
+  var t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1a1035;color:#fff;padding:10px 20px;border-radius:20px;font-size:0.8rem;z-index:999;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,0.3);';
+  document.body.appendChild(t);
+  setTimeout(function() { t.remove(); }, 3000);
+}
+
+function submitSuggestion() {
+  var q      = document.getElementById('suggestQ').value.trim();
+  var cat    = document.getElementById('suggestCat').value;
+  var source = (document.getElementById('suggestSource') || {}).value || '';
+  source = source.trim();
+  var why    = (document.getElementById('suggestWhy') || {}).value || '';
+  why = why.trim();
+
+  var statusEl = document.getElementById('suggestStatus');
+  var btn      = document.getElementById('suggestBtn');
+
+  function setStatus(msg, color) {
+    if (statusEl) { statusEl.textContent = msg; statusEl.style.color = color || 'var(--text-dim)'; }
+  }
+
+  if (!q) { setStatus('Please enter your question.', '#ce1126'); return; }
+  if (q.length < 10) { setStatus('Question too short — min 10 characters.', '#ce1126'); return; }
+  if (!cat) { setStatus('Please select a category.', '#ce1126'); return; }
+  if (!source) { setStatus('Please enter a resolution source.', '#ce1126'); return; }
+    if (source.length < 5) { setStatus('Source too short — min 5 characters.', '#ce1126'); return; }
+
+  if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
+  setStatus('');
+
+  var controller = new AbortController();
+  var timeout = setTimeout(function() { controller.abort(); }, 15000);
+
+  userFetch('/api/markets/propose', {
+    method:      'POST',
+    signal:      controller.signal,
+    credentials: 'include',
+    headers:     { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      question:         q,
+      category:         cat,
+      resolutionSource: source,
+      whyCareNote:      why || undefined,
+    }),
+  })
+  .then(function(r) {
+    clearTimeout(timeout);
+    var ok = r.ok;
+    var status = r.status;
+    return r.text().then(function(text) {
+      try { return { ok: ok, status: status, d: JSON.parse(text) }; }
+      catch(e) { return { ok: false, status: status, d: { error: 'Server error (' + status + '). Please try again.' } }; }
+    });
+  })
+  .then(function(res) {
+    if (btn) { btn.disabled = false; btn.textContent = 'Submit Suggestion →'; }
+    if (res.ok) {
+      closeModal('suggestModal');
+      ['suggestQ','suggestSource','suggestWhy'].forEach(function(id) {
+        var el = document.getElementById(id); if (el) el.value = '';
+      });
+      document.getElementById('suggestCat').value = '';
+      if (document.getElementById('charLeft')) document.getElementById('charLeft').textContent = '120';
+      setStatus('');
+      showToastDash('✓ Suggestion submitted! ' + (window.__publicCfgSuggestionStr || 'KES 50') + ' credited if approved.');
+    } else {
+      var err = res.d && res.d.error;
+      var msg = 'Could not submit. Please try again.';
+      if (typeof err === 'string') {
+        msg = err;
+      } else if (err && err.fieldErrors) {
+        var firstField = Object.keys(err.fieldErrors)[0];
+        if (firstField && err.fieldErrors[firstField][0]) {
+          msg = ({ question: 'Question', category: 'Category', resolutionSource: 'Source', whyCareNote: 'Why it matters', closesAt: 'Closing date' }[firstField] || 'Your suggestion') + ': ' + err.fieldErrors[firstField][0];
+        }
+      } else if (err && err.formErrors && err.formErrors[0]) {
+        msg = err.formErrors[0];
+      }
+      setStatus(msg, '#ce1126');
+    }
+  })
+  .catch(function(err) {
+    clearTimeout(timeout);
+    if (btn) { btn.disabled = false; btn.textContent = 'Submit Suggestion →'; }
+    if (err && err.name === 'AbortError') {
+      setStatus('Request timed out. Please check your connection and retry.', '#ce1126');
+    } else {
+      setStatus('Network error. Please check your connection.', '#ce1126');
+    }
+  });
+}
+
+function setDepositAmount(val, el) {
+  document.getElementById('depositAmount').value = val;
+  document.querySelectorAll('.amount-preset').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function setWithdrawAmount(val, el) {
+  document.querySelectorAll('#withdrawPresets .amount-preset').forEach(function(p) { p.classList.remove('active'); });
+  if (el) el.classList.add('active');
+  var inp = document.getElementById('withdrawAmount');
+  if (inp) { inp.value = val; calcWithdraw(); }
+}
+
+function sendStkPush() {
+  var amount = Number(document.getElementById('depositAmount').value);   // the amount sent is always exactly the number in the field (parseInt read "1e3" as 1 and "50e-1" as 50)
+  if (!amount || amount < 20) return alert('Minimum deposit is KES 20');
+  if (Number(document.getElementById('depositAmount').value) % 1 !== 0) return alert('Please enter a whole number of shillings (no cents).');
+  if (amount > 70000) return alert('Maximum deposit is KES 70,000 per transaction.');
+
+  if (!radaUser) { window.location.href = 'rada-auth.html'; return; }
+
+  var btn = document.getElementById('depositBtn');
+  btn.textContent = '⏳ Sending to your phone...';
+  btn.disabled = true;
+
+  // 30s safety timeout — re-enables button if server doesn't respond
+  var stkTimeout = setTimeout(function() {
+    // No answer after 30 s: the prompt may still arrive, so do NOT invite a second tap (a second tap sends a second prompt).
+    btn.textContent = 'Still waiting…';
+    alert('Still waiting for M-Pesa. If a prompt appeared on your phone, enter your PIN. Please do not tap again: a second tap sends a second prompt.');
+    setTimeout(function() { if (btn.textContent === 'Still waiting…') { btn.textContent = '📲 Send STK Push to Phone'; btn.disabled = false; } }, 60000);
+  }, 30000);
+
+  userFetch('/api/payments/deposit', {
+    method: 'POST',
+    body: JSON.stringify({ amountKes: amount, method: 'mpesa' }),   // the prompt always goes to the account's own number
+  })
+  .then(function(r) {
+    var ok = r.ok, status = r.status;
+    return r.text().then(function(text) {
+      try { return { ok: ok, status: status, d: JSON.parse(text) }; }
+      catch(e) { return { ok: false, status: status, d: { error: 'Server error (' + status + '). Please try again.' } }; }
+    });
+  })
+  .then(function(res) {
+    clearTimeout(stkTimeout);
+    if (res.ok) {
+      btn.textContent = '📱 Enter M-Pesa PIN on your phone…';
+      setTimeout(function() {
+        closeModal('depositModal');
+        btn.textContent = '📲 Send STK Push to Phone';
+        btn.disabled = false;
+        alert('✓ M-Pesa prompt sent! Enter your PIN on your phone.\n\nYour balance will update automatically once confirmed.\nRef: ' + (res.d.reference || '—'));
+      }, 2000);
+    } else {
+      btn.textContent = '📲 Send STK Push to Phone';
+      btn.disabled = false;
+      alert('Payment failed: ' + (typeof res.d.error === 'string' && res.d.error ? res.d.error : 'Please check the amount (KES 20 to KES 70,000) and try again.'));
+    }
+  })
+  .catch(function(err) {
+    clearTimeout(stkTimeout);
+    btn.textContent = '📲 Send STK Push to Phone';
+    btn.disabled = false;
+    if (err && err.message && err.message.includes('session')) return;
+    alert('Network error. Please try again.');
+  });
+}
+
+function calcWithdraw() {
+  const amt = parseFloat(document.getElementById('withdrawAmount').value);
+  const calc = document.getElementById('withdrawCalc');
+  if (!amt || amt < 100) { calc.style.display = 'none'; return; }
+  document.getElementById('wReceive').textContent = 'KES ' + amt.toLocaleString();
+  calc.style.display = '';
+}
+
+function submitWithdraw() {
+  var amt = parseFloat(document.getElementById('withdrawAmount').value);
+  if (!amt || amt < 100) return alert('Minimum withdrawal is KES 100.');
+  if (amt % 1 !== 0) return alert('Please enter a whole number of shillings (no cents).');
+  if (amt > 70000) return alert('Maximum withdrawal is KES 70,000.');
+
+  if (!radaUser) { window.location.href = 'rada-auth.html'; return; }
+
+  var balance = Number((radaUser && radaUser.balanceKes) || 0);
+  if (amt > balance) return alert('Insufficient balance. Available: KES ' + balance.toLocaleString());
+
+  var btn = document.getElementById('withdrawBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Processing...'; }
+
+  var userPhone = (radaUser && radaUser.phone) ? String(radaUser.phone) : '';
+
+  // 30s safety timeout — re-enables button if server doesn't respond
+  var wdTimeout = setTimeout(function() {
+    // Still no answer after 30 s: the withdrawal may still be going through, so do NOT invite a second one.
+    if (btn) { btn.textContent = 'Still processing…'; }
+    alert('Your withdrawal is still being processed. Please do not send it again: your balance and the Money tab will update when it completes.');
+    if (window.PFUI && PFUI.refresh) PFUI.refresh();
+    setTimeout(function() { if (btn && btn.textContent === 'Still processing…') { btn.disabled = false; btn.textContent = '↓ Withdraw to M-Pesa'; } }, 90000);
+  }, 30000);
+
+  userFetch('/api/payments/withdraw', {
+    method: 'POST',
+    body: JSON.stringify({ amountKes: amt, phone: userPhone }),
+  })
+  .then(function(r) {
+    var ok = r.ok, status = r.status;
+    return r.text().then(function(text) {
+      try { return { ok: ok, status: status, d: JSON.parse(text) }; }
+      catch(e) { return { ok: false, status: status, d: { error: 'Server error (' + status + '). Please try again.' } }; }
+    });
+  })
+  .then(function(res) {
+    clearTimeout(wdTimeout);
+    if (btn) { btn.disabled = false; btn.textContent = '↓ Withdraw to M-Pesa'; }
+    if (res.ok) {
+      closeModal('withdrawModal');
+      var newBal = Math.max(0, balance - amt);
       if (radaUser) {
-        radaUser.balanceKes = freshBal;
+        radaUser.balanceKes = newBal;
         try { localStorage.setItem('rada_user', JSON.stringify(radaUser)); } catch(e) {}
       }
+      var balEl = document.getElementById('walletBalance');
+      if (balEl) balEl.textContent = 'KES ' + newBal.toLocaleString();
+      var mTopBal = document.getElementById('mTopBal');
+      if (mTopBal) mTopBal.textContent = 'KES ' + newBal.toLocaleString();
+      var accBal = document.getElementById('accUserBal');
+      if (accBal) accBal.textContent = '● KES ' + newBal.toLocaleString() + ' available';
+      alert('✓ KES ' + amt.toLocaleString() + ' is being sent to your M-Pesa.\n\nYour wallet has been debited. You will receive an M-Pesa confirmation shortly.');
+    } else {
+      alert('Withdrawal failed: ' + (typeof res.d.error === 'string' && res.d.error ? res.d.error : 'Please try again.'));
     }
   })
-  .catch(function() {}); // silent — localStorage value already shown
+  .catch(function(err) {
+    clearTimeout(wdTimeout);
+    if (btn) { btn.disabled = false; btn.textContent = '↓ Withdraw to M-Pesa'; }
+    if (err && err.message && err.message.includes('session')) return;
+    alert('Network error. Please try again.');
+  });
+}
 
-  // 1. Positions
-  userFetch('/api/users/me/positions')
-  .then(function(r) { return r.json(); })
-  .then(function(d) {
-    POSITIONS = (d.positions || []).map(function(p) {
-      return {
-        market:      p.market ? p.market.title : '—',
-        side:        p.side,
-        shares:      p.shares,
-        avgPrice:    p.avgPrice,
-        currentProb: p.side === 'YES'
-          ? (p.market ? Number(p.market.yesPool) / (Number(p.market.yesPool) + Number(p.market.noPool)) : 0.5)
-          : 1 - (p.market ? Number(p.market.yesPool) / (Number(p.market.yesPool) + Number(p.market.noPool)) : 0.5),
-        staked:      p.shares * p.avgPrice,
-        unrealizedPnl: p.unrealizedPnl,
-      };
-    });
-
-    // Update open positions count
-    var el = document.getElementById('ovOpenCount');
-    if (el) el.textContent = 'Across ' + POSITIONS.length + ' market' + (POSITIONS.length !== 1 ? 's' : '');
-    var ovVal = document.getElementById('ovOpenValue');
-    if (ovVal) {
-      var totalVal = POSITIONS.reduce(function(s, p) { return s + (p.shares * p.currentProb); }, 0);
-      ovVal.textContent = 'KES ' + Math.round(totalVal).toLocaleString();
-    }
-
-    VOIDED_POSITIONS = d.voidedPositions || [];
-    renderPositions();
+function handleRefById(btn, action) {
+  var cid = btn.dataset.cid;
+  btn.disabled = true;
+  userFetch('/api/users/me/referee-queue', {
+    method: 'POST',
+    body:   JSON.stringify({ challengeId: cid, action: action }),
   })
-  .catch(function() { renderPositions(); });
-
-  // 2. User stats
-  userFetch('/api/users/me/stats')
-  .then(function(r) { return r.json(); })
-  .then(function(d) {
-    var winRate = d.winRate || 0;
-    var wins    = d.totalWins    || 0;
-    var losses  = d.totalLosses  || 0;
-    var total   = d.totalTrades  || (wins + losses);
-    var vol     = d.totalVolume  || 0;
-    var pnl     = d.totalPnl     || 0;
-    var best    = d.bestTrade    || 0;
-
-    var s = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
-    s('ovWinRate',    Math.round(winRate * 100) + '%');
-    s('ovWinDetail',  wins + ' wins / ' + losses + ' losses');
-    s('ovPnl',        (pnl >= 0 ? '+' : '') + 'KES ' + Math.abs(Math.round(pnl)).toLocaleString());
-    s('statTotalVol', vol >= 1000 ? 'KES ' + Math.round(vol/1000) + 'K' : 'KES ' + Math.round(vol));
-    s('statTotalTrades', 'Across ' + total + ' trade' + (total !== 1 ? 's' : ''));
-    s('statBestTrade',   best > 0 ? '+KES ' + Math.round(best).toLocaleString() : '—');
-    s('statWins',        wins);
-    s('statLosses',      losses);
-    s('ringWinPct',      Math.round(winRate * 100) + '%');
-
-    var winPct = Math.round(winRate * 100);
-    var wg = document.getElementById('winBarGreen');
-    var wr = document.getElementById('winBarRed');
-    var wn = document.getElementById('winBarWonCount');
-    var wl = document.getElementById('winBarLostCount');
-    if (wg) wg.style.width = winPct + '%';
-    if (wr) wr.style.width = (100 - winPct) + '%';
-    if (wn) wn.textContent = wins;
-    if (wl) wl.textContent = losses;
-
-    // Redraw win ring with live data
-    drawWinRingWithRate(winRate);
-  })
-  .catch(function() {});
-
-  // 3. Transaction history + chart data
-  userFetch('/api/users/me/portfolio-history?period=30d')
-  .then(function(r) { return r.json(); })
-  .then(function(d) {
-    // ── Transactions ──────────────────────────────────────────────────────
-    var txns = d.transactions || [];
-    TRANSACTIONS = txns.map(function(t) {
-      var mins = Math.round((Date.now() - new Date(t.createdAt).getTime()) / 60000);
-      var ago  = mins < 60 ? mins + 'm ago' : mins < 1440 ? Math.round(mins/60) + 'h ago' : Math.round(mins/1440) + 'd ago';
-      var isIn  = ['DEPOSIT','PAYOUT'].includes(t.type);
-      var isRef = t.type === 'REFUND';
-      var icons  = { DEPOSIT:'📥', PAYOUT:'🏆', TRADE_BUY:'🔄', WITHDRAWAL:'📤', REFUND:'↩️', FEE:'💸' };
-      // REFUND: amountKes is negative for clawbacks (money out), positive for legacy refunds (money in)
-      var amount;
-      if (isRef) {
-        amount = Number(t.amountKes); // keep raw sign — negative renders as red deduction
-      } else {
-        amount = isIn ? Number(t.amountKes) : -Math.abs(Number(t.amountKes));
-      }
-      return {
-        type:   t.type.toLowerCase(),
-        icon:   icons[t.type] || '💳',
-        desc:   t.description || t.type,
-        amount,
-        ref:    t.mpesaRef || t.id.slice(0,8).toUpperCase(),
-        date:   ago,
-      };
-    });
-    renderTransactions();
-
-    // ── Chart data ────────────────────────────────────────────────────────
-    // Endpoint returns { history: [{date, portfolioValue, deposited},...] }
-    // Reshape into the format drawChart expects: { portfolio:[], deposited:[] }
-    if (d.chartData && d.chartData.portfolio && d.chartData.portfolio.length >= 2) {
-      CHART_DATA['30d'] = { portfolio: d.chartData.portfolio, deposited: d.chartData.deposited };
-      drawChart('30d');
-    }
-  })
-  .catch(function() { renderTransactions(); });
+  .then(function(r) { if (r.ok) { btn.closest('.ref-item').remove(); loadRefereeQueue(); } else { btn.disabled = false; r.json().then(function (d) { alert(typeof d.error === 'string' && d.error ? d.error : 'Could not update this request. Please try again.'); }).catch(function () { alert('Could not update this request. Please try again.'); }); } })
+  .catch(function() { btn.disabled = false; });
 }
 
-let currentPeriod = '30d';
-let chartCtx, winCtx;
-
-// ── RENDER POSITIONS ──────────────────────────────────────────────────────────
-
-function renderPositions() {
-  const el = document.getElementById('positionsList');
-  if (!el) return;
-
-  // Fix stuck "Loading..." on stat cards when no positions
-  if (POSITIONS.length === 0) {
-    var ovOpenVal = document.getElementById('ovOpenValue');
-    var ovOpenCnt = document.getElementById('ovOpenCount');
-    var ovPnl     = document.getElementById('ovPnl');
-    var ovPnlSub  = document.getElementById('ovPnlSub');
-    var ovWinRate = document.getElementById('ovWinRate');
-    var ovWinDet  = document.getElementById('ovWinDetail');
-    if (ovOpenVal) ovOpenVal.textContent = '—';
-    if (ovOpenCnt) ovOpenCnt.textContent = 'No open positions';
-    if (ovPnl)     ovPnl.textContent     = 'KES 0';
-    if (ovPnlSub)  ovPnlSub.textContent  = 'Start forecasting to earn';
-    if (ovWinRate) ovWinRate.textContent  = '—';
-    if (ovWinDet)  ovWinDet.textContent   = 'No completed forecasts yet';
-    el.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#9284b8;font-size:0.82rem;">' +
-      '<div style="font-size:2rem;margin-bottom:10px;">📭</div>' +
-      '<div style="font-weight:600;margin-bottom:6px;">No open positions yet</div>' +
-      '<div style="font-size:0.75rem;opacity:0.7;">Forecast on a market to see your positions here</div>' +
-      '</div>';
-    return;
-  }
-
-  // Voided markets — append below active positions
-  const voidedHtml = VOIDED_POSITIONS.map(function(v) {
-    return '<div class="position-item" style="opacity:0.75;">' +
-      '<div class="pos-top">' +
-        '<div class="pos-market" style="flex:1;font-size:0.78rem;">' + esc(v.market.title||'—') + '</div>' +
-        '<span class="pos-badge" style="background:#fef3c7;color:#92400e;border-color:#fde68a;font-size:0.62rem;">VOIDED</span>' +
-      '</div>' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:6px;border-top:1px solid var(--border);">' +
-        '<span style="font-size:0.72rem;color:var(--text-dim);">' + v.side + ' forecast</span>' +
-        '<span style="font-size:0.75rem;font-weight:700;color:#16a34a;">↩ KES ' + (v.refundedKes || 0).toLocaleString() + ' refunded</span>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-
-  el.innerHTML = POSITIONS.map(p => {
-    const currentVal = p.shares * p.currentProb;
-    const pnl = currentVal - p.staked;
-    const pnlSign = pnl >= 0 ? '+' : '';
-    const pnlClass = pnl >= 0 ? 'up' : 'down';
-    const prob = p.side === 'YES' ? p.currentProb : (1 - p.currentProb);
-    const probPct = (prob * 100).toFixed(0);
-
-    return `<div class="position-item">
-      <div class="pos-top">
-        <div class="pos-market">${esc(p.market||'—')}</div>
-        <span class="pos-badge badge-${p.side.toLowerCase()}">${p.side}</span>
-      </div>
-      <div class="pos-bar-wrap">
-        <div class="pos-bar-track">
-          <div class="pos-bar-fill ${p.side.toLowerCase()}" style="width:${probPct}%"></div>
-        </div>
-      </div>
-      <div class="pos-stats">
-        <div class="pos-stat-item">
-          <span class="pos-stat-label">Current</span>
-          <span class="pos-stat-val">${probPct}%</span>
-        </div>
-        <div class="pos-stat-item">
-          <span class="pos-stat-label">Shares</span>
-          <span class="pos-stat-val">${p.shares}</span>
-        </div>
-        <div class="pos-stat-item">
-          <span class="pos-stat-label">Value</span>
-          <span class="pos-stat-val">KES ${currentVal.toFixed(0)}</span>
-        </div>
-        <div class="pos-stat-item">
-          <span class="pos-stat-label">P&L</span>
-          <span class="pos-stat-val ${pnlClass}">${pnlSign}${pnl.toFixed(0)}</span>
-        </div>
-      </div>
-    </div>`;
-  }).join('') + voidedHtml;
-  if (!POSITIONS.length && !VOIDED_POSITIONS.length) renderPositions();
-}
-
-// ── RENDER TRANSACTIONS ───────────────────────────────────────────────────────
-
-function renderTransactions() {
-  const el = document.getElementById('txnList');
-  el.innerHTML = TRANSACTIONS.map(t => {
-    const amtClass = t.amount >= 0 ? 'pos' : 'neg';
-    const amtStr = (t.amount >= 0 ? '+' : '') + 'KES ' + Math.abs(t.amount).toLocaleString();
-    return `<div class="txn-item">
-      <div class="txn-icon ${t.type}">${t.icon}</div>
-      <div class="txn-info">
-        <div class="txn-desc">${esc(t.desc||'—')}</div>
-        <div class="txn-meta">${t.date}</div>
-      </div>
-      <div>
-        <div class="txn-amount ${amtClass}">${amtStr}</div>
-        <div class="txn-ref">${t.ref}</div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-// ── P&L CHART ─────────────────────────────────────────────────────────────────
-
-function drawChart(period) {
-  const data = CHART_DATA[period];
-  const canvas = document.getElementById('pnlChart');
-  const dpr = window.devicePixelRatio || 1;
-  const W = canvas.parentElement.offsetWidth - 40;
-  const H = 220;
-
-  canvas.width  = W * dpr;
-  canvas.height = H * dpr;
-  canvas.style.width  = W + 'px';
-  canvas.style.height = H + 'px';
-
-  const ctx = canvas.getContext('2d');
-  ctx.scale(dpr, dpr);
-  ctx.clearRect(0, 0, W, H);
-
-  const vals = data.portfolio;
-  const deps = data.deposited;
-  const n    = vals.length;
-
-  // Guard: need at least 2 points to draw a meaningful chart
-  if (n < 2) {
-    ctx.fillStyle = 'rgba(109,40,217,0.4)';
-    ctx.font = '13px Archivo, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('No trade history yet — make your first prediction!', W / 2, H / 2);
-    return;
-  }
-  let minV = Math.min(...vals, ...deps) * 0.97;
-  let maxV = Math.max(...vals, ...deps) * 1.02;
-  // Guard: if all values are identical, maxV === minV → division by zero → NaN.
-  // Force a small artificial spread so the line renders flat at mid-chart.
-  if (maxV === minV) { minV = minV - 1; maxV = maxV + 1; }
-
-  const padL = 0, padR = 0, padT = 12, padB = 28;
-  const chartW = W - padL - padR;
-  const chartH = H - padT - padB;
-
-  const xOf = i => padL + (i / (n - 1)) * chartW;
-  const yOf = v => padT + chartH - ((v - minV) / (maxV - minV)) * chartH;
-
-  // Grid lines
-  ctx.strokeStyle = 'rgba(109,40,217,0.07)';
-  ctx.lineWidth = 1;
-  for (let g = 0; g <= 4; g++) {
-    const y = padT + (g / 4) * chartH;
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-  }
-
-  // Deposited area (dashed line)
-  ctx.setLineDash([4, 4]);
-  ctx.strokeStyle = 'rgba(100,120,100,0.3)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  deps.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Portfolio gradient fill
-  const grad = ctx.createLinearGradient(0, padT, 0, padT + chartH);
-  grad.addColorStop(0,   'rgba(109,40,217,0.18)');
-  grad.addColorStop(0.6, 'rgba(109,40,217,0.04)');
-  grad.addColorStop(1,   'rgba(109,40,217,0)');
-
-  ctx.beginPath();
-  vals.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
-  ctx.lineTo(xOf(n-1), padT + chartH);
-  ctx.lineTo(xOf(0),   padT + chartH);
-  ctx.closePath();
-  ctx.fillStyle = grad;
-  ctx.fill();
-
-  // Portfolio line
-  ctx.beginPath();
-  vals.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
-  ctx.strokeStyle = '#6d28d9';
-  ctx.lineWidth = 2.5;
-  ctx.lineJoin = 'round';
-  ctx.stroke();
-
-  // End dot with glow
-  const lastX = xOf(n-1), lastY = yOf(vals[n-1]);
-  const glowGrad = ctx.createRadialGradient(lastX, lastY, 0, lastX, lastY, 12);
-  glowGrad.addColorStop(0, 'rgba(109,40,217,0.35)');
-  glowGrad.addColorStop(1, 'rgba(109,40,217,0)');
-  ctx.beginPath(); ctx.arc(lastX, lastY, 12, 0, Math.PI*2);
-  ctx.fillStyle = glowGrad; ctx.fill();
-  ctx.beginPath(); ctx.arc(lastX, lastY, 4, 0, Math.PI*2);
-  ctx.fillStyle = '#6d28d9'; ctx.fill();
-  ctx.beginPath(); ctx.arc(lastX, lastY, 2, 0, Math.PI*2);
-  ctx.fillStyle = '#fff'; ctx.fill();
-
-  // X-axis labels
-  ctx.fillStyle = 'rgba(90,120,90,0.8)';
-  ctx.font = '10px Archivo, sans-serif';
-  ctx.textAlign = 'center';
-  const step = Math.ceil(n / 5);
-  for (let i = 0; i < n; i += step) {
-    ctx.fillText(data.labels[i], xOf(i), H - 6);
+function radaDashShare() {
+  const url  = 'https://checkrada.co.ke';
+  const text = 'Check out Rada — Kenya\'s incentivised forecast platform. Earn via M-Pesa when you\'re right! 🇰🇪';
+  if (navigator.share) {
+    navigator.share({ title: 'CheckRada — Crowd Intelligence', text, url }).catch(() => {});
+  } else {
+    navigator.clipboard && navigator.clipboard.writeText(url);
   }
 }
 
-// ── WIN RATE RING ──────────────────────────────────────────────────────────────
-
-function drawWinRing() { drawWinRingWithRate(0); }
-
-function drawWinRingWithRate(rate) {
-  var canvas = document.getElementById('winRing');
-  if (!canvas) return;
-  var dpr = window.devicePixelRatio || 1;
-  canvas.width  = 90 * dpr;
-  canvas.height = 90 * dpr;
-  var ctx = canvas.getContext('2d');
-  ctx.scale(dpr, dpr);
-
-  var cx = 45, cy = 45, r = 34, lw = 7;
-  var winFrac = rate || 0;
-  var startAngle = -Math.PI / 2;
-
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(109,40,217,0.09)';
-  ctx.lineWidth = lw;
-  ctx.stroke();
-
-  if (winFrac < 1) {
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, startAngle + winFrac * Math.PI * 2, startAngle + Math.PI * 2);
-    ctx.strokeStyle = 'rgba(206,17,38,0.5)';
-    ctx.lineWidth = lw;
-    ctx.lineCap = 'round';
-    ctx.stroke();
-  }
-
-  if (winFrac > 0) {
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, startAngle, startAngle + winFrac * Math.PI * 2);
-    ctx.strokeStyle = '#6d28d9';
-    ctx.lineWidth = lw;
-    ctx.lineCap = 'round';
-    ctx.stroke();
-  }
-}
-
-// ── INTERACTIONS ──────────────────────────────────────────────────────────────
-
-function switchChartPeriod(btn, period) {
-  document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  currentPeriod = period;
-  drawChart(period);
-}
-
-function togglePeriod(btn) {
-  document.querySelectorAll('.active-period').forEach(b => b.classList.remove('active-period'));
-  btn.classList.add('active-period');
-}
-
-// ── ANIMATED COUNTERS ─────────────────────────────────────────────────────────
-
-function animateCounter(el, start, end, prefix, suffix, duration) {
-  const startTime = performance.now();
-  const update = (now) => {
-    const t = Math.min((now - startTime) / duration, 1);
-    const ease = 1 - Math.pow(1 - t, 3);
-    const val = Math.round(start + (end - start) * ease);
-    el.textContent = prefix + val.toLocaleString() + suffix;
-    if (t < 1) requestAnimationFrame(update);
-  };
-  requestAnimationFrame(update);
-}
-
-// ── INIT ──────────────────────────────────────────────────────────────────────
-
-window.addEventListener('load', function() {
-  drawChart('30d');
-  drawWinRing();
-  loadPortfolioData();
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
 });
+</script>
+<script id="pf-core">
+/* ── pf-core: logic for the merged Portfolio page (no page/DOM access, so it can be tested on its own) ── */
+var PFC = (function () {
+  'use strict';
+  var TZ = 'Africa/Nairobi';
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-window.addEventListener('resize', () => drawChart(currentPeriod));
+  function num(v, d) { var n = Number(v); return isFinite(n) ? n : (d || 0); }
+  /* text from the server: a string or a finite number is kept, anything else (an object, null, a damaged value) becomes empty, so "[object Object]" or "null" can never reach the screen */
+  function str(v) { return typeof v === 'string' ? v : (typeof v === 'number' && isFinite(v)) ? String(v) : ''; }
+  function fmt(n) { return Math.abs(Math.round(num(n))).toLocaleString('en-US'); }
+  function kes(n) { return 'KES ' + fmt(n); }
+  function signedKes(n, dir) { return (dir === 'in' ? '+' : '\u2212') + 'KES ' + fmt(n); }
+
+  /* ── Nairobi time ── */
+  var dtf = null;
+  try { dtf = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); } catch (e) { dtf = null; }
+  function parts(v) {
+    var d = (v instanceof Date) ? v : new Date(v);
+    if (isNaN(d.getTime())) return null;
+    var o = {};
+    if (dtf) { dtf.formatToParts(d).forEach(function (p) { o[p.type] = p.value; }); }
+    else { var k = new Date(d.getTime() + 3 * 3600000); o = { year: String(k.getUTCFullYear()), month: String(k.getUTCMonth() + 1).padStart(2, '0'), day: String(k.getUTCDate()).padStart(2, '0'), hour: String(k.getUTCHours()).padStart(2, '0'), minute: String(k.getUTCMinutes()).padStart(2, '0') }; }
+    var hh = o.hour === '24' ? '00' : o.hour;
+    return { y: +o.year, m: +o.month, d: +o.day, hh: hh, mm: o.minute, key: o.year + '-' + o.month + '-' + o.day, ts: d.getTime() };
+  }
+  function dayLabel(p, now) {
+    if (!p) return '';
+    var n = parts(now || Date.now()), y = parts((now || Date.now()) - 86400000);
+    if (n && p.key === n.key) return 'Today';
+    if (y && p.key === y.key) return 'Yesterday';
+    return p.d + ' ' + MON[p.m - 1] + (n && p.y !== n.y ? ' ' + p.y : '');
+  }
+  function when(p) { return p ? p.d + ' ' + MON[p.m - 1] + ' ' + p.y + ', ' + p.hh + ':' + p.mm : ''; }
+
+  /* ── make server text safe to show: no long numbers (phones, hashes), no internal tags ── */
+  function scrub(s) {
+    return str(s)
+      .replace(/ws_CO_\w+/g, '')
+      .replace(/\b\d{10,}\b/g, '')
+      .replace(/\b(USER_A|USER_B|MUTUAL|REFEREE|ADMIN)\b/g, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function maskNum(ph) { ph = str(ph); if (!ph) return ''; var l = ph.indexOf('254') === 0 ? '0' + ph.slice(3) : ph; return l.length < 7 ? l.slice(0, 2) + '***' : l.slice(0, 4) + '***' + l.slice(-3); }
+  function clip(s, n) { s = str(s); return s.length > n ? s.slice(0, n - 1).replace(/\s+$/, '') + '\u2026' : s; }
+  function quoted(d) { var a = d.indexOf('"'), b = d.lastIndexOf('"'); return (a >= 0 && b > a) ? d.slice(a + 1, b) : ''; }
+
+  /* ── one money record → what the customer sees ──
+     dir: 'in' | 'out'   cash: true when it is real money (false = Reward Credits)   cat: the filter group */
+  function txView(t) {
+    var d = str(t.description), ty = str(t.type), amt = Math.abs(num(t.amountKes));
+    var r = { type: ty, cat: 'other', dir: 'in', cash: true, title: '', sub: '', icon: '\uD83D\uDCB3', amt: amt, receipt: '', credits: 0, bal: num(t.balAfter, NaN) };
+    var rc = (d.match(/Receipt:\s*([A-Z0-9]{8,12})\b/) || [])[1] || '';
+    if (!rc && /^[A-Z0-9]{10}$/.test(str(t.mpesaRef))) rc = str(t.mpesaRef);
+    r.receipt = rc;
+    var q = clip(scrub(quoted(d)), 70);
+    var m;
+
+    if ((m = d.match(/^Admin manual adjustment:\s*([+\-])?\s*KES\s*(-)?/))) {            // admin wallet corrections (stored under DEPOSIT / WITHDRAWAL)
+      var neg = (m[1] === '-') || (m[2] === '-');
+      r.cat = 'adjust'; r.title = 'Account adjustment'; r.sub = 'Made by CheckRada'; r.icon = '\u2699\uFE0F'; r.dir = neg ? 'out' : 'in';
+    } else if (ty === 'DEPOSIT') {
+      r.cat = 'deposit'; r.icon = '\uD83D\uDCE5'; r.dir = 'in';
+      if (/Paybill/i.test(d)) { r.title = 'Paybill deposit'; r.sub = /Unmatched|reconcil/i.test(d) ? 'Matched to your account by our team' : (rc ? 'Receipt ' + rc : ''); }
+      else { r.title = 'M-Pesa deposit'; r.sub = rc ? 'Receipt ' + rc : ''; }
+    } else if (ty === 'WITHDRAWAL') {
+      r.cat = 'withdrawal'; r.icon = '\uD83D\uDCE4'; r.dir = 'out'; r.title = 'Withdrawal to M-Pesa';
+      r.sub = rc ? 'Receipt ' + rc : '';
+    } else if (ty === 'TRADE_BUY' || ty === 'TRADE_SELL') {
+      r.cat = 'stake'; r.icon = '\uD83C\uDFAF'; r.dir = ty === 'TRADE_SELL' ? 'in' : 'out';
+      var side = (d.match(/^Forecast (YES|NO) on/) || [])[1];
+      r.title = ty === 'TRADE_SELL' ? 'Forecast sold' : 'Forecast' + (side ? ': ' + side : '');
+      r.sub = q ? '\u201C' + q + '\u201D' : '';
+      var bu = d.match(/Bonus used:\s*KES\s*([\d,]+)/); if (bu) r.credits = num(bu[1].replace(/,/g, ''));
+    } else if (ty === 'PAYOUT') {
+      r.cat = 'payout'; r.icon = '\uD83C\uDFC6'; r.dir = 'in';
+      var ps = (d.match(/^(?:Market|CheckRada) payout \((YES|NO)\)/) || [])[1];
+      var pq = clip(scrub((d.match(/\u2014\s*(.*?)\.\s+(?=[A-Z0-9])/) || [])[1] || q), 70);
+      if (/^Payout correction/.test(d)) { r.title = 'Payout correction'; r.sub = pq ? 'Corrected by CheckRada \u00B7 \u201C' + pq + '\u201D' : 'Corrected by CheckRada'; }
+      else { r.title = 'Payout' + (ps ? ': ' + ps : ''); r.sub = pq ? '\u201C' + pq + '\u201D' : ''; }
+    } else if (ty === 'REFUND') {
+      r.icon = '\u21A9\uFE0F'; r.dir = 'in';
+      if (/^Resolution reversal/.test(d)) { r.cat = 'payout'; r.dir = 'out'; r.title = 'Payout reversed'; r.sub = q ? 'Corrected by CheckRada \u00B7 \u201C' + q + '\u201D' : 'Corrected by CheckRada'; r.icon = '\u21A9\uFE0F'; }
+      else if (/challenge cancelled/i.test(d)) { r.cat = 'challenge'; r.title = 'Challenge cancelled: refund'; r.sub = /mutual agreement/.test(d) ? 'Agreed by both players' : '';
+        var cb = d.match(/Bonus:\s*KES\s*([\d,.]+)/i); if (cb) r.credits = Math.min(amt, num(cb[1].replace(/,/g, ''))); }   // "Real: KES r, Bonus: KES b" (cancel route)
+      else { r.cat = 'payout'; r.title = 'Refund: question cancelled'; var vb = d.match(/KES\s*([\d,.]+)\s*returned to bonus balance/i); if (vb) r.credits = Math.min(amt, num(vb[1].replace(/,/g, '')));  /* the void route names the credits part */ var rq = scrub((d.match(/(?:cancelled|voided)\s*[\u2014:-]\s*(.*?)(?:\.\s*Reason|\.?$)/) || [])[1] || q); r.sub = rq ? '\u201C' + clip(rq, 70) + '\u201D' : ''; }
+    } else if (ty === 'CHALLENGE_STAKE') {
+      r.cat = 'challenge'; r.icon = '\uD83E\uDD1D'; r.dir = 'out';
+      if (/^Joined/.test(d)) { r.title = 'Challenge joined'; r.sub = q ? '\u201C' + q + '\u201D' : (/referee challenge/i.test(d) ? 'Referee challenge' : ''); }
+      else { r.title = 'Challenge stake'; r.sub = q ? '\u201C' + q + '\u201D' : ''; }
+    } else if (ty === 'BONUS_USED') {
+      // the server writes the Reward Credits part of a challenge stake as its own record (create, join, retry, batch)
+      r.cat = 'challenge'; r.icon = '\uD83E\uDD1D'; r.dir = 'out'; r.cash = false; r.title = 'Challenge stake (Reward Credits)';
+      r.sub = q ? '\u201C' + q + '\u201D' : (/retry/i.test(d) ? 'Payment retry' : /referee challenge/i.test(d) ? 'Referee challenge' : '');
+    } else if (ty === 'CHALLENGE_PAYOUT') {
+      r.cat = 'challenge'; r.icon = '\uD83C\uDFC6'; r.dir = 'in';
+      var tie = /\(TIE\)/.test(d), how = /REFEREE/.test(d) ? 'Decided by the referee' : /ADMIN/.test(d) ? 'Decided by CheckRada' : /MUTUAL/.test(d) ? 'Agreed by both players' : '';
+      r.title = tie ? 'Challenge tie: refund' : 'Challenge winnings'; r.sub = how;
+    } else if (ty === 'SUGGESTION_REWARD') {
+      r.cat = 'reward'; r.icon = '\uD83C\uDF81'; r.dir = 'in'; r.title = 'Suggestion reward'; r.sub = q ? 'Approved: \u201C' + q + '\u201D' : 'Your question was approved';
+    } else if (ty === 'REFERRAL_REWARD') {
+      r.cat = 'reward'; r.icon = '\uD83C\uDF81'; r.dir = 'in';
+      if (/welcome bonus/i.test(d)) { r.title = 'Reward Credits received'; r.sub = 'Welcome gift for your first forecasts'; r.cash = false; }
+      else { r.title = 'Referral reward'; r.sub = 'Your friend reached the trade milestone'; }
+    } else if (ty === 'CREATOR_BOUNTY') {
+      r.cat = 'reward'; r.icon = '\uD83D\uDCB0'; r.dir = 'in'; r.title = 'Creator royalty'; r.sub = q ? '\u201C' + q + '\u201D' : '';
+    } else {
+      r.cat = 'other'; r.dir = num(t.amountKes) < 0 ? 'out' : 'in';
+      r.title = ty ? ty.charAt(0) + ty.slice(1).toLowerCase().replace(/_/g, ' ') : 'Transaction'; r.sub = clip(scrub(d), 80);
+    }
+    return r;
+  }
+
+  var CAT_ORDER = ['deposit', 'withdrawal', 'stake', 'payout', 'challenge', 'reward', 'adjust'];
+  var CAT_LABEL = { deposit: 'Deposits', withdrawal: 'Withdrawals', stake: 'Stakes', payout: 'Payouts', challenge: 'Challenges', reward: 'Rewards', adjust: 'Adjustments' };
+
+  var PERIOD_DAYS = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
+  function inPeriod(ts, period, now) { var days = PERIOD_DAYS[period]; if (!days) return true; return ts >= (now || Date.now()) - days * 86400000; }
+
+  /* Build the Money list from raw server rows. Returns views in the requested order, plus totals and counts per group. */
+  function moneyList(rows, opt) {
+    opt = opt || {}; var now = opt.now || Date.now();
+    var views = [];
+    (rows || []).forEach(function (t, i) {
+      var p = parts(t.createdAt); if (!p) return;
+      var v = txView(t); v.p = p; v.ts = p.ts; v.idx = i; v.key = p.ts + '|' + v.type + '|' + v.amt + '|' + i; views.push(v);
+    });
+    // "Balance after" is only shown when it provably follows from the record before it (previous balance +/- this amount).
+    // Some old records do not (the 15 Nov triple withdrawals, admin adjustments, two payments landing together), and a wrong
+    // number is worse than none. Reward Credits records carry the credits balance and are shown as recorded.
+    var cashRows = views.filter(function (v) { return v.cash; }).sort(function (a, b) { return a.ts - b.ts || b.idx - a.idx; });
+    // the cash that actually moved: when Reward Credits paid part of a stake, only the rest left the wallet
+    function sgn(v) { var cashPart = v.amt - (v.credits || 0); return v.dir === 'in' ? cashPart : -cashPart; }
+    cashRows.forEach(function (v, k) {
+      if (!isFinite(v.bal)) { v.balOk = false; return; }
+      if (k > 0) { var p = cashRows[k - 1]; v.balOk = isFinite(p.bal) && Math.abs(p.bal + sgn(v) - v.bal) <= 0.5; }
+      else if (cashRows.length > 1) { var n = cashRows[1]; v.balOk = isFinite(n.bal) && Math.abs(n.bal - sgn(n) - v.bal) <= 0.5; }
+      else v.balOk = false;
+    });
+    views.forEach(function (v) { if (!v.cash) v.balOk = isFinite(v.bal); });
+    var inRng = views.filter(function (v) { return inPeriod(v.ts, opt.period || '30d', now); });
+    var counts = { all: inRng.length }; CAT_ORDER.forEach(function (c) { counts[c] = 0; });
+    inRng.forEach(function (v) { counts[v.cat] = (counts[v.cat] || 0) + 1; });
+    var f = opt.cat && opt.cat !== 'all' ? inRng.filter(function (v) { return v.cat === opt.cat; }) : inRng.slice();
+    var s = opt.sort || 'new';
+    f.sort(function (a, b) { return s === 'old' ? a.ts - b.ts || a.idx - b.idx : s === 'large' ? b.amt - a.amt || b.ts - a.ts : b.ts - a.ts || b.idx - a.idx; });
+    var tin = 0, tout = 0, cr = 0;
+    f.forEach(function (v) { if (!v.cash) { if (v.dir === 'in') cr += v.amt; } else if (v.dir === 'in') { tin += v.amt - (v.credits || 0); cr += (v.credits || 0); } else tout += v.amt - (v.credits || 0); });
+    return { items: f, counts: counts, totals: { count: f.length, inKes: tin, outKes: tout, credits: cr } };
+  }
+
+  /* ── forecasts (positions) ── */
+  function fcModel(p) {
+    var m = p.market || {}, status = str(m.status) || 'OPEN', shares = num(p.shares), avg = num(p.avgPrice);
+    var net = Math.round(shares * avg), gross = (p.grossStakeKes === null || p.grossStakeKes === undefined || !isFinite(Number(p.grossStakeKes))) ? null : Math.round(Number(p.grossStakeKes));
+    var stake = gross !== null ? gross : net;      // what the customer paid, fee included (the same amount the Money tab shows)
+    var o = { id: p.id, title: str(m.title) || '\u2014', cat: str(m.category), side: p.side === 'YES' ? 'YES' : 'NO', stake: stake, closesAt: m.closesAt || null, ts: Date.parse(p.updatedAt) || 0, state: 'active', now: 0, delta: 0, paid: 0, result: 0, paused: false, value: 0 };
+    if (status === 'RESOLVED' && m.outcome) {
+      // The recorded payout on a position (realizedPnl) does not always equal the money actually paid, so NO payout or profit
+      // figure is shown for settled forecasts: exact payouts are in the Money tab, which comes straight from the money ledger.
+      o.state = m.outcome === p.side ? 'won' : 'lost'; o.paid = null; o.result = null; o.ts = Date.parse(m.resolvedAt) || o.ts;
+    } else if (status === 'CLOSED' || status === 'RESOLVED') {
+      o.state = 'pending'; o.now = Math.round(num(p.currentValue)); o.value = num(p.currentValue);
+    } else { o.state = 'active'; o.paused = status === 'PAUSED'; o.now = Math.round(num(p.currentValue)); o.value = num(p.currentValue); }
+    return o;
+  }
+  function voidModel(p) { var m = p.market || {}; return { id: p.id, title: str(m.title) || '\u2014', cat: str(m.category), side: p.side === 'YES' ? 'YES' : 'NO', stake: Math.round(num(p.refundedKes)), ts: Date.parse(p.voidedAt) || 0, state: 'void', closesAt: null, now: 0, delta: 0, paid: 0, result: 0 }; }
+
+  function fcCounts(list) { var c = { all: list.length, active: 0, pending: 0, won: 0, lost: 0, void: 0 }; list.forEach(function (x) { c[x.state] = (c[x.state] || 0) + 1; }); return c; }
+  function fcFilter(list, f) { return f === 'all' ? list.slice() : list.filter(function (x) { return x.state === f; }); }
+  function fcSort(list, s) {
+    var a = list.slice();
+    a.sort(function (x, y) {
+      if (s === 'stake') return y.stake - x.stake || y.ts - x.ts;
+      if (s === 'close') { var ax = x.closesAt ? Date.parse(x.closesAt) : Infinity, ay = y.closesAt ? Date.parse(y.closesAt) : Infinity; return ax - ay || y.ts - x.ts; }
+      return y.ts - x.ts;
+    });
+    return a;
+  }
+  /* Value of what is still in play: open, paused and closed-but-unresolved positions only. */
+  /* The Active tile: what the customer has staked on forecasts that are not settled yet (open, paused, or closed and awaiting
+     the result). It is the sum of the "Staked" amounts on those rows, so the two always agree. */
+  function inPlay(list) { return list.reduce(function (s, x) { return s + ((x.state === 'active' || x.state === 'pending') ? x.stake : 0); }, 0); }
+
+  /* ── challenges ── */
+  function chModel(c, meId, now) {
+    now = now || Date.now();
+    var st = str(c.status), pool = num(c.totalPool), fee = num(c.platformFeeKes), stake = num(c.stakePerPerson);
+    var isA = !!(c.userA && c.userA.id === meId), isB = !!(c.userB && c.userB.id === meId), isRef = !!(c.referee && c.referee.id === meId) && !isA && !isB;
+    var state = st === 'RESOLVED' ? 'settled' : st === 'CANCELLED' ? 'cancelled' : st === 'DISPUTED' ? 'dispute' : /^PENDING_(PAYMENT|JOIN|BOTH|A|B)$/.test(st) ? 'pending' : 'active';
+    var o = { id: c.id, question: str(c.question), state: state, pool: pool, stake: stake, fee: fee, role: isRef ? 'referee' : (isA || isB) ? 'player' : 'other', referee: c.referee ? (str(c.referee.name) || maskNum(c.referee.phone)) : '', ts: Date.parse(c.createdAt) || 0,
+      expMs: c.eventExpiresAt ? Date.parse(c.eventExpiresAt) - now : 0, disputeMs: c.disputeDeadline ? Date.parse(c.disputeDeadline) - now : 0, outcome: '', amt: 0 };
+    if (state === 'settled') {
+      var res = str(c.resolution);
+      if (isRef) { o.outcome = 'judged'; }
+      else if (res === 'TIE') { o.outcome = 'tie'; o.amt = Math.round((pool - fee) / 2 - stake); }
+      else if ((res === 'USER_A' && isA) || (res === 'USER_B' && isB)) { o.outcome = 'won'; o.amt = Math.round(pool - fee - stake); }
+      else if (res === 'USER_A' || res === 'USER_B') { o.outcome = 'lost'; o.amt = -Math.round(stake); }
+      else { o.outcome = 'settled'; }
+    }
+    return o;
+  }
+  function chCounts(list, referee) { var c = { all: list.length, active: 0, pending: 0, settled: 0, cancelled: 0, judge: referee || 0 }; list.forEach(function (x) { if (x.state === 'active' || x.state === 'dispute') c.active++; else c[x.state] = (c[x.state] || 0) + 1; }); return c; }
+  function chFilter(list, f) { if (f === 'all') return list.slice(); if (f === 'active') return list.filter(function (x) { return x.state === 'active' || x.state === 'dispute'; }); return list.filter(function (x) { return x.state === f; }); }
+  function chSort(list, s) { var a = list.slice(); a.sort(function (x, y) { if (s === 'pool') return y.pool - x.pool || y.ts - x.ts; if (s === 'time') { var ax = x.expMs > 0 ? x.expMs : Infinity, ay = y.expMs > 0 ? y.expMs : Infinity; return ax - ay || y.ts - x.ts; } return y.ts - x.ts; }); return a; }
+  function timeLeft(ms) { if (!(ms > 0)) return 'Ended'; var h = Math.round(ms / 3600000), dd = Math.floor(h / 24); return dd > 0 ? dd + (dd === 1 ? ' day' : ' days') : (h < 1 ? '<1h' : h + 'h'); }
+
+  /* ── chart points: keep at most 60, always keep the last ── */
+  function thin(arr, max) { if (!arr || arr.length <= max) return arr || []; var out = [], step = (arr.length - 1) / (max - 1); for (var i = 0; i < max; i++) out.push(arr[Math.round(i * step)]); return out; }
+
+  return { MON: MON, str: str, num: num, fmt: fmt, kes: kes, signedKes: signedKes, parts: parts, dayLabel: dayLabel, when: when, scrub: scrub, clip: clip, txView: txView, moneyList: moneyList, CAT_ORDER: CAT_ORDER, CAT_LABEL: CAT_LABEL,
+    fcModel: fcModel, voidModel: voidModel, fcCounts: fcCounts, fcFilter: fcFilter, fcSort: fcSort, inPlay: inPlay, chModel: chModel, chCounts: chCounts, chFilter: chFilter, chSort: chSort, timeLeft: timeLeft, thin: thin };
+})();
+
+</script>
+<script id="pf-ui">
+/* ── pf-ui: the merged Portfolio page (wallet, forecasts, challenges, money, performance) ── */
+(function () {
+  'use strict';
+  var P = PFC, PAGE = 20, TABS = ['forecasts', 'challenges', 'money', 'performance'];
+  function $(id) { return document.getElementById(id); }
+  function money(n) { n = Number(n) || 0; return (n < 0 ? '\u2212' : '') + 'KES ' + P.fmt(n); }
+  function signed(n) { n = Math.round(Number(n) || 0); return (n < 0 ? '\u2212' : n > 0 ? '+' : '') + 'KES ' + P.fmt(n); }
+  function mon(m) { return P.MON[m - 1]; }
+
+  var S = { bonus: 0, fc: [], fcLoaded: false, fcErr: false, fcF: null, fcSort: 'close', fcN: PAGE,
+    ch: [], chLoaded: false, chErr: false, refq: [], chF: null, chSort: 'new', chN: PAGE,
+    tx: null, txErr: false, txCat: 'all', txPeriod: '30d', txSort: 'new', txN: PAGE, txOpen: '',
+    stats: null, statsErr: false, seq: { fc: 0, ch: 0, tx: 0, st: 0 }, chart: {}, chartPeriod: '30d', chartErr: false, tab: 'forecasts', authFail: false, inited: false, awayMs: 60000 };
+
+  function live(msg) { var l = $('pfLive'); if (l) l.textContent = msg; }
+  function fetchJSON(path) {
+    return userFetch(path).then(function (r) {
+      if (r.status === 401) { var e = new Error('auth'); e.status = 401; throw e; }
+      if (!r.ok) { var e2 = new Error('HTTP ' + r.status); e2.status = r.status; throw e2; }
+      return r.json();
+    });
+  }
+  function handleAuth(e) { if (e && e.status === 401 && !S.authFail) { S.authFail = true; showSignedOut('Your session has ended. Please sign in again.'); } }
+  function showSignedOut(msg) {
+    var so = $('pfSignedOut'), app = $('pfApp'); if (!so) return;
+    if (msg) { var p = so.querySelector('p'); if (p) p.textContent = msg; }
+    so.style.display = ''; if (app) app.style.display = 'none';
+  }
+  function retryBtn(what) { return '<div class="pf-empty">Could not load this. <button class="pf-link" type="button" data-act="retry" data-v="' + what + '">Try again</button></div>'; }
+  function skel(n) { var s = ''; for (var i = 0; i < n; i++) s += '<div class="pf-skel"></div>'; return s; }
+
+  /* ───────────── wallet, tiles, header ───────────── */
+  function renderWallet() {
+    var u = window.radaUser || {}, bal = Number(u.balanceKes) || 0, bonus = S.bonus;
+    var b = $('walletBalance'); if (b) b.textContent = money(bal);
+    var cl = $('pfCreditsLine'), cv = $('pfCreditsVal');
+    if (cl) cl.style.display = bonus > 0 ? '' : 'none';
+    if (cv) cv.textContent = money(bonus);
+    var tc = $('pfTileCredits'); if (tc) tc.textContent = money(bonus);
+    // the sign must survive everywhere the balance appears (a balance can be negative after an adjustment)
+    var m = $('mTopBal'); if (m) m.textContent = money(bal);
+    var h = $('balDisplay'); if (h) h.textContent = (bal < 0 ? '\u2212' : '') + P.fmt(bal);
+    var a = $('accUserBal'); if (a) a.textContent = '\u25CF ' + money(bal) + ' available';
+    var w = $('withdrawAvailBal'); if (w) w.textContent = money(bal);
+    if (P.str(u.name)) { var an = $('accUserName'); if (an) an.textContent = P.str(u.name); }
+    fitTiles();
+  }
+  function loadProfile() {
+    return fetchJSON('/api/users/me/profile').then(function (d) {
+      var u = d && d.user; if (!u) return;
+      var stored = null; try { stored = JSON.parse(localStorage.getItem('rada_user') || 'null'); } catch (e) {}
+      var merged = Object.assign({}, stored || {}, { id: u.id, name: u.name, phone: u.phone, balanceKes: Number(u.balanceKes), bonusBalanceKes: Number(u.bonusBalanceKes || 0), kycStatus: u.kycStatus });
+      try { localStorage.setItem('rada_user', JSON.stringify(merged)); } catch (e) {}
+      window.radaUser = merged; S.bonus = Number(u.bonusBalanceKes || 0);
+      renderWallet(); initName();
+    }).catch(handleAuth);
+  }
+  function renderTiles() {
+    var a = $('pfTileActive'); if (a) a.textContent = S.fcLoaded ? P.fmt(P.inPlay(S.fc)) : '\u2014';
+    var st = S.stats, pnl = $('pfTilePnl'), psub = $('pfTilePnlSub'), win = $('pfTileWin'), ws = $('pfTileWinSub');
+    // The two tiles follow the tab: Forecasts = forecasts, Challenges = challenges, Money and Performance = both together.
+    var sc = S.tab === 'forecasts' ? 'f' : S.tab === 'challenges' ? 'c' : 'all';
+    if (psub) psub.textContent = sc === 'f' ? 'KES, from forecasts' : sc === 'c' ? 'KES, from challenges' : 'KES, forecasts + challenges';
+    if (!st) { fitTiles(); return; }
+    var num = function (v) { var n = Number(v); return isFinite(n) ? n : null; };
+    var fp = num(st.forecastProfitKes), cp = num(st.challengeProfitKes);
+    // Total Profit = profit on wins, never shown below 0 (the server already floors each figure; the page does too)
+    var profit = sc === 'f' ? fp : sc === 'c' ? cp : (fp === null || cp === null ? null : fp + cp);
+    if (pnl) {
+      if (profit === null) { pnl.textContent = '\u2014'; pnl.className = 'pf-tv'; }   // server not updated yet
+      else { profit = Math.round(Math.max(0, profit)); pnl.textContent = P.fmt(profit); pnl.className = 'pf-tv ' + (profit > 0 ? 'pf-pos' : ''); }   /* never below 0; colour follows the number shown */
+    }
+    var count = function (v) { var n = num(v); return (n !== null && n >= 0) ? n : null; };   // a count is never negative; anything else is treated as missing
+    var fw = count(st.totalWins) || 0, fl = count(st.totalLosses) || 0, cw = count(st.challengeWins), cl = count(st.challengeLosses), ct = count(st.challengeTies) || 0;
+    var haveC = cw !== null && cl !== null;
+    var w = sc === 'f' ? fw : sc === 'c' ? cw : fw + (cw || 0), l = sc === 'f' ? fl : sc === 'c' ? cl : fl + (cl || 0), t = sc === 'f' ? 0 : ct;
+    if (win) {
+      if (sc !== 'f' && !haveC) { win.textContent = '\u2014'; if (ws) ws.textContent = '\u00A0'; }
+      else if (w + l > 0) { win.textContent = Math.round(100 * w / (w + l)) + '%'; if (ws) ws.textContent = w + 'W \u00B7\u00A0' + l + 'L' + (t > 0 ? ' \u00B7\u00A0' + t + 'T' : ''); }   /* each dot stays with the item after it, so a narrow tile breaks as "5W \u00B7 10L" / "\u00B7 1T" */
+      else { win.textContent = '\u2014'; if (ws) ws.textContent = sc === 'f' ? 'no settled forecasts' : sc === 'c' ? 'no settled challenges' : 'nothing settled yet'; }
+    }
+    fitTiles();
+  }
+
+  /* Tiles keep one row on phones: a long number first shrinks a little (down to 11 px); only if it still does not fit,
+     the tiles go two per row on that screen. Normal amounts are never touched. */
+  function fitTiles() {
+    var box = document.querySelector('#pfRoot .pf-tiles'); if (!box) return;
+    box.classList.remove('pf-tiles-2');
+    var els = box.querySelectorAll('.pf-tv'), bad = false;
+    [].forEach.call(els, function (e) { e.style.fontSize = ''; var fs = parseFloat(getComputedStyle(e).fontSize) || 16; while (e.scrollWidth > e.clientWidth + 1 && fs > 11) { fs -= 1; e.style.fontSize = fs + 'px'; } if (e.scrollWidth > e.clientWidth + 1) bad = true; });
+    if (bad) { box.classList.add('pf-tiles-2'); [].forEach.call(els, function (e) { e.style.fontSize = ''; }); }
+  }
+  var fitT = null; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitTiles, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitTiles(); });
+
+  /* ───────────── display name ───────────── */
+  function initName() {
+    var stored = null; try { stored = JSON.parse(localStorage.getItem('rada_user') || 'null'); } catch (e) {}
+    if (!stored) return;
+    var cur = $('nameCurrentVal'), btn = $('pfNameEditBtn');
+    if (cur) cur.textContent = P.str(stored.name) || maskPhone(stored.phone) || '\u2014';
+    if (btn) btn.textContent = P.str(stored.name) ? '\u270E Edit' : '\u270E Set a name';
+  }
+  function nameOpen(on) {
+    var row = $('pfNameRow'), ed = $('pfNameEdit'), inp = $('displayNameInput'), msg = $('nameMsg');
+    if (!row || !ed) return;
+    if (on) { var stored = null; try { stored = JSON.parse(localStorage.getItem('rada_user') || 'null'); } catch (e) {} if (inp) inp.value = (stored && P.str(stored.name)) || ''; row.style.display = 'none'; ed.style.display = ''; if (msg) msg.style.display = 'none'; if (inp) inp.focus(); }
+    else { ed.style.display = 'none'; row.style.display = ''; var b = $('pfNameEditBtn'); if (b) b.focus(); }
+  }
+
+  /* ───────────── forecasts ───────────── */
+  function loadForecasts() {
+    S.fcErr = false; var my = ++S.seq.fc;   // latest request wins: an older answer (or older failure) must not touch the screen
+    return fetchJSON('/api/users/me/positions').then(function (d) {
+      if (my !== S.seq.fc) return;
+      S.fc = (d.positions || []).map(P.fcModel).concat((d.voidedPositions || []).map(P.voidModel));
+      S.fcLoaded = true;
+      var c = P.fcCounts(S.fc); if (!S.fcF) S.fcF = c.active > 0 ? 'active' : (c.all > 0 ? 'all' : 'active');
+      renderForecasts(); renderTiles();
+    }).catch(function (e) { handleAuth(e); if (my !== S.seq.fc) return; S.fcErr = true; renderForecasts(); });
+  }
+  function closeLabel(x) {
+    if (x.state === 'void') return 'Voided';
+    if (x.state !== 'active') return 'Closed';
+    if (x.paused) return 'Paused';
+    if (!x.closesAt) return '';
+    var p = P.parts(x.closesAt); if (!p) return '';
+    if (Date.parse(x.closesAt) < Date.now()) return 'Closing now';
+    var dl = P.dayLabel(p); return dl === 'Today' ? 'Closes today' : 'Closes ' + p.d + ' ' + mon(p.m);
+  }
+  function chip(label, count, on, act, v, cls) {
+    return '<button type="button" class="pf-chip' + (cls ? ' ' + cls : '') + '" data-act="' + act + '" data-v="' + esc(v) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + (count !== '' && count != null ? ' <u>' + esc(count) + '</u>' : '') + '</button>';
+  }
+  function fcRow(x) {
+    var meta = (x.cat ? esc(x.cat) : '') + (x.cat ? ' \u00B7 ' : '') + esc(closeLabel(x));
+    var mid = '', st = '';
+    if (x.state === 'active') { mid = '<span>Staked <b>' + P.kes(x.stake) + '</b></span>'; st = '<span class="pf-st pf-st-a">' + (x.paused ? 'Paused' : 'Active') + '</span>'; }
+    else if (x.state === 'pending') { mid = '<span>Staked <b>' + P.kes(x.stake) + '</b></span>'; st = '<span class="pf-st pf-st-p">Result pending</span>'; }
+    else if (x.state === 'won') { mid = '<span>Staked <b>' + P.kes(x.stake) + '</b></span>'; st = '<span class="pf-st pf-st-w">Won \u2713</span>'; }
+    else if (x.state === 'lost') { mid = '<span>Staked <b>' + P.kes(x.stake) + '</b></span>'; st = '<span class="pf-st pf-st-l">Lost \u2717</span>'; }
+    else { mid = '<span>Refunded <b>' + P.kes(x.stake) + '</b></span>'; st = '<span class="pf-st pf-st-v">Voided</span>'; }
+    return '<div class="pf-fr"><div class="pf-fq">' + esc(x.title) + '</div><div class="pf-fm">' + meta + '</div><div class="pf-fb"><span class="pf-side ' + (x.side === 'YES' ? 'pf-yes' : 'pf-no') + '">' + esc(x.side) + '</span> ' + mid + ' ' + st + '</div></div>';
+  }
+  function renderForecasts() {
+    var chips = $('pfFcChips'), list = $('pfFcList'), more = $('pfFcMore'); if (!list) return;
+    if (S.fcErr) { list.innerHTML = retryBtn('fc'); if (more) more.style.display = 'none'; return; }
+    if (!S.fcLoaded) { list.innerHTML = skel(3); return; }
+    var c = P.fcCounts(S.fc), f = S.fcF;
+    var h = chip('Active', c.active, f === 'active', 'fcf', 'active');
+    if (c.pending > 0) h += chip('Result pending', c.pending, f === 'pending', 'fcf', 'pending');
+    h += chip('Won', c.won, f === 'won', 'fcf', 'won') + chip('Lost', c.lost, f === 'lost', 'fcf', 'lost');
+    if (c.void > 0) h += chip('Voided', c.void, f === 'void', 'fcf', 'void');
+    h += chip('All', c.all, f === 'all', 'fcf', 'all');
+    chips.innerHTML = h;
+    var rows = P.fcSort(P.fcFilter(S.fc, f), S.fcSort), shown = rows.slice(0, S.fcN);
+    if (!S.fc.length) list.innerHTML = '<div class="pf-empty">No forecasts yet. <a href="rada-markets.html">Browse questions</a></div>';
+    else if (!rows.length) list.innerHTML = '<div class="pf-empty">Nothing here yet.</div>';
+    else list.innerHTML = shown.map(fcRow).join('');
+    if (more) { more.style.display = rows.length > shown.length ? '' : 'none'; more.textContent = 'Show more (' + (rows.length - shown.length) + ' left)'; }
+  }
+
+  /* ───────────── challenges ───────────── */
+  function loadChallenges() {
+    S.chErr = false; var my = ++S.seq.ch;
+    return fetchJSON('/api/challenges').then(function (d) {
+      if (my !== S.seq.ch) return;
+      var me = (window.radaUser || {}).id;
+      S.ch = (d.challenges || []).map(function (c) { return P.chModel(c, me); }); S.chLoaded = true;
+      if (!S.chF) { var cc = P.chCounts(S.ch, S.refq.length); S.chF = cc.active > 0 ? 'active' : (cc.all > 0 ? 'all' : 'active'); }
+      renderChallenges(); renderDisputes();
+    }).catch(function (e) { handleAuth(e); if (my !== S.seq.ch) return; S.chErr = true; renderChallenges(); });
+  }
+  function loadReferee() {
+    return fetchJSON('/api/users/me/referee-queue').then(function (d) {
+      // The server returns every challenge where you are the referee, as "challenges". Like the Social page, only the ones
+      // that are not settled or cancelled still need you.
+      var all = (d && (d.challenges || d.queue)) || [];
+      S.refq = all.filter(function (c) { var rs = String(c.rawStatus || c.status || ''); return rs !== 'RESOLVED' && rs !== 'CANCELLED'; });
+      renderReferee(); renderChallenges();
+    }).catch(function (e) { handleAuth(e); });
+  }
+  window.loadRefereeQueue = loadReferee;   // the dashboard's accept/decline code calls this after it succeeds
+  function renderReferee() {
+    var n = S.refq.length, al = $('pfRefAlert'), bd = $('pfTabBadge');
+    if (al) { al.style.display = n > 0 ? '' : 'none'; var an = $('pfRefAlertN'); if (an) an.textContent = n; var at = $('pfRefAlertTxt'); if (at) at.textContent = n === 1 ? 'referee request needs your decision' : 'referee requests need your decision'; }
+    if (bd) { bd.style.display = n > 0 ? '' : 'none'; bd.textContent = n; }
+  }
+  function refItem(c) {
+    var from = c.userA ? (P.str(c.userA.name) || maskPhone(c.userA.phone)) : 'Someone';
+    var ago = c.createdAt ? Math.max(0, Math.round((Date.now() - new Date(c.createdAt).getTime()) / 3600000)) + 'h ago' : '';
+    return '<div class="ref-item"><div class="ri-from">Nomination from <strong>' + esc(from) + '</strong> \u00B7 ' + esc(ago) + '</div><div class="ri-q">\u201C' + esc(c.question) + '\u201D</div><div class="ri-btns">' + (c.refereeAccepted
+      ? '<a class="pf-act" href="rada-friends.html">You accepted \u00B7 decide the result on the Social page</a>'
+      : '<button type="button" class="btn-ref-accept" data-cid="' + esc(c.id) + '" data-action="ACCEPT">Accept</button><button type="button" class="btn-ref-decline" data-cid="' + esc(c.id) + '" data-action="DECLINE">Decline</button>') + '</div></div>';
+  }
+  function chCard(x) {
+    var right = '', pills = '', acts = '', done = x.state === 'settled' || x.state === 'cancelled';
+    var base = '<span class="pf-pill">Pool: ' + P.kes(x.pool) + '</span>' + (x.referee ? '<span class="pf-pill">Referee: ' + esc(x.referee) + '</span>' : '<span class="pf-pill">No Referee</span>');
+    if (x.state === 'settled') {
+      if (x.outcome === 'won') right = '<span class="pf-pos">Won</span> <small>' + signed(x.amt) + '</small>';
+      else if (x.outcome === 'lost') right = '<span class="pf-neg">Lost</span> <small>' + signed(x.amt) + '</small>';
+      else if (x.outcome === 'tie') right = '<span class="pf-pur">Tie</span> <small>' + signed(x.amt) + '</small>';
+      else if (x.outcome === 'judged') right = '<span class="pf-pur">Judged</span> <small>as referee</small>';
+      else right = '<span class="pf-pur">Settled</span>';
+      pills = '<span class="pf-pill">\u2713 Settled</span>' + base; acts = '<a class="pf-act" href="rada-friends.html">View Receipt</a>';
+    } else if (x.state === 'cancelled') { right = '<span class="pf-goldt">Cancelled</span>'; pills = '<span class="pf-pill">Cancelled</span>' + base; acts = '<a class="pf-act" href="rada-friends.html">View Details</a>'; }
+    else if (x.state === 'dispute') { right = '<span class="pf-goldt">Dispute window</span> <small>' + esc(P.timeLeft(x.disputeMs > 0 ? x.disputeMs : x.expMs)) + ' left</small>'; pills = '<span class="pf-pill g">\u26A0 Dispute Window</span>' + base + '<span class="pf-pill">Fee: 5% \u2192 15%</span>'; acts = '<a class="pf-act pf-green" href="rada-friends.html">Resolve Now (5%)</a><a class="pf-act" href="rada-friends.html">View Details</a>'; }
+    else if (x.state === 'pending') { right = '<span class="pf-goldt">Waiting</span> <small>to start</small>'; pills = '<span class="pf-pill g">Pending</span>' + base; acts = '<a class="pf-act" href="rada-friends.html">View Details</a>'; }
+    else { right = x.expMs > 0 ? '<span style="color:var(--blue)">' + esc(P.timeLeft(x.expMs)) + '</span> <small>remaining</small>' : '<span style="color:var(--blue)">Ended</span> <small>awaiting result</small>'; pills = '<span class="pf-pill a">\u25CF Active</span>' + base; acts = '<button type="button" class="pf-act" data-act="share">Share</button><a class="pf-act" href="rada-friends.html">View Details</a>'; }
+    return '<div class="pf-cc' + (done ? ' pf-done' : '') + '" data-id="' + esc(x.id) + '"><div class="pf-cct"><div class="pf-ccq">\u201C' + esc(x.question) + '\u201D</div><div class="pf-ccr">' + right + '</div></div><div class="pf-pills">' + pills + '</div><div class="pf-acts">' + acts + '</div></div>';
+  }
+  function renderChallenges() {
+    var chips = $('pfChChips'), list = $('pfChList'), more = $('pfChMore'); if (!list) return;
+    if (S.chErr) { list.innerHTML = retryBtn('ch'); if (more) more.style.display = 'none'; return; }
+    if (!S.chLoaded) { list.innerHTML = skel(2); return; }
+    var c = P.chCounts(S.ch, S.refq.length), f = S.chF;
+    var h = chip('Active', c.active, f === 'active', 'chf', 'active');
+    if (c.pending > 0) h += chip('Pending', c.pending, f === 'pending', 'chf', 'pending');
+    h += chip('Settled', c.settled, f === 'settled', 'chf', 'settled');
+    if (c.cancelled > 0) h += chip('Cancelled', c.cancelled, f === 'cancelled', 'chf', 'cancelled');
+    if (c.judge > 0) h += chip('\u2696\uFE0F To judge', c.judge, f === 'judge', 'chf', 'judge', 'pf-red');
+    chips.innerHTML = h;
+    if (f === 'judge') { list.innerHTML = S.refq.length ? S.refq.map(refItem).join('') : '<div class="pf-empty">No referee requests right now.</div>'; if (more) more.style.display = 'none'; return; }
+    var rows = P.chSort(P.chFilter(S.ch, f), S.chSort), shown = rows.slice(0, S.chN);
+    if (!S.ch.length) list.innerHTML = '<div class="pf-empty">No challenges yet. <a href="rada-friends.html#create">Start one with a friend</a></div>';
+    else if (!rows.length) list.innerHTML = '<div class="pf-empty">Nothing here yet.</div>';
+    else list.innerHTML = shown.map(chCard).join('');
+    if (more) { more.style.display = rows.length > shown.length ? '' : 'none'; more.textContent = 'Show more (' + (rows.length - shown.length) + ' left)'; }
+  }
+  function renderDisputes() {
+    var el = $('disputeBanners'); if (!el) return;
+    el.innerHTML = S.ch.filter(function (x) { return x.state === 'dispute'; }).map(function (x) {
+      var ms = Math.max(0, x.disputeMs > 0 ? x.disputeMs : x.expMs), h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000), s = Math.floor((ms % 60000) / 1000);
+      function z(n) { return String(n).padStart(2, '0'); }
+      return '<div class="dispute-banner"><div class="db-icon">\u23F3</div><div class="db-body"><div class="db-label">Friends Challenge \u2014 Dispute Window Open</div>\u201C' + esc(x.question) + '\u201D \u00B7 Awaiting mutual agreement. Agree now at <strong>5% fee</strong> or admin resolves at <strong>15% fee</strong>.</div><div><div class="db-countdown">' + z(h) + ':' + z(m) + ':' + z(s) + '</div><div class="db-countdown-sub">remaining</div></div></div>';
+    }).join('');
+  }
+
+  /* ───────────── money ───────────── */
+  function loadMoney() {
+    S.txErr = false; var my = ++S.seq.tx;
+    return fetchJSON('/api/users/me/portfolio-history?period=all').then(function (d) { if (my !== S.seq.tx) return; S.tx = d.transactions || []; renderMoney(); }).catch(function (e) { handleAuth(e); if (my !== S.seq.tx) return; S.txErr = true; renderMoney(); });
+  }
+  function dayHead(p) { var dl = P.dayLabel(p); return dl === 'Today' || dl === 'Yesterday' ? dl + ' \u00B7 ' + p.d + ' ' + mon(p.m) : dl; }
+  function txRow(v) {
+    var cr = !v.cash, open = S.txOpen === v.key, amtCls = cr ? 'cr' : (v.dir === 'in' ? 'pf-pos' : 'pf-neg');
+    var small = cr ? '<small>Reward Credits</small>' : (v.credits ? '<small>incl. ' + P.kes(v.credits) + ' Reward Credits</small>' : '');
+    var subTxt = (v.p ? v.p.hh + ':' + v.p.mm : '') + (v.sub ? ' \u00B7 ' + v.sub : '');
+    var h = '<button type="button" class="pf-tx" data-act="txopen" data-k="' + esc(v.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '"><div class="pf-ico ' + (cr ? 'cr' : v.dir === 'in' ? 'in' : 'out') + '" aria-hidden="true">' + v.icon + '</div><div class="pf-tb"><div class="pf-tt">' + esc(v.title) + '</div><div class="pf-tsb">' + esc(subTxt) + '</div></div><div class="pf-ta ' + amtCls + '">' + (v.dir === 'in' ? '+' : '\u2212') + 'KES ' + P.fmt(v.amt) + (small ? ' ' + small : '') + '</div></button>';
+    if (open) {
+      h += '<div class="pf-det"><div>Type<b>' + esc(v.title) + '</b></div><div>When<b>' + esc(P.when(v.p)) + '</b></div>' + (v.receipt ? '<div>M-Pesa receipt<b>' + esc(v.receipt) + '</b></div>' : '') + '<div>Status<b>Completed</b></div>' + (v.balOk ? '<div>' + (cr ? 'Reward Credits after' : 'Balance after') + '<b>' + money(v.bal) + '</b></div>' : '') + '</div>';
+    }
+    return h;
+  }
+  function renderMoney() {
+    var chips = $('pfTxChips'), list = $('pfTxList'), more = $('pfTxMore'), sum = $('pfTxSum'); if (!list) return;
+    var note = $('pfTxNote');
+    if (S.txErr) { list.innerHTML = retryBtn('tx'); if (sum) sum.style.display = 'none'; if (more) more.style.display = 'none'; if (note) note.style.display = 'none'; return; }
+    if (S.tx === null) { list.innerHTML = skel(3); if (sum) sum.style.display = 'none'; if (note) note.style.display = 'none'; return; }
+    if (note) note.style.display = '';
+    var r = P.moneyList(S.tx, { period: S.txPeriod, cat: S.txCat, sort: S.txSort });
+    var h = chip('All', r.counts.all, S.txCat === 'all', 'txcat', 'all');
+    P.CAT_ORDER.forEach(function (c) { if (r.counts[c] > 0) h += chip(P.CAT_LABEL[c], r.counts[c], S.txCat === c, 'txcat', c); });
+    chips.innerHTML = h;
+    [].forEach.call($('pfTxPeriod').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === S.txPeriod ? 'true' : 'false'); });
+    var plabel = { '7d': 'last 7 days', '30d': 'last 30 days', '90d': 'last 90 days', '1y': 'last year' }[S.txPeriod];
+    // Deposits and withdrawals for the chosen period (whatever type filter is selected): the money that came in from
+    // M-Pesa and went back out to it. Winnings, stakes and rewards are not in these two figures.
+    var depK = P.moneyList(S.tx, { period: S.txPeriod, cat: 'deposit' }).totals.inKes, wdK = P.moneyList(S.tx, { period: S.txPeriod, cat: 'withdrawal' }).totals.outKes;
+    if (sum) { sum.style.display = ''; sum.innerHTML = '<div>' + r.totals.count + (r.totals.count === 1 ? ' record' : ' records') + '<b>' + esc(plabel) + '</b></div><div>Deposits<b class="pf-pos">+' + P.kes(depK) + '</b></div><div>Withdrawals<b class="pf-neg">\u2212' + P.kes(wdK) + '</b></div>'; }
+    var shown = r.items.slice(0, S.txN), html = '', last = '';
+    shown.forEach(function (v) { if (S.txSort !== 'large') { var hd = dayHead(v.p); if (hd !== last) { html += '<div class="pf-dg">' + esc(hd) + '</div>'; last = hd; } } html += txRow(v); });
+    if (!S.tx.length) list.innerHTML = '<div class="pf-empty">No money records yet. <button class="pf-link" type="button" onclick="openModal(\'depositModal\')">Make a deposit</button></div>';
+    else if (!r.items.length) list.innerHTML = '<div class="pf-empty">No records for these filters in the ' + esc(plabel) + '. Try a longer period.</div>';
+    else list.innerHTML = html;
+    if (more) { more.style.display = r.items.length > shown.length ? '' : 'none'; more.textContent = 'Show more (' + (r.items.length - shown.length) + ' left)'; }
+  }
+
+  /* ───────────── performance ───────────── */
+  function loadStats() {
+    var my = ++S.seq.st;
+    return fetchJSON('/api/users/me/stats').then(function (d) { if (my !== S.seq.st) return; S.stats = d; S.statsErr = false; renderTiles(); renderStats(); }).catch(function (e) { handleAuth(e); if (my !== S.seq.st) return; S.statsErr = true; renderStats(); });
+  }
+  function renderStats() {
+    var st = S.stats, sv = $('pfStStaked'), bv = $('pfStBest'), ring = $('pfRing'); if (!ring) return;
+    if (!st) { ring.innerHTML = S.statsErr ? retryBtn('stats') : ''; return; }
+    if (sv) sv.textContent = P.kes(st.totalVolume); if (bv) bv.textContent = Number(st.bestTrade) > 0 ? '+' + P.kes(st.bestTrade) : '\u2014';
+    var n = Number(st.totalTrades) || 0, w = Number(st.totalWins) || 0, l = Number(st.totalLosses) || 0, rate = n > 0 ? Math.round((Number(st.winRate) || 0) * 100) : 0, C = 2 * Math.PI * 34;
+    ring.innerHTML = '<svg width="86" height="86" viewBox="0 0 86 86" role="img" aria-label="Win rate ' + rate + ' percent"><circle cx="43" cy="43" r="34" fill="none" stroke="' + (n > 0 ? '#f3c2c9' : '#e5e0ff') + '" stroke-width="10"/>' + (n > 0 ? '<circle cx="43" cy="43" r="34" fill="none" stroke="#6d28d9" stroke-width="10" stroke-dasharray="' + (C * rate / 100) + ' 999" transform="rotate(-90 43 43)" stroke-linecap="round"/>' : '') + '<text x="43" y="48" text-anchor="middle" font-size="18" font-weight="800" fill="#6d28d9">' + (n > 0 ? rate + '%' : '\u2014') + '</text></svg><div style="flex:1"><div class="pf-barrow"><span>Won</span><b>' + w + '</b></div><div class="pf-bar"><i style="width:' + (n ? Math.round(100 * w / n) : 0) + '%;background:#6d28d9"></i></div><div class="pf-barrow" style="margin-top:9px"><span>Lost</span><b>' + l + '</b></div><div class="pf-bar"><i style="width:' + (n ? Math.round(100 * l / n) : 0) + '%;background:#CE1126"></i></div>' + (n === 0 ? '<div class="pf-hint">No settled forecasts yet.</div>' : '') + '</div>';
+  }
+  function loadChart(period) {
+    var key = period; S.chartErr = false;
+    if (S.chart[key]) { renderChart(); return Promise.resolve(); }
+    return fetchJSON('/api/users/me/portfolio-history?period=' + encodeURIComponent(period)).then(function (d) { S.chart[key] = d.chartData || { labels: [], portfolio: [], deposited: [] }; renderChart(); }).catch(function (e) { handleAuth(e); if (period === S.chartPeriod && !S.chart[period]) S.chartErr = true; renderChart(); });   /* only the period on screen may fail the chart: a late error from an earlier tap is ignored */
+  }
+  function renderChart() {
+    var el = $('pfChart'); if (!el) return;
+    [].forEach.call($('pfChartPeriod').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === S.chartPeriod ? 'true' : 'false'); });
+    if (S.chartErr) { el.innerHTML = retryBtn('chart'); return; }
+    var cd = S.chart[S.chartPeriod]; if (!cd) { el.innerHTML = '<div class="pf-skel" style="margin:6px 0;height:150px"></div>'; return; }
+    // Your server's chart: "portfolio" = the wallet's cash balance at the end of each day (open forecasts not included);
+    // "deposited" = deposits minus withdrawals since the account opened (it can go below zero).
+    var pv = P.thin(cd.portfolio, 60).map(function (v) { return P.num(v); }), dp = P.thin(cd.deposited, 60).map(function (v) { return P.num(v); }), lb = P.thin(cd.labels, 60);
+    if (pv.length < 2) { el.innerHTML = '<div class="pf-empty">Not enough history yet for a chart.</div>'; return; }
+    var all = pv.concat(dp);
+    if (all.every(function (v) { return v === 0; })) { el.innerHTML = '<div class="pf-empty">No wallet activity in this period yet.</div>'; return; }
+    var lo = Math.min.apply(null, all.concat([0])), hi = Math.max.apply(null, all.concat([0])), span = (hi - lo) || 1;
+    function y(v) { return (118 - ((v - lo) / span) * 100).toFixed(1); }
+    function pts(a) { return a.map(function (v, i) { return (10 + i * (320 / (a.length - 1))).toFixed(1) + ',' + y(v); }).join(' '); }
+    function lab(s) { var p = P.parts(String(s) + 'T09:00:00Z'); return p ? p.d + ' ' + mon(p.m) : ''; }
+    var zero = lo < 0 ? '<line x1="10" x2="330" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#665b8a" stroke-width="0.8" stroke-dasharray="2 3"/><text x="333" y="' + (Number(y(0)) + 3) + '" font-size="8" fill="#665b8a">0</text>' : '';
+    el.innerHTML = '<svg viewBox="0 0 340 150" width="100%" role="img" aria-label="Wallet balance and net deposits over time, from ' + esc(money(lo)) + ' to ' + esc(money(hi)) + '"><defs><linearGradient id="pfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d28d9" stop-opacity=".25"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></linearGradient></defs>'
+      + '<text x="10" y="10" font-size="9" fill="#6b5f8f">' + esc(money(hi)) + '</text><text x="10" y="131" font-size="9" fill="#6b5f8f">' + esc(money(lo)) + '</text>' + zero
+      + '<polygon points="' + pts(pv) + ' 330,' + y(lo) + ' 10,' + y(lo) + '" fill="url(#pfg)"/><polyline points="' + pts(dp) + '" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="4 4"/><polyline points="' + pts(pv) + '" fill="none" stroke="#6d28d9" stroke-width="2.5" stroke-linejoin="round"/>'
+      + '<text x="10" y="146" font-size="9" fill="#6b5f8f">' + esc(lab(lb[0])) + '</text><text x="330" y="146" font-size="9" text-anchor="end" fill="#6b5f8f">' + esc(lab(lb[lb.length - 1])) + '</text></svg>';
+  }
+
+  /* ───────────── keep the balance honest after a deposit or withdrawal ───────────── */
+  var poll = null;
+  /* Coming back to the page after being away: bring the wallet, forecasts, challenges and money history up to date. */
+  var hiddenAt = 0;
+  function refreshAll() {
+    S.chart = {}; S.tx = null; loadProfile(); loadForecasts(); loadStats(); loadChallenges(); loadReferee();
+    if (S.tab === 'money') { renderMoney(); loadMoney(); } else if (S.tab === 'performance') { renderChart(); loadChart(S.chartPeriod); }
+    live('Updated.');
+  }
+  function onVisibility() {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (!hiddenAt) return; var away = Date.now() - hiddenAt; hiddenAt = 0;
+    if (away >= S.awayMs && window.radaUser) refreshAll();
+  }
+  document.addEventListener('visibilitychange', onVisibility);
+  function moneyStale() { S.tx = null; if (S.tab === 'money') { renderMoney(); loadMoney(); } }
+  function startBalancePoll() {
+    if (poll) clearInterval(poll);
+    var started = Date.now(), base = Number((window.radaUser || {}).balanceKes) || 0;
+    poll = setInterval(function () {
+      if (Date.now() - started > 150000) { clearInterval(poll); poll = null; return; }
+      if (document.hidden) return;
+      fetchJSON('/api/users/me/profile').then(function (d) {
+        if (d && d.user && Number(d.user.balanceKes) !== base) { clearInterval(poll); poll = null; loadProfile(); moneyStale(); live('Payment received. Your balance has been updated.'); }
+      }).catch(function () {});
+    }, 4000);
+  }
+  function watchPayments() {
+    var orig = window.userFetch; if (typeof orig !== 'function' || orig.__pf) return;
+    window.userFetch = function (path) {
+      var p = orig.apply(this, arguments);
+      try {
+        var s = String(path);
+        if (/\/api\/payments\/(deposit|withdraw)(\?|$)/.test(s)) p.then(function (r) { if (r && r.ok) { if (/deposit/.test(s)) startBalancePoll(); else { loadProfile(); moneyStale(); } } }).catch(function () {});
+      } catch (e) {}
+      return p;
+    };
+    window.userFetch.__pf = true;
+  }
+
+  /* ───────────── tabs, events, links ───────────── */
+  function setTab(name, fromUser) {
+    if (TABS.indexOf(name) < 0) name = 'forecasts'; S.tab = name; renderTiles();
+    TABS.forEach(function (t) { var b = $('pfTab-' + t), p = $('pfPanel-' + t), on = t === name; if (b) { b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } if (p) p.hidden = !on; });
+    if (name === 'money' && S.tx === null && !S.txErr) loadMoney();
+    if (name === 'performance') { if (!S.chart[S.chartPeriod]) loadChart(S.chartPeriod); else renderChart(); }
+    if (fromUser) {
+      try { history.replaceState(null, '', location.pathname + location.search + '#' + name); } catch (e) {}
+      // on phones and tablets the wallet area is tall: bring the tabs up under the header so the list is in view
+      if (window.innerWidth < 1100) {
+        var tb = $('pfTabs'), root = $('pfRoot');
+        if (tb && root) {
+          var off = parseInt(getComputedStyle(root).getPropertyValue('--pf-sticky'), 10) || 0, top = tb.getBoundingClientRect().top;
+          if (top > off + 8) { var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: window.scrollY + top - off, behavior: calm ? 'auto' : 'smooth' }); }
+        }
+      }
+    }
+  }
+  function applyHash() {
+    var h = (location.hash || '').replace('#', '').toLowerCase(); if (!h) return;
+    var legacy = { transactions: 'money', predictions: 'forecasts' }; if (legacy[h]) h = legacy[h];
+    if (h === 'deposit' || h === 'withdraw' || h === 'suggest') {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      if (typeof openModal === 'function') openModal(h === 'deposit' ? 'depositModal' : h === 'withdraw' ? 'withdrawModal' : 'suggestModal');
+    } else if (TABS.indexOf(h) >= 0) setTab(h, false);
+  }
+  function onClick(e) {
+    var t = e.target.closest ? e.target.closest('[data-act],button[data-cid]') : null; if (!t) return;
+    if (t.hasAttribute('data-cid') && !t.hasAttribute('data-act')) { if (typeof handleRefById === 'function') handleRefById(t, t.getAttribute('data-action')); return; }
+    var a = t.getAttribute('data-act'), v = t.getAttribute('data-v');
+    switch (a) {
+      case 'tab': setTab(v, true); break;
+      case 'fcf': S.fcF = v; S.fcN = PAGE; renderForecasts(); break;
+      case 'fcmore': S.fcN += PAGE; renderForecasts(); break;
+      case 'chf': S.chF = v; S.chN = PAGE; renderChallenges(); break;
+      case 'chmore': S.chN += PAGE; renderChallenges(); break;
+      case 'judge': S.chF = 'judge'; setTab('challenges', true); renderChallenges(); break;
+      case 'txcat': S.txCat = v; S.txN = PAGE; S.txOpen = ''; renderMoney(); break;
+      case 'txper': S.txPeriod = v; S.txN = PAGE; S.txOpen = ''; renderMoney(); break;
+      case 'txmore': S.txN += PAGE; renderMoney(); break;
+      case 'txopen': var k = t.getAttribute('data-k'); S.txOpen = S.txOpen === k ? '' : k; renderMoney(); break;
+      case 'chartper': S.chartPeriod = v; loadChart(v); break;
+      case 'share': if (typeof radaDashShare === 'function') radaDashShare(); break;
+      case 'help': if (typeof openGetHelp === 'function') openGetHelp(); break;
+      case 'nameedit': nameOpen(true); break;
+      case 'namecancel': nameOpen(false); break;
+      case 'namesave': saveDisplayName(); break;
+      case 'nameclear': clearDisplayName(); break;
+      case 'retry': if (v === 'fc') { S.fcLoaded = false; renderForecasts(); loadForecasts(); } else if (v === 'ch') { S.chLoaded = false; renderChallenges(); loadChallenges(); } else if (v === 'tx') { S.tx = null; renderMoney(); loadMoney(); } else if (v === 'stats') loadStats(); else if (v === 'chart') { renderChart(); loadChart(S.chartPeriod); } break;
+    }
+  }
+  function onChange(e) {
+    var t = e.target, a = t.getAttribute && t.getAttribute('data-act'); if (!a) return;
+    if (a === 'fcsort') { S.fcSort = t.value; S.fcN = PAGE; renderForecasts(); }
+    else if (a === 'chsort') { S.chSort = t.value; S.chN = PAGE; renderChallenges(); }
+    else if (a === 'txsort') { S.txSort = t.value; S.txN = PAGE; S.txOpen = ''; renderMoney(); }
+  }
+  function onKey(e) {
+    if (!e.target.closest || !e.target.closest('#pfTabs')) return;
+    var i = TABS.indexOf(S.tab), n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : -1;
+    if (n < 0) return; e.preventDefault(); n = (n + TABS.length) % TABS.length; setTab(TABS[n], true); var b = $('pfTab-' + TABS[n]); if (b) b.focus();
+  }
+  function onNameKey(e) { if (e.target && e.target.id === 'displayNameInput') { if (e.key === 'Enter') { e.preventDefault(); saveDisplayName(); } else if (e.key === 'Escape') nameOpen(false); } }
+
+  function init() {
+    if (S.inited) return; S.inited = true;
+    var root = $('pfRoot'); if (!root) return;
+    if (!window.radaUser) { showSignedOut(); return; }
+    root.addEventListener('click', onClick); root.addEventListener('change', onChange); root.addEventListener('keydown', onKey); root.addEventListener('keydown', onNameKey);
+    S.bonus = Number(window.radaUser.bonusBalanceKes) || 0;
+    renderWallet(); initName(); renderForecasts(); renderChallenges(); renderMoney(); watchPayments();
+    applyHash(); window.addEventListener('hashchange', applyHash);
+    loadProfile(); loadForecasts(); loadStats(); loadChallenges(); loadReferee();
+  }
+  window.PFUI = { refreshAll: refreshAll, refresh: function () { loadProfile(); moneyStale(); }, moneyStale: moneyStale, startBalancePoll: startBalancePoll, init: init, S: S, setTab: setTab, loadReferee: loadReferee, renderWallet: renderWallet, initName: initName, nameOpen: nameOpen };
+  window.addEventListener('load', init);
+})();
+
 </script>
 
 
 
-<script>// ── Display name management ───────────────────────────────────────────────────
+<script id="pf-name">// ── Display name (same server call and rules as before; shown as one line with an inline editor) ──
 function maskPhone(phone) {
   if (!phone) return '0***';
+  phone = String(phone);   // a damaged value must never break the page
   var local = phone.startsWith('254') ? '0' + phone.slice(3) : phone;
   if (local.length < 7) return local.slice(0, 2) + '***';
   return local.slice(0, 4) + '***' + local.slice(-3);
 }
 
-function initDisplayNameSection() {
-  var stored = null;
-  try { stored = JSON.parse(localStorage.getItem('rada_user') || 'null'); } catch(e) {}
-  if (!stored) return;
-  var input = document.getElementById('displayNameInput');
-  var curVal = document.getElementById('nameCurrentVal');
-  if (input && stored.name) input.value = stored.name;
-  if (curVal) curVal.textContent = stored.name || maskPhone(stored.phone) || '—';
-}
-
 function saveDisplayName() {
   var input = document.getElementById('displayNameInput');
   var msg   = document.getElementById('nameMsg');
-  var val   = (input ? input.value : '').trim();
-  if (val && val.length < 2) {
-    if (msg) { msg.textContent = 'Name must be at least 2 characters.'; msg.style.color = '#ce1126'; msg.style.display = 'block'; }
-    return;
-  }
-  fetch(API_BASE + '/api/users/me/profile', {
+  var raw   = (input ? input.value : '').trim();
+  // Invisible and direction-changing characters (zero-width space, soft hyphen, left/right marks, the right-to-left override and its
+  // relatives, the invisible math operators and isolates, the byte-order mark) are removed: a name made of them would look blank on the
+  // leaderboard and an override could flip the text. The joiners used by emoji and several scripts (U+200C, U+200D) are kept.
+  var val   = raw.replace(/[\u00AD\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g, '').trim();
+  function say(text, color) { if (window.__pfNameT) { clearTimeout(window.__pfNameT); window.__pfNameT = 0; } if (msg) { msg.textContent = text; msg.style.color = color; msg.style.display = 'block'; } }   // a newer message cancels an older message's hide timer
+  if (raw && !val) { say('Please use letters or numbers in your name.', '#ce1126'); return; }
+  if (val && val.length < 2) { say('Name must be at least 2 characters.', '#ce1126'); return; }
+  if (val.length > 80) { say('Name can be at most 80 characters.', '#ce1126'); return; }
+  var sb = document.querySelector('[data-act="namesave"]');
+  if (sb) { if (sb.disabled) return; sb.disabled = true; sb.textContent = 'Saving…'; }
+  function done() { if (sb) { sb.disabled = false; sb.textContent = 'Save'; } }
+  userFetch('/api/users/me/profile', {   // shared helper: same headers and credentials, and an expired session goes to sign-in
     method:      'PATCH',
     headers:     { 'Content-Type': 'application/json' },
     credentials: 'include',
@@ -1779,21 +2564,19 @@ function saveDisplayName() {
   })
   .then(function(r) { return r.json(); })
   .then(function(d) {
-    if (d.success) {
+    done();
+    if (d.success || d.message === 'No changes') {      // the server says "No changes" when the name is the same: that is fine
       var stored = null;
       try { stored = JSON.parse(localStorage.getItem('rada_user') || 'null'); } catch(e) {}
-      if (stored) { stored.name = d.user.name; localStorage.setItem('rada_user', JSON.stringify(stored)); }
-      var curVal = document.getElementById('nameCurrentVal');
-      if (curVal) curVal.textContent = d.user.name || maskPhone(stored && stored.phone) || '—';
-      if (msg) { msg.textContent = val ? 'Name saved!' : 'Name cleared — showing as masked number.'; msg.style.color = '#16a34a'; msg.style.display = 'block'; }
-      setTimeout(function() { if (msg) msg.style.display = 'none'; }, 3000);
+      if (stored && d.user) { stored.name = d.user.name; localStorage.setItem('rada_user', JSON.stringify(stored)); if (window.radaUser) window.radaUser.name = d.user.name; }
+      if (window.PFUI) { PFUI.initName(); PFUI.nameOpen(false); }
+      say(val ? 'Name saved!' : 'Name cleared — showing as masked number.', '#16a34a');
+      window.__pfNameT = setTimeout(function() { if (msg) msg.style.display = 'none'; window.__pfNameT = 0; }, 3000);
     } else {
-      if (msg) { msg.textContent = d.error || 'Could not save.'; msg.style.color = '#ce1126'; msg.style.display = 'block'; }
+      say(d.error || 'Could not save.', '#ce1126');
     }
   })
-  .catch(function() {
-    if (msg) { msg.textContent = 'Network error. Try again.'; msg.style.color = '#ce1126'; msg.style.display = 'block'; }
-  });
+  .catch(function() { done(); say('Network error. Try again.', '#ce1126'); });
 }
 
 function clearDisplayName() {
@@ -1803,6 +2586,7 @@ function clearDisplayName() {
 }
 
 function logOut(){fetch('https://api.checkrada.co.ke/api/auth/logout',{method:'POST',credentials:'include'}).finally(function(){localStorage.removeItem('rada_user');localStorage.removeItem('rada_token');closeAccountTray();window.location.href='rada-auth.html';});}</script>
+</script>
 
 <div class="m-bot-nav" id="mBotNav"><button class="m-bot-item" id="botHomeBtn" onclick="botHomeClick()"><span class="mbi">🏠</span><span>Home</span></button><button class="m-bot-item" id="botSearchBtn" onclick="botSearchClick()"><span class="mbi">🔍</span><span>Search Events</span></button><button class="m-bot-fab" onclick="openPredictSheet()"><div class="m-fab-circle">✦<div class="m-fab-badge" id="mFabBadge">0</div></div><span>Predict</span></button><button class="m-bot-item" id="botLiveBtn" onclick="botLiveClick()"><span class="mbi">📡</span><span>Live</span></button><button class="m-bot-item" id="botAccountBtn" onclick="openAccountTray()"><span class="mbi">👤</span><span>Account</span></button></div>
 <div class="notif-overlay" id="notifOverlay" onclick="if(event.target===this)closeNotifTray()"><div class="notif-tray"><div class="notif-tray-head"><div class="notif-tray-title">🔔 Notifications</div><button class="notif-mark-read" onclick="markAllRead()">Mark all read</button></div><div class="notif-tray-body" id="notifTrayBody"><div class="notif-empty">Loading...</div></div></div></div>
@@ -1810,7 +2594,7 @@ function logOut(){fetch('https://api.checkrada.co.ke/api/auth/logout',{method:'P
 <div class="multi-overlay" id="multiOverlay" onclick="if(event.target===this)closeMultiSheet()"><div class="multi-sheet"><div class="multi-sheet-handle"></div><div class="multi-sheet-head"><div class="multi-sheet-title">📋 Multi-Forecast</div><div class="multi-sheet-sub">Each forecast is independent — one wrong call does not affect the rest</div></div><div class="multi-sheet-body" id="multiSheetBody"><div class="multi-empty">No forecasts queued. Tap &quot;+ Multi&quot; on any market card.</div></div><div class="multi-sheet-foot"><div class="multi-totals"><div class="multi-total-row"><span class="mtr-label">Total stake</span><span class="mtr-val" id="multiTotalStake">KES 0</span></div><div class="multi-total-row"><span class="mtr-label">Fees (5% each)</span><span class="mtr-val" id="multiTotalFee">KES 0</span></div></div><div class="multi-payment-info" id="multiPayInfo"></div><button class="btn-submit-multi" id="multiSubmitBtn" disabled onclick="submitMultiForecast()">Submit All via M-Pesa &rarr;</button></div></div></div>
 <div class="account-overlay" id="accountOverlay" onclick="if(event.target===this)closeAccountTray()"><div class="account-sheet"><div class="acc-sheet-handle"></div><div id="accLoggedOut"><div class="acc-head"><div class="acc-avatar">👤</div><div><div class="acc-name-txt">Welcome to CheckRada</div><div class="acc-bal-txt" style="color:#9284b8">Sign in to start forecasting</div></div></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-auth.html'"><span class="acc-row-icon">🔑</span><span class="acc-row-label">Log In</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-auth.html'"><span class="acc-row-icon">✨</span><span class="acc-row-label">Create Account</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-about.html'"><span class="acc-row-icon">ℹ️</span><span class="acc-row-label">About CheckRada</span><span class="acc-row-arrow">&#8250;</span></div>
 <div class="acc-row" onclick="closeAccountTray();openGetHelp()"><span class="acc-row-icon">🆘</span><span class="acc-row-label">Get Help</span><span class="acc-row-arrow">&#8250;</span></div>
-</div><div id="accLoggedIn" style="display:none"><div class="acc-head"><div class="acc-avatar">🧑🏾</div><div><div class="acc-name-txt" id="accUserName">Forecaster</div><div class="acc-bal-txt" id="accUserBal">&#9679; KES 0 available</div></div></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-portfolio.html'"><span class="acc-row-icon">◎</span><span class="acc-row-label">My Portfolio</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-dashboard.html#deposit'"><span class="acc-row-icon">📥</span><span class="acc-row-label">Deposit via M-Pesa</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-dashboard.html#withdraw'"><span class="acc-row-icon">📤</span><span class="acc-row-label">Withdraw</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row acc-refer-row" onclick="openReferSheet()" style="display:none"><span class="acc-row-icon">🎁</span><span class="acc-row-label">Refer a Friend</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();openGetHelp()"><span class="acc-row-icon">🆘</span><span class="acc-row-label">Get Help</span><span class="acc-row-arrow">&#8250;</span></div>
+</div><div id="accLoggedIn" style="display:none"><div class="acc-head"><div class="acc-avatar">🧑🏾</div><div><div class="acc-name-txt" id="accUserName">Forecaster</div><div class="acc-bal-txt" id="accUserBal">&#9679; KES 0 available</div></div></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-portfolio.html'"><span class="acc-row-icon">◎</span><span class="acc-row-label">My Portfolio</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();openModal('depositModal')"><span class="acc-row-icon">📥</span><span class="acc-row-label">Deposit via M-Pesa</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();openModal('withdrawModal')"><span class="acc-row-icon">📤</span><span class="acc-row-label">Withdraw</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row acc-refer-row" onclick="openReferSheet()" style="display:none"><span class="acc-row-icon">🎁</span><span class="acc-row-label">Refer a Friend</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();openGetHelp()"><span class="acc-row-icon">🆘</span><span class="acc-row-label">Get Help</span><span class="acc-row-arrow">&#8250;</span></div>
 <div class="acc-row danger" onclick="logOut()"><span class="acc-row-icon">🚪</span><span class="acc-row-label">Log Out</span><span class="acc-row-arrow">&#8250;</span></div></div></div></div><script>function logOut(){fetch('https://api.checkrada.co.ke/api/auth/logout',{method:'POST',credentials:'include'}).finally(function(){localStorage.removeItem("rada_user");localStorage.removeItem("rada_token");closeAccountTray();window.location.href="rada-auth.html";});}</script>
 
 <script>
@@ -1844,9 +2628,9 @@ function userFetch(path, options) {
   });
 }
 
-// Deposit/Withdraw redirect to dashboard (modals live there)
-function openDeposit()  { window.location.href = 'rada-dashboard.html#deposit';  }
-function openWithdraw() { window.location.href = 'rada-dashboard.html#withdraw'; }
+// Deposit/Withdraw reopen the Deposit and Withdraw windows on this page
+function openDeposit()  { openModal('depositModal'); }
+function openWithdraw() { openModal('withdrawModal'); }
 
 // ── Referral config (loaded async) ───────────────────────────────────────────
 var referralActive = true;  // default ON for demo; overridden by backend
@@ -1945,7 +2729,7 @@ function loadNotifications() {
       REFEREE_NOMINATED:'⚖️', PROMO:'📢', MARKET_PROBABILITY_SHIFT:'📈'
     };
     body.innerHTML = notifs.map(n => `
-      <div class="notif-item ${n.read ? '' : 'unread'}" data-notif-id="${n.id}" onclick="tapNotif(event, '${n.id}','${n.link||''}')">
+      <div class="notif-item ${n.read ? '' : 'unread'}" data-notif-id="${esc(n.id)}" onclick="tapNotif(event, '${pfJsAttr(n.id)}','${pfJsAttr(n.link||'')}')">
         <div class="notif-icon">${icons[n.type] || '🔔'}</div>
         <div class="notif-content">
           <div class="notif-title-txt">${esc(n.title||'')} </div>
@@ -1958,6 +2742,7 @@ function loadNotifications() {
     body.innerHTML = '<div class="notif-empty">Could not load notifications</div>';
   });
 }
+function pfJsAttr(v) { return String(v == null ? '' : v).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\x22').replace(/</g, '\\x3c').replace(/>/g, '\\x3e').replace(/&/g, '\\x26').replace(/[\r\n\u2028\u2029]/g, ' '); }
 function tapNotif(event, id, link) {
   closeNotifTray();
 
@@ -1990,7 +2775,8 @@ function tapNotif(event, id, link) {
     }).catch(function() { /* best-effort — don't block navigation */ });
   }
 
-  if (link) window.location.href = link;
+  // only links inside this site are followed: "javascript:" or another site is ignored
+  if (link && /^\/(?!\/)[\w\-.\/?=&#%]*$/.test(String(link))) window.location.href = link;
 }
 function markAllRead() {
   fetch(API_BASE + '/api/users/me/notifications/read', {
@@ -2006,6 +2792,7 @@ function markAllRead() {
 }
 function timeAgo(iso) {
   var mins = Math.floor((Date.now() - new Date(iso)) / 60000);
+  if (!isFinite(mins)) return '';   // unreadable date: show nothing rather than "NaNd ago"
   if (mins < 1) return 'just now';
   if (mins < 60) return mins + 'm ago';
   var hrs = Math.floor(mins / 60);
@@ -2696,7 +3483,7 @@ function shareReferWhatsApp() {
     .catch(function(){});
 
   var msg = "I've been using CheckRada to predict Kenyan events outcomes and winning real money. Join me — use my code " + code + " and we both get KES " + reward + ". checkrada.co.ke/rada-auth.html?ref=" + code;
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 
 // ── Get Help → WhatsApp direct ───────────────────────────────────────────────
@@ -2709,7 +3496,7 @@ function openGetHelp() {
       if (num) {
         var msg = 'Hi CheckRada Support, I need some help with my account.';
         var url = 'https://wa.me/' + num.replace(/[^0-9]/g,'') + '?text=' + encodeURIComponent(msg);
-        window.open(url, '_blank');
+        window.open(url, '_blank', 'noopener');
       } else {
         // Fallback to FAQ page if no WhatsApp number configured
         window.location.href = 'rada-faq.html';
@@ -2719,6 +3506,39 @@ function openGetHelp() {
       window.location.href = 'rada-faq.html';
     });
 }
+</script>
+<script id="pf-config">
+// ── carried over word for word from the old Dashboard: fills in the admin-set reward and royalty figures in the Suggest window ──
+(function loadPublicConfigDashboard() {
+  if (typeof API_BASE === 'undefined') return;
+  fetch(API_BASE + '/api/config/public', { credentials: 'omit' })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(cfg) {
+      if (!cfg) return;
+      var rate = Number(cfg.creatorRoyaltyRate);
+      var threshold = Number(cfg.creatorRoyaltyThresholdKes);
+      var reward = Number(cfg.suggestionRewardKes);
+      if (!isNaN(rate)) {
+        var ratePct = (rate * 100).toFixed(rate < 0.01 ? 2 : 1).replace(/0+$/, '').replace(/\.$/, '') + '%';
+        var rpEl = document.getElementById('cfgRatePctBanner');
+        if (rpEl) rpEl.textContent = ratePct;
+      }
+      if (!isNaN(threshold)) {
+        var thStr = 'KES ' + threshold.toLocaleString();
+        var thEl = document.getElementById('cfgThresholdBanner');
+        if (thEl) thEl.textContent = thStr;
+      }
+      if (!isNaN(reward)) {
+        var rwStr = 'KES ' + reward.toLocaleString();
+        window.__publicCfgSuggestionStr = rwStr;
+        ['cfgSuggestionRewardFab','cfgSuggestionRewardBanner1','cfgSuggestionRewardBanner2'].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = rwStr;
+        });
+      }
+    })
+    .catch(function() { /* silent fallback to placeholder defaults */ });
+})();
 </script>
 </body>
 </html>

@@ -394,7 +394,7 @@ body::after{content:'';position:fixed;top:-200px;left:50%;transform:translateX(-
               <div class="sv-title" id="sv-title">Welcome to CheckRada!</div>
               <div class="sv-sub" id="sv-sub">Your account is live. Start by depositing via M-Pesa and making your first forecast.<br><br>Your phone number is your CheckRada identity.</div>
               <button class="btn-primary" id="sv-cta-primary" onclick="window.location='rada-markets.html'">Browse Markets →</button>
-              <button class="btn-outline" id="sv-cta-secondary" onclick="window.location='rada-dashboard.html'" style="margin-top:8px;">Go to My Dashboard</button>
+              <button class="btn-outline" id="sv-cta-secondary" onclick="window.location='rada-portfolio.html'" style="margin-top:8px;">Go to My Portfolio</button>
             </div>
           </div>
         </div>
@@ -563,7 +563,7 @@ function verifyOTP() {
         document.getElementById('sv-title').textContent = 'Welcome back 🎉';
         document.getElementById('sv-sub').innerHTML = 'Great to see you again. Your portfolio and open forecasts are waiting.<br><br>Your phone number is your CheckRada identity.';
         document.getElementById('sv-cta-primary').textContent = 'Go to My Dashboard →';
-        document.getElementById('sv-cta-primary').onclick = function() { window.location = 'rada-dashboard.html'; };
+        document.getElementById('sv-cta-primary').onclick = function() { window.location = 'rada-portfolio.html'; };
         document.getElementById('sv-cta-secondary').textContent = 'Browse Markets';
         document.getElementById('sv-cta-secondary').onclick = function() { window.location = 'rada-markets.html'; };
         document.getElementById('sv-cta-secondary').style.display = '';
