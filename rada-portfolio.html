@@ -1091,6 +1091,12 @@ nav a.active { color: #8b5cf6 !important; background: rgba(109,40,217,0.12) !imp
 .pf-tl{font-size:10px;font-weight:700;color:var(--text-dim);letter-spacing:.4px;min-height:25px;line-height:1.25;text-transform:uppercase}
 .pf-tv{font-size:16px;font-weight:800;margin-top:3px;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-ts{font-size:10px;color:var(--text-dim);margin-top:1px;line-height:1.25}
+/* phones only: a long amount (5 or more digits) puts a small currency code above the figure; the other tiles in that row sit on the same bottom line */
+@media (max-width:699px){
+  .pf-tv[data-long="1"]{display:flex;flex-direction:column;align-items:flex-start}
+  .pf-tv[data-long="1"] .pf-tcode{font-size:10px;line-height:1.1;letter-spacing:.3px;font-weight:700}
+  .pf-tiles.pf-has-long .pf-tv[data-long="0"]{padding-top:11px}
+}
 
 /* alerts above the tabs */
 .pf-alert{margin-top:12px;display:flex;align-items:center;gap:10px;background:#fff7e6;border:1px solid rgba(201,125,10,.35);border-radius:14px;padding:10px 12px;font-size:13px}
@@ -1384,8 +1390,8 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
       </section>
 
       <div class="pf-tiles" aria-label="Summary">
-        <div class="pf-tile"><div class="pf-tl">Active</div><div class="pf-tv pf-pur" id="pfTileActive">&mdash;</div><div class="pf-ts">KES staked</div></div>
-        <div class="pf-tile"><div class="pf-tl">Total Profit</div><div class="pf-tv" id="pfTilePnl">&mdash;</div><div class="pf-ts" id="pfTilePnlSub">KES, from forecasts</div></div>
+        <div class="pf-tile"><div class="pf-tl">Active</div><div class="pf-tv pf-pur" id="pfTileActive">&mdash;</div><div class="pf-ts" id="pfTileActiveSub">staked</div></div>
+        <div class="pf-tile"><div class="pf-tl">Total Profit</div><div class="pf-tv" id="pfTilePnl">&mdash;</div><div class="pf-ts" id="pfTilePnlSub">from forecasts</div></div>
         <div class="pf-tile"><div class="pf-tl">Win rate</div><div class="pf-tv pf-goldt" id="pfTileWin">&mdash;</div><div class="pf-ts" id="pfTileWinSub">&nbsp;</div></div>
         <div class="pf-tile"><div class="pf-tl">Reward Credits</div><div class="pf-tv pf-pur" id="pfTileCredits">&mdash;</div><div class="pf-ts">not withdrawable</div></div>
       </div>
@@ -1888,8 +1894,12 @@ var PFC = (function () {
   /* text from the server: a string or a finite number is kept, anything else (an object, null, a damaged value) becomes empty, so "[object Object]" or "null" can never reach the screen */
   function str(v) { return typeof v === 'string' ? v : (typeof v === 'number' && isFinite(v)) ? String(v) : ''; }
   function fmt(n) { return Math.abs(Math.round(num(n))).toLocaleString('en-US'); }
-  function kes(n) { return 'KES ' + fmt(n); }
-  function signedKes(n, dir) { return (dir === 'in' ? '+' : '\u2212') + 'KES ' + fmt(n); }
+  /* The currency code lives here and nowhere else on this page's own displays. It is KES unless the server's profile names another 3-letter code. */
+  var CUR = 'KES';
+  function setCur(c) { c = (typeof c === 'string') ? c.trim().toUpperCase() : ''; if (/^[A-Z]{3}$/.test(c)) CUR = c; }
+  function cur() { return CUR; }
+  function kes(n) { return CUR + ' ' + fmt(n); }
+  function signedKes(n, dir) { return (dir === 'in' ? '+' : '\u2212') + CUR + ' ' + fmt(n); }
 
   /* ── Nairobi time ── */
   var dtf = null;
@@ -2067,7 +2077,13 @@ var PFC = (function () {
     var st = str(c.status), pool = num(c.totalPool), fee = num(c.platformFeeKes), stake = num(c.stakePerPerson);
     var isA = !!(c.userA && c.userA.id === meId), isB = !!(c.userB && c.userB.id === meId), isRef = !!(c.referee && c.referee.id === meId) && !isA && !isB;
     var state = st === 'RESOLVED' ? 'settled' : st === 'CANCELLED' ? 'cancelled' : st === 'DISPUTED' ? 'dispute' : /^PENDING_(PAYMENT|JOIN|BOTH|A|B)$/.test(st) ? 'pending' : 'active';
-    var o = { id: c.id, question: str(c.question), state: state, pool: pool, stake: stake, fee: fee, role: isRef ? 'referee' : (isA || isB) ? 'player' : 'other', referee: c.referee ? (str(c.referee.name) || maskNum(c.referee.phone)) : '', ts: Date.parse(c.createdAt) || 0,
+    // held = this customer's own stake that is already paid and not yet settled or cancelled (referees put in nothing).
+    // PENDING_PAYMENT = still waiting for the creator's M-Pesa payment: only the wallet part already taken (the saved pool figure, never more than the stake) is held; PENDING_JOIN = creator paid, waiting for the opponent;
+    // PENDING_BOTH = nobody has staked; PENDING_B = A has staked; PENDING_A = B has staked.
+    var held = 0;
+    if (state === 'active' || state === 'dispute') { if (isA || isB) held = stake; }
+    else if (state === 'pending') { if (st === 'PENDING_PAYMENT') { if (isA) held = Math.min(Math.max(pool, 0), stake); } else if ((st === 'PENDING_JOIN' && isA) || (st === 'PENDING_B' && isA) || (st === 'PENDING_A' && isB)) held = stake; }
+    var o = { id: c.id, question: str(c.question), state: state, status: st, held: held, pool: pool, stake: stake, fee: fee, role: isRef ? 'referee' : (isA || isB) ? 'player' : 'other', referee: c.referee ? (str(c.referee.name) || maskNum(c.referee.phone)) : '', ts: Date.parse(c.createdAt) || 0,
       expMs: c.eventExpiresAt ? Date.parse(c.eventExpiresAt) - now : 0, disputeMs: c.disputeDeadline ? Date.parse(c.disputeDeadline) - now : 0, outcome: '', amt: 0 };
     if (state === 'settled') {
       var res = str(c.resolution);
@@ -2079,6 +2095,7 @@ var PFC = (function () {
     }
     return o;
   }
+  function chHeld(list) { return (list || []).reduce(function (s, x) { return s + (x.held > 0 ? x.held : 0); }, 0); }
   function chCounts(list, referee) { var c = { all: list.length, active: 0, pending: 0, settled: 0, cancelled: 0, judge: referee || 0 }; list.forEach(function (x) { if (x.state === 'active' || x.state === 'dispute') c.active++; else c[x.state] = (c[x.state] || 0) + 1; }); return c; }
   function chFilter(list, f) { if (f === 'all') return list.slice(); if (f === 'active') return list.filter(function (x) { return x.state === 'active' || x.state === 'dispute'; }); return list.filter(function (x) { return x.state === f; }); }
   function chSort(list, s) { var a = list.slice(); a.sort(function (x, y) { if (s === 'pool') return y.pool - x.pool || y.ts - x.ts; if (s === 'time') { var ax = x.expMs > 0 ? x.expMs : Infinity, ay = y.expMs > 0 ? y.expMs : Infinity; return ax - ay || y.ts - x.ts; } return y.ts - x.ts; }); return a; }
@@ -2088,7 +2105,7 @@ var PFC = (function () {
   function thin(arr, max) { if (!arr || arr.length <= max) return arr || []; var out = [], step = (arr.length - 1) / (max - 1); for (var i = 0; i < max; i++) out.push(arr[Math.round(i * step)]); return out; }
 
   return { MON: MON, str: str, num: num, fmt: fmt, kes: kes, signedKes: signedKes, parts: parts, dayLabel: dayLabel, when: when, scrub: scrub, clip: clip, txView: txView, moneyList: moneyList, CAT_ORDER: CAT_ORDER, CAT_LABEL: CAT_LABEL,
-    fcModel: fcModel, voidModel: voidModel, fcCounts: fcCounts, fcFilter: fcFilter, fcSort: fcSort, inPlay: inPlay, chModel: chModel, chCounts: chCounts, chFilter: chFilter, chSort: chSort, timeLeft: timeLeft, thin: thin };
+    fcModel: fcModel, voidModel: voidModel, fcCounts: fcCounts, fcFilter: fcFilter, fcSort: fcSort, inPlay: inPlay, chModel: chModel, chHeld: chHeld, cur: cur, setCur: setCur, chCounts: chCounts, chFilter: chFilter, chSort: chSort, timeLeft: timeLeft, thin: thin };
 })();
 
 </script>
@@ -2098,8 +2115,8 @@ var PFC = (function () {
   'use strict';
   var P = PFC, PAGE = 20, TABS = ['forecasts', 'challenges', 'money', 'performance'];
   function $(id) { return document.getElementById(id); }
-  function money(n) { n = Number(n) || 0; return (n < 0 ? '\u2212' : '') + 'KES ' + P.fmt(n); }
-  function signed(n) { n = Math.round(Number(n) || 0); return (n < 0 ? '\u2212' : n > 0 ? '+' : '') + 'KES ' + P.fmt(n); }
+  function money(n) { n = Number(n) || 0; return (n < 0 ? '\u2212' : '') + P.cur() + ' ' + P.fmt(n); }
+  function signed(n) { n = Math.round(Number(n) || 0); return (n < 0 ? '\u2212' : n > 0 ? '+' : '') + P.cur() + ' ' + P.fmt(n); }
   function mon(m) { return P.MON[m - 1]; }
 
   var S = { bonus: 0, fc: [], fcLoaded: false, fcErr: false, fcF: null, fcSort: 'close', fcN: PAGE,
@@ -2131,7 +2148,7 @@ var PFC = (function () {
     var cl = $('pfCreditsLine'), cv = $('pfCreditsVal');
     if (cl) cl.style.display = bonus > 0 ? '' : 'none';
     if (cv) cv.textContent = money(bonus);
-    var tc = $('pfTileCredits'); if (tc) tc.textContent = money(bonus);
+    var tc = $('pfTileCredits'); if (tc) tileMoney(tc, bonus);
     // the sign must survive everywhere the balance appears (a balance can be negative after an adjustment)
     var m = $('mTopBal'); if (m) m.textContent = money(bal);
     var h = $('balDisplay'); if (h) h.textContent = (bal < 0 ? '\u2212' : '') + P.fmt(bal);
@@ -2145,25 +2162,34 @@ var PFC = (function () {
       var u = d && d.user; if (!u) return;
       var stored = null; try { stored = JSON.parse(localStorage.getItem('rada_user') || 'null'); } catch (e) {}
       var merged = Object.assign({}, stored || {}, { id: u.id, name: u.name, phone: u.phone, balanceKes: Number(u.balanceKes), bonusBalanceKes: Number(u.bonusBalanceKes || 0), kycStatus: u.kycStatus });
+      P.setCur(u.currency);   // the server does not send one yet, so this stays KES
       try { localStorage.setItem('rada_user', JSON.stringify(merged)); } catch (e) {}
       window.radaUser = merged; S.bonus = Number(u.bonusBalanceKes || 0);
       renderWallet(); initName();
     }).catch(handleAuth);
   }
   function renderTiles() {
-    var a = $('pfTileActive'); if (a) a.textContent = S.fcLoaded ? P.fmt(P.inPlay(S.fc)) : '\u2014';
     var st = S.stats, pnl = $('pfTilePnl'), psub = $('pfTilePnlSub'), win = $('pfTileWin'), ws = $('pfTileWinSub');
     // The two tiles follow the tab: Forecasts = forecasts, Challenges = challenges, Money and Performance = both together.
     var sc = S.tab === 'forecasts' ? 'f' : S.tab === 'challenges' ? 'c' : 'all';
-    if (psub) psub.textContent = sc === 'f' ? 'KES, from forecasts' : sc === 'c' ? 'KES, from challenges' : 'KES, forecasts + challenges';
+    if (psub) psub.textContent = sc === 'f' ? 'from forecasts' : sc === 'c' ? 'from challenges' : 'forecasts + challenges';
+    // Active follows the tab like the other two: money staked in open forecasts, in challenges (stake already paid), or both.
+    var a = $('pfTileActive'), asub = $('pfTileActiveSub');
+    if (asub) asub.textContent = sc === 'all' ? 'forecasts + challenges' : 'staked';
+    if (a) {
+      var fOk = S.fcLoaded, cOk = S.chLoaded;
+      var need = sc === 'f' ? fOk : sc === 'c' ? cOk : (fOk && cOk);
+      if (!need) tileText(a, '\u2014');
+      else tileMoney(a, (sc !== 'c' ? P.inPlay(S.fc) : 0) + (sc !== 'f' ? P.chHeld(S.ch) : 0));
+    }
     if (!st) { fitTiles(); return; }
     var num = function (v) { var n = Number(v); return isFinite(n) ? n : null; };
     var fp = num(st.forecastProfitKes), cp = num(st.challengeProfitKes);
     // Total Profit = profit on wins, never shown below 0 (the server already floors each figure; the page does too)
     var profit = sc === 'f' ? fp : sc === 'c' ? cp : (fp === null || cp === null ? null : fp + cp);
     if (pnl) {
-      if (profit === null) { pnl.textContent = '\u2014'; pnl.className = 'pf-tv'; }   // server not updated yet
-      else { profit = Math.round(Math.max(0, profit)); pnl.textContent = P.fmt(profit); pnl.className = 'pf-tv ' + (profit > 0 ? 'pf-pos' : ''); }   /* never below 0; colour follows the number shown */
+      if (profit === null) { tileText(pnl, '\u2014'); pnl.className = 'pf-tv'; }   // server not updated yet
+      else { profit = Math.round(Math.max(0, profit)); tileMoney(pnl, profit); pnl.className = 'pf-tv ' + (profit > 0 ? 'pf-pos' : ''); }   /* never below 0; colour follows the number shown */
     }
     var count = function (v) { var n = num(v); return (n !== null && n >= 0) ? n : null; };   // a count is never negative; anything else is treated as missing
     var fw = count(st.totalWins) || 0, fl = count(st.totalLosses) || 0, cw = count(st.challengeWins), cl = count(st.challengeLosses), ct = count(st.challengeTies) || 0;
@@ -2179,11 +2205,23 @@ var PFC = (function () {
 
   /* Tiles keep one row on phones: a long number first shrinks a little (down to 11 px); only if it still does not fit,
      the tiles go two per row on that screen. Normal amounts are never touched. */
+  /* A tile value: the currency code and the figure sit on one line ("KES 720"). On phones, a figure of 5 or more digits puts the code above it. */
+  function tileText(el, t) { if (!el) return; el.textContent = t; el.setAttribute('data-long', '0'); }
+  function tileMoney(el, n) {
+    if (!el) return; n = Math.round(Number(n) || 0);
+    el.innerHTML = '<span class="pf-tcode">' + esc(P.cur()) + '</span> <span class="pf-tfig">' + (n < 0 ? '\u2212' : '') + P.fmt(n) + '</span>';
+    el.setAttribute('data-long', String(Math.abs(n)).length >= 5 ? '1' : '0');
+  }
+  // True width of the text inside a value (fractional, not rounded), so a figure that is even a fraction too wide is shrunk instead of showing "..."
+  function textW(e) { var r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; }
+  function tooWide(e) { return textW(e) > e.getBoundingClientRect().width - 0.5; }
   function fitTiles() {
     var box = document.querySelector('#pfRoot .pf-tiles'); if (!box) return;
     box.classList.remove('pf-tiles-2');
-    var els = box.querySelectorAll('.pf-tv'), bad = false;
-    [].forEach.call(els, function (e) { e.style.fontSize = ''; var fs = parseFloat(getComputedStyle(e).fontSize) || 16; while (e.scrollWidth > e.clientWidth + 1 && fs > 11) { fs -= 1; e.style.fontSize = fs + 'px'; } if (e.scrollWidth > e.clientWidth + 1) bad = true; });
+    var els = box.querySelectorAll('.pf-tv'), bad = false, anyLong = false;
+    [].forEach.call(els, function (e) { if (e.getAttribute('data-long') === '1') anyLong = true; });
+    box.classList.toggle('pf-has-long', anyLong);
+    [].forEach.call(els, function (e) { e.style.fontSize = ''; var fs = parseFloat(getComputedStyle(e).fontSize) || 16; while (tooWide(e) && fs > 11) { fs -= 1; e.style.fontSize = fs + 'px'; } if (tooWide(e)) bad = true; });
     if (bad) { box.classList.add('pf-tiles-2'); [].forEach.call(els, function (e) { e.style.fontSize = ''; }); }
   }
   var fitT = null; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitTiles, 150); });
@@ -2261,7 +2299,7 @@ var PFC = (function () {
     return fetchJSON('/api/challenges').then(function (d) {
       if (my !== S.seq.ch) return;
       var me = (window.radaUser || {}).id;
-      S.ch = (d.challenges || []).map(function (c) { return P.chModel(c, me); }); S.chLoaded = true;
+      S.ch = (d.challenges || []).map(function (c) { return P.chModel(c, me); }); S.chLoaded = true; renderTiles();
       if (!S.chF) { var cc = P.chCounts(S.ch, S.refq.length); S.chF = cc.active > 0 ? 'active' : (cc.all > 0 ? 'all' : 'active'); }
       renderChallenges(); renderDisputes();
     }).catch(function (e) { handleAuth(e); if (my !== S.seq.ch) return; S.chErr = true; renderChallenges(); });
