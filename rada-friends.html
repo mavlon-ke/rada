@@ -1818,7 +1818,12 @@ function renderMyChallenges() {
     // A question where I am only the judge (not Friend A or B) gets the same judge card as the Referee/Judge Queue.
     var meId = radaUser && radaUser.id ? radaUser.id : null;
     var jq = (meId && c.aId !== meId && c.bId !== meId) ? REF_QUEUE.filter(function(r) { return r.id === c.id; })[0] : null;
-    return ltRow('my:' + c.id, c.q, ltRemaining(c.expiresAt), '', badges, jq ? judgeQueueCard(jq) : challengeCard(c, true), 'View Details');
+    // Only the judge, but the Referee/Judge Queue has not loaded (yet, or it failed): show a short note, never the friend card.
+    var onlyJudge = !!(meId && c.aId !== meId && c.bId !== meId && c.referee && c.referee.id === meId);
+    var detail = jq ? judgeQueueCard(jq)
+      : onlyJudge ? '<div class="jq-wait">⚖️ You are the judge on this question. Use the Referee/Judge Queue to act on it.</div>'
+      : challengeCard(c, true);
+    return ltRow('my:' + c.id, c.q, ltRemaining(c.expiresAt), '', badges, detail, 'View Details');
   }).join('');
 }
 function setMyFilter(f) { myFilter = f; myFilterTouched = true; renderMyChallenges(); }
