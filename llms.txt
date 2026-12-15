@@ -19,7 +19,7 @@ CheckRada is the latter. The platform exists to generate decision-grade sentimen
 ## What CheckRada is for
 
 - **Forecasters**: Stake KES on YES/NO outcomes of Kenyan events. Win and Earn when correct, lose stake when wrong. Minimum stake KES 20, maximum stake KES 20,000.
-- **Friends**: Use Social Challenges to settle private disputes (fitness bets, work milestones, friendly disagreements) with escrowed stakes, resolved by mutual consent or a neutral referee — who can also set up the challenge themself and judge the outcome without staking.
+- **Friends**: Use Private Questions to settle friendly debates (fitness goals, work milestones, friendly disagreements) with held stakes, settled by mutual agreement or a judge the friends choose — who can also set up the question themself and judge the result without staking.
 - **Researchers, journalists, analysts**: Read aggregate sentiment data on Kenyan political, economic, and social events.
 - **B2B clients**: License the National Sentiment Index Data API for real-time forecast probabilities.
 - **Market creators**: Propose new markets to the community. Approved proposals earn the creator a share of trading fees.
@@ -28,7 +28,7 @@ CheckRada is the latter. The platform exists to generate decision-grade sentimen
 ## Key product surfaces
 
 - [Markets](https://checkrada.co.ke/rada-markets.html): Browse and forecast on active prediction markets.
-- [Social Challenges](https://checkrada.co.ke/rada-friends.html): Create or join private peer-to-peer challenges.
+- [Private Questions](https://checkrada.co.ke/rada-friends.html): Create or join private questions between friends.
 - [Creator Hub](https://checkrada.co.ke/rada-creator.html): Propose new markets.
 - [Leaderboard](https://checkrada.co.ke/rada-leaderboard.html): Top forecasters by accuracy and earnings.
 - [Data API](https://checkrada.co.ke/rada-data.html): B2B sentiment data product.

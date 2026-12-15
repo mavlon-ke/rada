@@ -13,7 +13,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CheckRada">
-  <meta property="og:title" content="CheckRada — Social Challenges">
+  <meta property="og:title" content="Private Questions: Settle Friendly Debates | CheckRada">
   <meta property="og:description" content="Ask a private YES/NO question between friends. Settle friendly debates, match predictions and group milestones.">
   <meta property="og:url" content="https://checkrada.co.ke/rada-friends.html">
   <meta property="og:image" content="https://checkrada.co.ke/assets/og/og-markets.png">
@@ -24,7 +24,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CheckRada — Social Challenges">
+  <meta name="twitter:title" content="Private Questions: Settle Friendly Debates | CheckRada">
   <meta name="twitter:description" content="Ask a private YES/NO question between friends. Settle friendly debates, match predictions and group milestones.">
   <meta name="twitter:image" content="https://checkrada.co.ke/assets/og/og-markets.png">
   <meta name="twitter:site" content="@checkrada">
@@ -769,6 +769,7 @@ nav{padding:14px 24px;display:flex;align-items:center;justify-content:space-betw
 .m-sec-nav::-webkit-scrollbar { display:none; }
 .m-sec-item { display:flex;flex-direction:column;align-items:center;padding:7px 8px 5px;gap:2px;font-size:10px;font-weight:700;color:#665b8a;white-space:nowrap;flex:1;min-width:0;border-bottom:2.5px solid transparent;margin-bottom:-2px;cursor:pointer;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;background:none;border-left:none;border-right:none;border-top:none;font-family:inherit;transition:color 0.15s;justify-content:center; }
 .m-sec-item .msi { font-size:0.9rem;line-height:1; }
+.m-sec-item .msi-img { display:block;width:26px;height:auto; }
 .m-sec-item.active { color:#6d28d9;border-bottom-color:#6d28d9; }
 .m-bot-nav { display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-top:1.5px solid #e5e0ff;padding:6px 4px env(safe-area-inset-bottom,10px);box-shadow:0 -4px 20px rgba(109,40,217,0.07);align-items:flex-end; }
 @media(max-width:767px){ .m-bot-nav { display:flex; } }
@@ -1019,7 +1020,108 @@ nav{padding:14px 24px;display:flex;align-items:center;justify-content:space-betw
 .create-mode-tab{flex:1;padding:12px 8px;font-size:0.75rem;font-weight:700;border:none;background:transparent;cursor:pointer;color:var(--text-dim);border-bottom:2px solid transparent;transition:all .15s;}
 .create-mode-tab.active{color:var(--purple);border-bottom-color:var(--purple);}
 .referee-pair-row{background:var(--bg3);border-radius:10px;padding:10px 12px;border:1px solid var(--border);}
+
+/* ===== RELEASE 2: Private page layout ===== */
+.pv-hero{text-align:center;margin:4px auto 18px;}
+.pv-title{text-align:center;margin-bottom:10px;}
+.pv-sub{text-align:center;margin:0 auto 18px;max-width:520px;}
+.join-bar{background:var(--bg2);border:1px solid rgba(109,40,217,0.18);border-radius:14px;padding:12px 14px;margin:0 auto 18px;max-width:520px;}
+.jb-title{font-weight:700;font-size:0.82rem;color:var(--purple);margin-bottom:8px;}
+.join-bar .jc-input-row{margin-top:0;}
+.join-bar .jc-input{flex:1;min-width:0;width:auto;}
+.join-bar .btn-join{color:#fff;white-space:nowrap;}
+.settle-choose{text-align:center;font-weight:700;font-size:0.85rem;color:var(--purple);margin:0 0 10px;}
+.settle-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0;}
+.settle-card{position:relative;text-align:left;background:var(--bg2);border:1px solid rgba(109,40,217,0.18);border-radius:14px;padding:12px 28px 12px 12px;cursor:pointer;font-family:var(--font);display:block;color:var(--text-mid);}
+.settle-card[aria-expanded="true"]{background:var(--purple-dim);border-color:rgba(109,40,217,0.5);border-bottom-left-radius:0;border-bottom-right-radius:0;}
+.st-h2{display:block;font-weight:700;font-size:0.9rem;color:var(--purple);margin-bottom:4px;}
+.st-h3{display:block;font-size:0.72rem;line-height:1.4;font-weight:400;color:var(--text-mid);}
+.st-caret{position:absolute;right:10px;top:12px;color:var(--purple);font-size:0.8rem;transition:transform .15s;}
+.settle-card[aria-expanded="true"] .st-caret{transform:rotate(180deg);}
+.settle-panel{border:1px solid rgba(109,40,217,0.5);border-radius:0 0 14px 14px;background:var(--bg2);padding:14px;margin-top:-1px;}
+.settle-panel[hidden]{display:none;}
+.pv-form{padding:0;}
+.judge-switch{display:flex;gap:4px;background:var(--bg3);border-radius:10px;padding:4px;margin-bottom:14px;}
+.judge-switch button{flex:1;padding:9px 6px;border:none;border-radius:8px;background:transparent;font-family:var(--font);font-size:0.74rem;font-weight:700;color:var(--text-dim);cursor:pointer;}
+.judge-switch button.active{background:#fff;color:var(--purple);box-shadow:0 1px 4px rgba(0,0,0,0.08);}
+.stake-line{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+.stake-line .mf-input{flex:1;min-width:0;}
+.stake-lbl{font-size:0.72rem;color:var(--text-dim);white-space:nowrap;}
+.chip-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px;}
+.stake-chip{min-height:34px;min-width:38px;padding:0 6px;border-radius:17px;border:1px solid var(--border);background:#fff;font-family:var(--font);font-size:0.72rem;font-weight:700;color:var(--text-mid);cursor:pointer;}
+.stake-chip.on{background:var(--purple);border-color:var(--purple);color:#fff;}
+.pv-note{font-size:10px;color:var(--text-dim);line-height:1.5;margin:4px 0 8px;}
+/* list tabs */
+.lt-tabs{display:flex;border-bottom:2px solid rgba(109,40,217,0.12);margin:22px 0 14px;}
+.lt-tab{flex:1;text-align:center;padding:11px 2px 10px;font-size:0.8rem;font-weight:600;color:var(--text-dim);background:none;border:0;position:relative;min-height:44px;font-family:var(--font);cursor:pointer;}
+.lt-tab[aria-selected="true"]{color:var(--purple);font-weight:700;}
+.lt-tab[aria-selected="true"]:after{content:'';position:absolute;left:14%;right:14%;bottom:-2px;height:3px;border-radius:3px;background:var(--purple);}
+.lt-tab i{font-style:normal;background:#ce1126;color:#fff;font-size:10px;border-radius:8px;padding:1px 5px;margin-left:3px;vertical-align:2px;}
+.lt-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;align-items:center;}
+.lt-chip{min-height:36px;padding:0 13px;border-radius:18px;background:#fff;border:1px solid rgba(109,40,217,0.18);font-size:0.78rem;font-weight:600;color:var(--text-mid);font-family:var(--font);cursor:pointer;}
+.lt-chip u{text-decoration:none;font-size:0.68rem;opacity:.7;margin-left:3px;}
+.lt-chip[aria-pressed="true"]{background:var(--purple);color:#fff;border-color:var(--purple);}
+.lt-sort{min-height:36px;border-radius:10px;border:1px solid rgba(109,40,217,0.18);background:#fff;padding:0 10px;font-family:var(--font);font-size:0.78rem;font-weight:600;color:var(--text-mid);margin-bottom:10px;}
+.lt-filters .lt-sort{margin-bottom:0;}
+.lt-list{background:var(--bg2);border:1px solid rgba(109,40,217,0.12);border-radius:14px;overflow:hidden;margin-bottom:32px;}
+.lt-list:empty{display:none;}
+.lt-row{padding:14px;border-top:1px solid rgba(109,40,217,0.10);}
+.lt-row:first-child{border-top:0;}
+.lt-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;}
+.lt-q{font-weight:700;font-size:0.9rem;line-height:1.35;word-break:break-word;}
+.lt-time{font-size:0.7rem;color:#1d4ed8;font-weight:700;text-align:right;white-space:nowrap;line-height:1.3;}
+.lt-time.lt-won{color:#166534;}
+.lt-time.lt-lost{color:#b91c1c;}
+.lt-time.lt-neutral{color:#8f5400;}
+.lt-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+.lt-badge{font-size:0.7rem;font-weight:700;padding:4px 10px;border-radius:10px;background:var(--bg3);color:var(--text-mid);}
+.lt-badge.b-active{background:var(--purple-dim);color:var(--purple);}
+.lt-badge.b-warn{background:rgba(244,185,66,0.15);color:#8f5400;}
+.lt-badge.b-bad{background:rgba(206,17,38,0.08);color:#b91c1c;}
+.lt-detail-btn{min-height:36px;padding:0 14px;border-radius:10px;border:0;background:var(--purple-dim);color:var(--purple);font-family:var(--font);font-weight:700;font-size:0.78rem;cursor:pointer;}
+.lt-detail{margin-top:12px;}
+.lt-detail[hidden]{display:none;}
+.lt-detail .challenge-card{box-shadow:none;}
+.lt-empty{background:var(--bg2);border:1px dashed var(--border);border-radius:14px;padding:28px 18px;text-align:center;color:var(--text-dim);font-size:0.85rem;line-height:1.6;margin-bottom:32px;}
+.jq-head{font-size:0.78rem;font-weight:700;color:var(--purple);margin-bottom:6px;}
+.jq-friends{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;}
+.jq-friend{background:var(--bg3);border-radius:10px;padding:6px 10px;font-size:0.78rem;font-weight:700;}
+.jq-friend small{font-weight:600;color:var(--text-dim);margin-left:4px;}
+.jq-vs{font-size:0.7rem;color:var(--text-dim);}
+.jq-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;}
+.jq-btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(109,40,217,0.25);background:var(--purple-dim);color:var(--purple);font-family:var(--font);font-weight:700;font-size:0.8rem;cursor:pointer;flex:1;min-width:96px;}
+.jq-btn.b-red{background:rgba(206,17,38,0.06);border-color:rgba(206,17,38,0.25);color:#b91c1c;}
+.jq-btn.b-gold{background:rgba(244,185,66,0.15);border-color:rgba(244,185,66,0.4);color:#8f5400;}
+.jq-btn.b-green{background:#15803d;border-color:#15803d;color:#fff;flex:0 0 auto;}
+.jq-btn.b-ghost{background:#fff;flex:0 0 auto;}
+.jq-note{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:0.7rem;color:var(--text-dim);}
+.jq-wait{font-size:0.78rem;color:var(--text-dim);margin:6px 0;}
+@media(max-width:380px){.settle-cards{gap:8px;}.st-h3{font-size:10px;}}
+@media(min-width:820px){.settle-panel{padding:20px;}}
+.lt-list.is-empty{background:none;border:0;overflow:visible;margin-bottom:32px;}
+.lt-list.is-empty .lt-empty{margin-bottom:0;}
+.ss-q{font-weight:700;font-size:0.92rem;line-height:1.4;margin:0 0 6px;word-break:break-word;}
+.ss-meta{font-size:0.74rem;color:var(--text-dim);margin-bottom:12px;}
+.ss-steps{text-align:left;font-size:0.76rem;color:var(--text-mid);line-height:1.6;background:var(--bg3);border-radius:10px;padding:10px 14px;margin:0 0 14px;}
+.ss-btn-row{display:flex;gap:8px;margin-bottom:8px;}
+.ss-btn-row .btn-create{margin:0;flex:1;padding:12px 8px;font-size:0.82rem;}
+.jp-overlay{position:fixed;inset:0;background:rgba(20,10,50,0.55);z-index:10000;display:flex;align-items:flex-end;justify-content:center;padding:0;}
+@media(min-width:600px){.jp-overlay{align-items:center;padding:20px;}}
+.jp-card{background:#fff;width:100%;max-width:440px;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));}
+@media(min-width:600px){.jp-card{border-radius:20px;}}
+.jp-title{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--purple);margin-bottom:8px;}
+.jp-q{font-weight:700;font-size:1rem;line-height:1.4;margin-bottom:12px;word-break:break-word;}
+.jp-rows{background:var(--bg3);border-radius:12px;padding:6px 14px;margin-bottom:14px;}
+.jp-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:0.82rem;border-top:1px solid rgba(109,40,217,0.10);}
+.jp-row:first-child{border-top:0;}
+.jp-row span:first-child{color:var(--text-dim);}
+.jp-row span:last-child{font-weight:700;text-align:right;word-break:break-word;}
+.jp-note{font-size:0.7rem;color:var(--text-dim);line-height:1.5;margin-bottom:12px;}
+.jp-btns{display:flex;gap:8px;}
+.jp-btns button{flex:1;min-height:46px;border-radius:12px;font-family:var(--font);font-weight:700;font-size:0.88rem;cursor:pointer;border:1px solid rgba(109,40,217,0.25);background:#fff;color:var(--purple);}
+.jp-btns button.jp-go{background:var(--purple);border-color:var(--purple);color:#fff;flex:2;}
 .pair-phones{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;}
+@media(max-width:479px){.pair-phones{grid-template-columns:1fr;}}
 
 </style>
 <!-- Google Analytics GA4 -->
@@ -1082,7 +1184,7 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
 <!-- M-SEC-NAV -->
 <div class="m-sec-nav" id="mSecNav">
   <a class="m-sec-item" href="rada-markets.html"><span class="msi">◈</span>Questions</a>
-  <a class="m-sec-item active" href="rada-friends.html"><span class="msi">🤝</span>Private</a>
+  <a class="m-sec-item active" href="rada-friends.html"><span class="msi"><img class="msi-img" src="assets/icons/pinky-promise-84.png" srcset="assets/icons/pinky-promise-84.png 1x, assets/icons/pinky-promise-168.png 2x" width="26" height="16" alt=""></span>Private</a>
   <a class="m-sec-item" href="rada-creator.html"><span class="msi">💡</span>Creator</a>
   <a class="m-sec-item m-sec-portfolio" href="rada-portfolio.html" style="display:none;"><span class="msi">◎</span>Portfolio</a>
   <a class="m-sec-item" href="rada-leaderboard.html"><span class="msi">⊞</span>Leaders</a>
@@ -1148,203 +1250,195 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
 <div class="page-wrap">
 
   <!-- HERO -->
-  <div class="page-tag">🤝 Social Escrow · Private Challenges</div>
-  <h1 class="page-title">Social Challenge.<br><em>Settle It Fairly.</em></h1>
-  <p class="page-sub">Friendly disputes, fitness bets, work milestones. Create a private YES/NO challenge, nominate a Referee, and let M-Pesa handle the payout automatically — fairly and transparently.</p>
+  <div class="pv-hero">
+    <h1 class="page-title pv-title">Private Questions<br><em>Private Bets</em></h1>
+    <p class="page-sub pv-sub">Ask a private YES/NO question between friends. Settle friendly debates, match predictions and group milestones.</p>
+  </div>
 
-  <!-- INLINE CREATE CHALLENGE FORM -->
-  <div class="create-card" id="inlineCreateCard">
-    <div class="create-card-head">
-      <div class="create-card-icon" id="createCardIcon">🤝</div>
-      <div>
-        <div class="create-card-title" id="createCardTitle">Create a Social Challenge</div>
-        <div class="create-card-sub" id="createCardSub">Private · 5% forecasting fee · Max KES 20,000 · Min KES 20</div>
-      </div>
+  <!-- JOIN BAR -->
+  <div class="join-bar">
+    <div class="jb-title">🔑 Have a Question Code?</div>
+    <div class="jc-input-row">
+      <input class="jc-input" id="joinCodeInput" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" oninput="this.value=this.value.toUpperCase()">
+      <button class="btn-join" onclick="joinChallenge()">Join →</button>
     </div>
+  </div>
 
-    <!-- MODE TABS -->
-    <div class="create-mode-tabs">
-      <button class="create-mode-tab active" id="tabChallenger" onclick="setCreateMode('challenger')">🤝 Create as Challenger</button>
-      <button class="create-mode-tab" id="tabReferee" onclick="setCreateMode('referee')">⚖️ Create as Referee</button>
-    </div>
-
-    <!-- CHALLENGER FORM VIEW -->
-    <div id="formView" class="create-card-body">
-
-      <label class="mf-label">The Challenge Question</label>
-      <input class="mf-input" id="cfQuestion" placeholder="e.g. Will I beat John to the Office on Monday?">
-
-      <!-- Multi-row friends section -->
-      <label class="mf-label" style="margin-top:16px;">Challenge Friends <span style="font-weight:400;color:var(--text-dim);font-size:0.68rem;">(up to 100 · each can have a different stake)</span></label>
-      <div id="friendRowsContainer" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px;margin-bottom:8px;">
-        <!-- Friend rows injected by JS -->
-      </div>
-      <button type="button" id="addFriendBtn" onclick="addFriendRow()"
-        style="width:100%;padding:9px;border:1.5px dashed rgba(109,40,217,0.3);border-radius:10px;background:transparent;color:var(--purple);font-size:0.75rem;font-weight:600;cursor:pointer;margin-bottom:12px;">
-        + Add Another Friend
+  <!-- CHOOSE HOW TO SETTLE -->
+  <div id="inlineCreateCard">
+    <div class="settle-choose">👇 Choose How To Settle It</div>
+    <div class="settle-cards">
+      <button type="button" class="settle-card" id="stMutual" aria-expanded="false" aria-controls="panelMutual" onclick="toggleSettle('mutual')">
+        <span class="st-h2">Mutual Agree</span><span class="st-caret" aria-hidden="true">▾</span>
+        <span class="st-h3">You and your friend both confirm the result. No third person needed.</span>
       </button>
+      <button type="button" class="settle-card" id="stJudge" aria-expanded="false" aria-controls="panelJudge" onclick="toggleSettle('judge')">
+        <span class="st-h2">Referee / Judge</span><span class="st-caret" aria-hidden="true">▾</span>
+        <span class="st-h3">A neutral person you pick decides the result. You both accept it.</span>
+      </button>
+    </div>
 
-      <!-- Live summary (shown when ≥1 valid row) -->
-      <div id="challengeSummary" style="display:none;background:rgba(109,40,217,0.06);border:1px solid rgba(109,40,217,0.15);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.72rem;">
-        <div style="font-weight:700;color:var(--purple);margin-bottom:6px;" id="summaryTitle">1 Challenge · KES 0 total</div>
-        <div style="display:flex;gap:16px;flex-wrap:wrap;">
-          <span style="color:var(--text-dim);">Wallet: <strong id="summaryWallet" style="color:var(--text);">KES 0</strong></span>
-          <span id="summaryMpesaRow" style="display:none;color:var(--text-dim);">M-Pesa: <strong id="summaryMpesa" style="color:var(--purple);">KES 0</strong></span>
+    <!-- MUTUAL PANEL (also holds the "Someone I pick judges" form while that switch is on) -->
+    <div class="settle-panel" id="panelMutual" hidden>
+      <div id="slotMutual">
+        <div id="challengerWrap">
+          <!-- CHALLENGER FORM VIEW -->
+          <div id="formView" class="pv-form">
+
+            <label class="mf-label">The Question</label>
+            <input class="mf-input" id="cfQuestion" placeholder="e.g. Will I beat John to the office on Monday?">
+
+            <div class="referee-field" id="refereeField" style="margin-top:14px;">
+              <label class="mf-label">Judge's Phone</label>
+              <div style="position:relative">
+                <input class="mf-input" id="cfReferee" placeholder="07XX XXX XXX" maxlength="12" oninput="validatePhone('cfReferee','phoneStatusRef')">
+                <span id="phoneStatusRef" class="phone-status"></span>
+              </div>
+              <div class="field-hint">The judge must be a registered CheckRada user and will be asked to accept or decline.</div>
+            </div>
+
+            <label class="mf-label" style="margin-top:14px;">Your Friend <span style="font-weight:400;color:var(--text-dim);font-size:0.68rem;">(up to 100 · each can have a different stake)</span></label>
+            <div id="friendRowsContainer" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px;margin-bottom:8px;">
+              <!-- Friend rows injected by JS -->
+            </div>
+            <button type="button" id="addFriendBtn" onclick="addFriendRow()"
+              style="width:100%;padding:9px;border:1.5px dashed rgba(109,40,217,0.3);border-radius:10px;background:transparent;color:var(--purple);font-size:0.75rem;font-weight:600;cursor:pointer;margin-bottom:12px;">
+              + Add another friend
+            </button>
+
+            <!-- Live summary (shown when ≥1 valid row) -->
+            <div id="challengeSummary" style="display:none;background:rgba(109,40,217,0.06);border:1px solid rgba(109,40,217,0.15);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.72rem;">
+              <div style="font-weight:700;color:var(--purple);margin-bottom:6px;" id="summaryTitle">1 Question · 0 total</div>
+              <div style="display:flex;gap:16px;flex-wrap:wrap;">
+                <span style="color:var(--text-dim);">Wallet: <strong id="summaryWallet" style="color:var(--text);">0</strong></span>
+                <span id="summaryMpesaRow" style="display:none;color:var(--text-dim);">M-Pesa: <strong id="summaryMpesa" style="color:var(--purple);">0</strong></span>
+              </div>
+              <div id="summarySkipped" style="display:none;margin-top:4px;color:#b45309;font-size:0.68rem;"></div>
+            </div>
+
+            <!-- Settlement type is chosen by the two cards above. These stay in the page (hidden) because createChallenges() reads the selected one. -->
+            <div class="res-type-grid" style="display:none;">
+              <div class="res-type-btn" data-type="referee"></div>
+              <div class="res-type-btn selected" data-type="mutual"></div>
+            </div>
+
+            <label class="mf-label">Deadline</label>
+            <input class="mf-input" id="cfDeadline" type="date">
+
+            <div style="margin-top:14px;">
+              <label class="mf-label">Your Nickname <span style="font-weight:400;color:var(--text-dim);">(optional)</span></label>
+              <input class="mf-input" id="cfAliasA" placeholder="e.g. Kamau">
+            </div>
+
+            <button class="btn-create" id="createBtn" onclick="createChallenges()" style="margin-top:16px;">Create Question →</button>
+            <div id="challengeWalletBreakdown" style="text-align:center;font-size:0.65rem;color:#665b8a;margin:6px 0 4px;min-height:16px;line-height:1.5;"></div>
+            <div style="background:rgba(244,185,66,0.10);border:1px solid rgba(244,185,66,0.3);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:0.68rem;color:#92400e;line-height:1.6;">
+              ⚠️ <strong>5% fee applies if:</strong> a friend doesn't accept — or if you cancel before they do. This fee is non-refundable.
+            </div>
+            <div style="text-align:center;font-size:10px;color:var(--text-dim);margin-top:8px;line-height:1.5;">
+              5% fee · 15% if an admin has to step in · By creating you agree to the <a href="rada-terms.html" style="color:var(--purple);">Terms</a>
+            </div>
+          </div>
+
+          <!-- SUCCESS VIEW (shown after a question is created) -->
+          <div id="successView" style="display:none;padding:18px 6px;text-align:center;">
+            <div class="ss-icon">🎉</div>
+            <div class="ss-title">Question created. Share the code.</div>
+            <div class="ss-q" id="ssQuestion"></div>
+            <div class="ss-sub">Your stake is held. Share the code or link with your friend. They must stake their side before the question is live.</div>
+            <div class="ss-code-box" onclick="copyCode()">
+              <div class="ss-code-label">Your question code — tap to copy</div>
+              <div class="ss-code" id="generatedCode">K7X4P2</div>
+              <div class="ss-link">go.checkrada.co.ke/join/<span id="challengeCode2">K7X4P2</span><span id="challengeSlug" hidden>x</span></div>
+            </div>
+            <div class="ss-steps">1. Send the code or link to your friend.<br>2. They join and stake their side.<br>3. After the deadline, you both settle it.</div>
+            <div class="ss-btn-row">
+              <button class="btn-create" onclick="shareToWhatsApp()">WhatsApp</button>
+              <button class="btn-create" onclick="nativeChallengeShare()">⤴ Share</button>
+            </div>
+            <button class="btn-done" onclick="resetForm()">Done</button>
+          </div>
         </div>
-        <div id="summarySkipped" style="display:none;margin-top:4px;color:#b45309;font-size:0.68rem;"></div>
       </div>
+    </div>
 
-      <label class="mf-label">Resolution Type</label>
-      <div class="res-type-grid">
-        <div class="res-type-btn selected" onclick="selectResType(this,'referee')" data-type="referee">
-          <div class="res-type-icon">⚖️</div>
-          <div class="res-type-label">Referee</div>
+    <!-- REFEREE / JUDGE PANEL -->
+    <div class="settle-panel" id="panelJudge" hidden>
+      <div class="judge-switch">
+        <button type="button" id="jsSelf" class="active" onclick="setJudgeMode('self')">I am the judge</button>
+        <button type="button" id="jsPick" onclick="setJudgeMode('pick')">Someone I pick judges</button>
+      </div>
+      <div id="slotPick" style="display:none;"></div>
+      <div id="slotSelf">
+        <!-- REFEREE FORM VIEW -->
+        <div id="refereeFormView" class="pv-form">
+
+          <label class="mf-label">The Question</label>
+          <input class="mf-input" id="refQuestion" placeholder="e.g. Who will finish the 5km run faster?">
+
+          <label class="mf-label" style="margin-top:14px;">Two Friends <span style="font-weight:400;color:var(--text-dim);font-size:0.68rem;">(up to 100 pairs · each pair has its own stake)</span></label>
+          <div id="pairRowsContainer" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px;margin-bottom:8px;">
+            <!-- Pair rows injected by JS -->
+          </div>
+          <button type="button" id="addPairBtn" onclick="addPairRow()"
+            style="width:100%;padding:9px;border:1.5px dashed rgba(109,40,217,0.3);border-radius:10px;background:transparent;color:var(--purple);font-size:0.75rem;font-weight:600;cursor:pointer;margin-bottom:12px;">
+            + Add another pair
+          </button>
+
+          <div id="refereeSummary" style="display:none;background:rgba(109,40,217,0.06);border:1px solid rgba(109,40,217,0.15);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.72rem;">
+            <div style="font-weight:700;color:var(--purple);" id="refSummaryTitle">1 challenge pair</div>
+            <div style="color:var(--text-dim);margin-top:2px;display:none;" id="refSummarySkipped"></div>
+          </div>
+
+          <label class="mf-label">Deadline</label>
+          <input class="mf-input" id="refDeadline" type="date">
+
+          <div style="margin-top:14px;">
+            <label class="mf-label">Your Judge Nickname <span style="font-weight:400;color:var(--text-dim);">(optional)</span></label>
+            <input class="mf-input" id="refAliasR" placeholder="e.g. Coach Wanjiru">
+          </div>
+
+          <div class="pv-note" style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-top:12px;">
+            You judge the result and pay nothing. Neither friend knows who they are up against until both have staked.
+          </div>
+
+          <button class="btn-create" id="refCreateBtn" onclick="createRefereeChallenges()" style="margin-top:6px;">Create Question →</button>
         </div>
 
-        <div class="res-type-btn" onclick="selectResType(this,'mutual')" data-type="mutual">
-          <div class="res-type-icon">🤝</div>
-          <div class="res-type-label">Mutual</div>
+        <!-- REFEREE SUCCESS VIEW -->
+        <div id="refereeSuccessView" style="display:none;padding:18px 6px;text-align:center;">
+          <div class="ss-icon">⚖️</div>
+          <div class="ss-title">Questions created</div>
+          <div class="ss-sub" id="refereeSuccessSub">Both challengers have been notified with the code.</div>
+          <button class="btn-done" onclick="resetRefereeForm()">Done</button>
         </div>
       </div>
-
-      <div class="referee-note">
-        <strong>Referee:</strong> A trusted third party (must be a registered CheckRada user) who judges the outcome. Only the Referee can release funds. Referee earns no fee but builds their Integrity Score.
-      </div>
-
-      <div class="referee-field show" id="refereeField">
-        <label class="mf-label">Referee's Phone Number</label>
-        <div style="position:relative">
-          <input class="mf-input" id="cfReferee" placeholder="07XX XXX XXX" maxlength="12" oninput="validatePhone('cfReferee','phoneStatusRef')">
-          <span id="phoneStatusRef" class="phone-status"></span>
-        </div>
-        <div class="field-hint">Referee must be a registered CheckRada user. They will receive a nomination alert.</div>
-      </div>
-
-
-
-      <label class="mf-label">Resolution Deadline</label>
-      <input class="mf-input" id="cfDeadline" type="date">
-
-      <!-- Creator nickname at bottom -->
-      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
-        <label class="mf-label">Your Nickname <span style="font-weight:400;color:var(--text-dim);">(optional)</span></label>
-        <input class="mf-input" id="cfAliasA" placeholder="e.g. The Challenger, Wanjiku FC">
-        <div class="field-hint">Shown on the challenge card instead of your display name. Leave blank to use your name.</div>
-      </div>
-
-      <button class="btn-create" id="createBtn" onclick="createChallenges()">Create Challenge &amp; Pay →</button>
-      <div id="challengeWalletBreakdown" style="text-align:center;font-size:0.65rem;color:#665b8a;margin:6px 0 4px;min-height:16px;line-height:1.5;"></div>
-      <div style="background:rgba(244,185,66,0.10);border:1px solid rgba(244,185,66,0.3);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:0.68rem;color:#92400e;line-height:1.6;">
-        ⚠️ <strong>5% fee applies if:</strong> a friend doesn't accept — or if you cancel before they do. This fee is non-refundable.
-      </div>
-      <div style="text-align:center;font-size:10px;color:var(--text-dim);margin-top:8px;line-height:1.5;">
-        Peer-to-Peer Escrow · Funds held securely until resolution · By creating you agree to CheckRada Social Escrow Terms
-      </div>
-    </div>
-
-    <!-- SUCCESS VIEW (shown after challenge created) -->
-    <div id="successView" style="display:none;padding:28px 22px;text-align:center;">
-      <div class="ss-icon">🎉</div>
-      <div class="ss-title">Challenge Created! Share the Code.</div>
-      <div class="ss-sub">Your stake has been locked. Share the invite code or link with your opponent — they must stake their side before the challenge is live.</div>
-      <div class="ss-code-box" onclick="copyCode()">
-        <div class="ss-code-label">Your Challenge Code — tap to copy</div>
-        <div class="ss-code" id="generatedCode">K7X4P2</div>
-        <div class="ss-link">checkrada.co.ke/join/<span id="challengeSlug">marathon-challenge</span>?code=<span id="challengeCode2">K7X4P2</span></div>
-      </div>
-      <button class="btn-create" style="margin-bottom:8px" onclick="nativeChallengeShare()">⤴ Share Challenge</button>
-      <button class="btn-done" onclick="resetForm()">Done</button>
     </div>
   </div>
 
-  <!-- REFEREE FORM VIEW (hidden by default) -->
-  <div id="refereeFormView" style="display:none;padding-top:0px;" class="create-card-body">
-
-    <div style="background:rgba(109,40,217,0.06);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:0.72rem;color:var(--purple);">
-      ⚖️ As referee, you set up the challenge and judge the outcome. Neither party knows who they are playing against.
-    </div>
-
-    <label class="mf-label">The Challenge Question</label>
-    <input class="mf-input" id="refQuestion" placeholder="e.g. Who will complete the 5km run faster?">
-
-    <label class="mf-label" style="margin-top:16px;">Challenge Pairs <span style="font-weight:400;color:var(--text-dim);font-size:0.68rem;">(up to 100 · each pair has independent stakes)</span></label>
-    <div id="pairRowsContainer" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px;margin-bottom:8px;">
-      <!-- Pair rows injected by JS -->
-    </div>
-    <button type="button" id="addPairBtn" onclick="addPairRow()"
-      style="width:100%;padding:9px;border:1.5px dashed rgba(109,40,217,0.3);border-radius:10px;background:transparent;color:var(--purple);font-size:0.75rem;font-weight:600;cursor:pointer;margin-bottom:12px;">
-      + Add Another Pair
-    </button>
-
-    <!-- Referee pair summary -->
-    <div id="refereeSummary" style="display:none;background:rgba(109,40,217,0.06);border:1px solid rgba(109,40,217,0.15);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.72rem;">
-      <div style="font-weight:700;color:var(--purple);" id="refSummaryTitle">1 challenge pair</div>
-      <div style="color:var(--text-dim);margin-top:2px;" id="refSummarySkipped" style="display:none;"></div>
-    </div>
-
-    <label class="mf-label">Resolution Deadline</label>
-    <input class="mf-input" id="refDeadline" type="date">
-
-    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
-      <label class="mf-label">Your Referee Nickname <span style="font-weight:400;color:var(--text-dim);">(optional)</span></label>
-      <input class="mf-input" id="refAliasR" placeholder="e.g. Coach Wanjiru, The Judge">
-      <div class="field-hint">Shown to both challengers instead of your display name. Leave blank to use your display name.</div>
-    </div>
-
-    <button class="btn-create" id="refCreateBtn" onclick="createRefereeChallenges()">Create Challenges as Referee →</button>
-    <div style="text-align:center;font-size:10px;color:var(--text-dim);margin-top:8px;line-height:1.5;">
-      Neither challenger will know who they are facing until both have staked.
-    </div>
+  <!-- LIST TABS -->
+  <div class="lt-tabs" role="tablist">
+    <button type="button" class="lt-tab" id="ltMy" role="tab" aria-selected="true" onclick="switchListTab('my-challenges')">My Questions</button>
+    <button type="button" class="lt-tab" id="ltRef" role="tab" aria-selected="false" onclick="switchListTab('referee')">Referee/Judge Queue <i id="refBadge" style="display:none">0</i></button>
+    <button type="button" class="lt-tab" id="ltHist" role="tab" aria-selected="false" onclick="switchListTab('history')">History</button>
   </div>
 
-  <!-- REFEREE SUCCESS VIEW -->
-  <div id="refereeSuccessView" style="display:none;padding:28px 22px;text-align:center;">
-    <div class="ss-icon">⚖️</div>
-    <div class="ss-title">Challenges Created!</div>
-    <div class="ss-sub" id="refereeSuccessSub">Both challengers have been notified with the code.</div>
-    <button class="btn-done" onclick="resetRefereeForm()">Done</button>
-  </div>
-
-  <!-- TABS -->
-  <div class="tab-row">
-    <button class="tab active" onclick="switchTab(this,'my-challenges')">My Challenges</button>
-    <button class="tab" onclick="switchTab(this,'referee')">⚖️ Referee Queue <span id="refBadge" style="background:var(--purple);color:#000;border-radius:4px;font-size:10px;padding:1px 6px;font-weight:700;display:none;">0</span></button>
-    <button class="tab" onclick="switchTab(this,'history')">Settled History</button>
-  </div>
-
-  <!-- JOIN VIA CODE -->
-  <div class="join-card">
-    <div class="jc-icon">🔐</div>
-    <div class="jc-body">
-      <div class="jc-title">Got an Invite Code? Join a Challenge</div>
-      <div class="jc-sub">A friend challenged you. Enter the 6-digit code from their WhatsApp message to join and stake your side.</div>
-      <div class="jc-input-row">
-        <input class="jc-input" id="joinCodeInput" maxlength="6" placeholder="ABC123" oninput="this.value=this.value.toUpperCase()">
-        <button class="btn-join" onclick="joinChallenge()">Join →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MY CHALLENGES TAB -->
+  <!-- MY QUESTIONS TAB -->
   <div id="tab-my-challenges">
-    <div class="challenge-grid" id="challengeGrid"></div>
+    <div class="lt-filters" id="myFilters"></div>
+    <div class="lt-list" id="challengeGrid"></div>
   </div>
 
-  <!-- REFEREE TAB -->
+  <!-- REFEREE / JUDGE QUEUE TAB -->
   <div id="tab-referee" style="display:none;">
-    <div class="ref-section">
-      <div class="ref-section-title">Awaiting Your Judgment</div>
-      <div class="challenge-grid" id="refGrid"></div>
-    </div>
-    <div class="ref-section">
-      <div class="ref-section-title">Past Rulings</div>
-      <div class="empty-state">No completed rulings yet. You'll appear here once you resolve a challenge.</div>
-    </div>
+    <div class="lt-filters"><select class="lt-sort" id="refSortSel" aria-label="Sort" onchange="refSort=this.value;renderRefQueue();"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
+    <div class="lt-list" id="refGrid"></div>
   </div>
 
   <!-- HISTORY TAB -->
   <div id="tab-history" style="display:none;">
-    <div class="challenge-grid" id="historyGrid"></div>
+    <div class="lt-filters"><select class="lt-sort" id="histSortSel" aria-label="Sort" onchange="histSort=this.value;renderHistory();"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
+    <div class="lt-list" id="historyGrid"></div>
   </div>
 
 </div>
@@ -1355,19 +1449,19 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
     <div class="modal-handle" onclick="closeModal('resolveModal')"></div>
     <button class="modal-close-btn" onclick="closeModal('resolveModal')" aria-label="Close">✕</button>
     <div class="modal-head">
-      <div class="modal-title">⚖️ Referee Decision</div>
-      <div class="modal-sub" id="resModalSub">Settle the challenge fairly. Your ruling is final.</div>
+      <div class="modal-title">⚖️ Judge Decision</div>
+      <div class="modal-sub" id="resModalSub">Settle the question fairly. Your ruling is final.</div>
     </div>
     <div class="modal-body" style="padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px);">
       <div style="background:var(--bg3);border-radius:10px;padding:14px;margin-bottom:18px;">
-        <div style="font-size:0.72rem;color:var(--text-dim);margin-bottom:5px;text-transform:uppercase;font-weight:700;letter-spacing:0.06em;">The Challenge</div>
+        <div style="font-size:0.72rem;color:var(--text-dim);margin-bottom:5px;text-transform:uppercase;font-weight:700;letter-spacing:0.06em;">The Question</div>
         <div style="font-weight:600;font-size:0.9rem;line-height:1.4" id="resModalQ">Question here</div>
       </div>
       <div style="margin-bottom:16px;" id="resParties">
         <!-- populated by JS -->
       </div>
       <div style="background:rgba(167,139,250,0.06);border:1px solid rgba(167,139,250,0.15);border-radius:8px;padding:10px 12px;font-size:0.73rem;color:var(--text-mid);margin-bottom:18px;line-height:1.55;">
-        ⚖️ Your ruling is irreversible. Winner takes the full pool minus 5% platform fee. If you select "Tie", both parties are refunded minus a KES 10 processing fee each. If dispute is escalated to admin, the dispute fee increases to 15%.
+        ⚖️ Your ruling is final. The winner gets the pool minus a 5% fee. If you pick "Tie", each friend gets 47.5% of the pool back (5% fee). If it is escalated to an admin, the fee is 15%.
       </div>
   <div id="refereeBtnRow" style="display:flex;gap:8px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);">
         <button class="btn-resolve btn-resolve-a" style="flex:1;padding:12px;font-size:0.85rem;" id="resBtn1" onclick="submitRuling('A')">A Won</button>
@@ -1485,6 +1579,9 @@ function loadChallenges() {
         aliasA:            c.challengerAAlias || null,
         aliasB:            c.challengerBAlias || null,
         batchId:           c.batchId || null,
+        createdAt:         c.createdAt || null,
+        expiresAt:         c.eventExpiresAt || null,
+        refereeAccepted:   !!c.refereeAccepted,
       };
     }).filter(function(c) { return c.status !== 'resolved' && c.status !== 'cancelled'; });
 
@@ -1549,6 +1646,11 @@ function loadChallenges() {
         stake:       Number(c.stakePerPerson),
         fee:         Math.round(Number(c.totalPool) * 0.05),
         winner:      Math.round(Number(c.totalPool) * 0.95),
+        accepted:    !!c.refereeAccepted,
+        aliasA:      c.challengerAAlias || null,
+        aliasB:      c.challengerBAlias || null,
+        bOpen:       !c.userB,
+        createdAt:   c.createdAt || null,
       };
     });
     // Store resolved referee challenges; merge with participant history
@@ -1585,6 +1687,7 @@ function loadChallenges() {
       renderHistory();
     }
     renderRefQueue();
+    renderMyChallenges();
   })
   .catch(function() { renderRefQueue(); });
 }
@@ -1600,68 +1703,331 @@ function __isGuestVisitor() {
   return !(window.localStorage && localStorage.getItem('rada_user'));
 }
 
-function renderMyChallenges() {
-  var grid = document.getElementById('challengeGrid');
-  if (!grid) return;
-  if (MY_CHALLENGES.length === 0) {
-    if (__isGuestVisitor()) {
-      grid.innerHTML = '<div class="empty-state">No challenges yet. <a href="rada-auth.html" style="color:var(--purple,#6d28d9);font-weight:700;text-decoration:none;">Sign in</a> to create one — or paste a friend\'s invite code above to join.</div>';
-    } else {
-      grid.innerHTML = '<div class="empty-state">No active challenges yet. Tap <strong>+ New Challenge</strong> to create one — or paste an invite code above to join a friend\'s.</div>';
-    }
-    return;
-  }
-  grid.innerHTML = MY_CHALLENGES.map(c => challengeCard(c, true)).join('');
+// ── LIST TABS (Release 2) ─────────────────────────────────────────────────────
+// Rows are compact. "View Details" opens the full card (challengeCard / historyCard),
+// so every action button keeps working exactly as before.
+var ltOpen = {};                 // detail panels the person opened, by row key
+var myFilter = 'active', myFilterTouched = false;
+var mySort = 'new', refSort = 'new', histSort = 'new';
+
+function ltEmpty(grid, html) {
+  grid.className = 'lt-list is-empty';
+  grid.innerHTML = '<div class="lt-empty">' + html + '</div>';
+}
+function ltFull(grid) { grid.className = 'lt-list'; }
+function ltSignIn() {
+  return '<a href="rada-auth.html" style="color:var(--purple,#6d28d9);font-weight:700;text-decoration:none;">Sign in</a>';
+}
+function ltTs(v) { var t = v ? new Date(v).getTime() : 0; return isNaN(t) ? 0 : t; }
+function ltSort(items, mode) {
+  return items.slice().sort(function(a, b) { return mode === 'old' ? a.t - b.t : b.t - a.t; });
+}
+// Static markup only (no user text), so it is safe to place straight into HTML.
+function ltRemaining(iso) {
+  if (!iso) return '';
+  var ms = new Date(iso).getTime() - Date.now();
+  if (isNaN(ms)) return '';
+  if (ms <= 0) return 'Ended';
+  var h = ms / 3600000;
+  if (h < 24) { var hh = Math.max(1, Math.ceil(h)); return hh + (hh === 1 ? ' hour' : ' hours') + '<br>remaining'; }
+  var d = Math.ceil(h / 24);
+  return d + (d === 1 ? ' day' : ' days') + '<br>remaining';
+}
+function ltRow(key, qText, rightHtml, rightClass, badgesHtml, detailHtml, btnLabel) {
+  var open = !!ltOpen[key];
+  return '<div class="lt-row" data-key="' + esc(key) + '">' +
+    '<div class="lt-top"><div class="lt-q">“' + esc(qText) + '”</div>' +
+    (rightHtml ? '<div class="lt-time ' + (rightClass || '') + '">' + rightHtml + '</div>' : '') + '</div>' +
+    '<div class="lt-badges">' + badgesHtml + '</div>' +
+    '<button type="button" class="lt-detail-btn" data-label="' + esc(btnLabel) + '" aria-expanded="' + (open ? 'true' : 'false') + '" onclick="toggleDetail(this)">' + (open ? 'Hide Details' : esc(btnLabel)) + '</button>' +
+    '<div class="lt-detail"' + (open ? '' : ' hidden') + '>' + detailHtml + '</div>' +
+  '</div>';
+}
+function toggleDetail(btn) {
+  var row = btn.closest('.lt-row');
+  if (!row) return;
+  var d = row.querySelector('.lt-detail');
+  if (!d) return;
+  var opening = d.hasAttribute('hidden');
+  if (opening) d.removeAttribute('hidden'); else d.setAttribute('hidden', '');
+  btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+  btn.textContent = opening ? 'Hide Details' : btn.getAttribute('data-label');
+  var k = row.getAttribute('data-key');
+  if (k) { if (opening) ltOpen[k] = 1; else delete ltOpen[k]; }
+}
+function badge(text, cls) { return '<span class="lt-badge' + (cls ? ' ' + cls : '') + '">' + text + '</span>'; }
+
+function myGroup(c) {
+  var s = c.status;
+  if (s === 'pending' || s === 'pending_both' || s === 'pending_a' || s === 'pending_b' || c.rawStatus === 'PENDING_PAYMENT') return 'pending';
+  return 'active';
+}
+function myStatusBadge(c) {
+  if (c.rawStatus === 'PENDING_PAYMENT') return badge('◎ Payment pending', 'b-warn');
+  var m = {
+    open:         badge('● Active', 'b-active'),
+    resolving:    badge('● Settling', 'b-active'),
+    disputed:     badge('⚠ Admin reviewing', 'b-bad'),
+    pending:      badge('◎ Waiting for friend', 'b-warn'),
+    pending_both: badge('◎ Waiting for stakes', 'b-warn'),
+    pending_a:    badge('◎ Waiting for stakes', 'b-warn'),
+    pending_b:    badge('◎ Waiting for stakes', 'b-warn')
+  };
+  return m[c.status] || badge('◎ Pending', 'b-warn');
 }
 
-function renderRefQueue() {
-  // Sync the tab badge with the live queue count. Hidden when zero (matches
-  // the platform's notification-badge idiom). Capped at "9+" for >9 to keep
-  // the badge from ballooning visually.
-  var badge = document.getElementById('refBadge');
-  if (badge) {
-    var n = REF_QUEUE.length;
-    if (n > 0) {
-      badge.textContent = n > 9 ? '9+' : String(n);
-      badge.style.display = 'inline';
-    } else {
-      badge.style.display = 'none';
-    }
-  }
-
-  var grid = document.getElementById('refGrid');
+function renderMyChallenges() {
+  var grid = document.getElementById('challengeGrid');
+  var bar  = document.getElementById('myFilters');
   if (!grid) return;
-  if (REF_QUEUE.length === 0) {
+  var items = [];
+  MY_CHALLENGES.forEach(function(c) { items.push({ kind: 'live', c: c, t: ltTs(c.createdAt), group: myGroup(c) }); });
+  HISTORY.filter(function(h) { return !h.isRefereed; }).forEach(function(h) {
+    items.push({ kind: 'settled', c: h, t: ltTs(h.resolvedAt || h.updatedAt), group: 'settled' });
+  });
+  var n = { active: 0, pending: 0, settled: 0, all: items.length };
+  items.forEach(function(x) { n[x.group]++; });
+  if (!myFilterTouched) myFilter = n.active > 0 ? 'active' : 'all';
+
+  if (!items.length) {
+    if (bar) bar.innerHTML = '';
     if (__isGuestVisitor()) {
-      grid.innerHTML = '<div class="empty-state">No referee assignments. <a href="rada-auth.html" style="color:var(--purple,#6d28d9);font-weight:700;text-decoration:none;">Sign in</a> to see challenges where you\'ve been nominated.</div>';
+      ltEmpty(grid, 'No questions yet. ' + ltSignIn() + ' to create one, or enter a question code above to join.');
     } else {
-      grid.innerHTML = '<div class="empty-state">No referee assignments yet. You\'ll appear here when a friend nominates you to settle their challenge.</div>';
+      ltEmpty(grid, 'No questions yet. Choose how to settle one above, or enter a question code to join a friend\'s.');
     }
     return;
   }
-  grid.innerHTML = REF_QUEUE.map(c => challengeCard(c, false, true)).join('');
+  if (bar) {
+    var chips = [['active', 'Active'], ['pending', 'Pending'], ['settled', 'Settled'], ['all', 'All']].map(function(p) {
+      return '<button type="button" class="lt-chip" aria-pressed="' + (myFilter === p[0] ? 'true' : 'false') + '" onclick="setMyFilter(\'' + p[0] + '\')">' + p[1] + '<u>' + n[p[0]] + '</u></button>';
+    }).join('');
+    bar.innerHTML = chips +
+      '<select class="lt-sort" aria-label="Sort" onchange="mySort=this.value;renderMyChallenges();">' +
+      '<option value="new"' + (mySort === 'new' ? ' selected' : '') + '>Newest first</option>' +
+      '<option value="old"' + (mySort === 'old' ? ' selected' : '') + '>Oldest first</option></select>';
+  }
+  var shown = ltSort(items.filter(function(x) { return myFilter === 'all' || x.group === myFilter; }), mySort);
+  if (!shown.length) { ltEmpty(grid, 'Nothing here yet.'); return; }
+  ltFull(grid);
+  grid.innerHTML = shown.map(function(x) {
+    var c = x.c;
+    if (x.kind === 'settled') return settledRow(c, 'my:' + c.id);
+    var badges = myStatusBadge(c) + badge('Pool: ' + (c.pool || 0).toLocaleString()) +
+      badge(c.referee ? 'Judge: ' + esc(c.referee.name) : 'Mutual agreement');
+    // A question where I am only the judge (not Friend A or B) gets the same judge card as the Referee/Judge Queue.
+    var meId = radaUser && radaUser.id ? radaUser.id : null;
+    var jq = (meId && c.aId !== meId && c.bId !== meId) ? REF_QUEUE.filter(function(r) { return r.id === c.id; })[0] : null;
+    return ltRow('my:' + c.id, c.q, ltRemaining(c.expiresAt), '', badges, jq ? judgeQueueCard(jq) : challengeCard(c, true), 'View Details');
+  }).join('');
+}
+function setMyFilter(f) { myFilter = f; myFilterTouched = true; renderMyChallenges(); }
+
+function settledRow(h, key) {
+  var right, rcls = '', label = 'View Details';
+  if (h.isRefereed) {
+    right = h.status === 'cancelled' ? 'Cancelled' : h.status === 'tie' ? 'Tie' : 'Settled';
+    rcls = 'lt-neutral';
+  } else if (h.status === 'cancelled') { right = 'Cancelled'; rcls = 'lt-neutral'; }
+  else if (h.status === 'tie')          { right = 'Tie'; rcls = 'lt-neutral'; label = 'View Receipt'; }
+  else if (h.winner_side === 'A')       { right = 'Won<br>+' + esc(String(h.payout || '').replace(/^KES\s*/, '')); rcls = 'lt-won'; label = 'View Receipt'; }
+  else if (h.winner_side === 'B')       { right = 'Lost<br>−' + (h.a && h.a.stake != null ? Number(h.a.stake).toLocaleString() : ''); rcls = 'lt-lost'; label = 'View Receipt'; }
+  else                                  { right = 'Settled'; rcls = 'lt-neutral'; label = 'View Receipt'; }
+  var pool = h.pool != null ? h.pool : (h.a && h.b ? (Number(h.a.stake || 0) + Number(h.b.stake || 0)) : 0);
+  var badges = badge(h.status === 'cancelled' ? 'Cancelled' : '✓ Settled') + badge('Pool: ' + Number(pool || 0).toLocaleString()) +
+    (h.isRefereed ? badge('You judged', 'b-active') : '');
+  return ltRow(key, h.q, right, rcls, badges, historyCard(h), label);
 }
 
 function renderHistory() {
   var grid = document.getElementById('historyGrid');
   if (!grid) return;
   if (HISTORY.length === 0) {
-    if (__isGuestVisitor()) {
-      grid.innerHTML = '<div class="empty-state">No settled challenges yet. <a href="rada-auth.html" style="color:var(--purple,#6d28d9);font-weight:700;text-decoration:none;">Sign in</a> to see your past challenges.</div>';
-    } else {
-      grid.innerHTML = '<div class="empty-state">No settled challenges yet. Once any of your challenges resolve, they\'ll appear here.</div>';
-    }
+    if (__isGuestVisitor()) ltEmpty(grid, 'No settled questions yet. ' + ltSignIn() + ' to see your past questions.');
+    else ltEmpty(grid, 'No settled questions yet. Once a question is settled, it will appear here.');
     return;
   }
-  grid.innerHTML = HISTORY.map(c => historyCard(c)).join('');
+  var items = HISTORY.map(function(h) { return { h: h, t: ltTs(h.resolvedAt || h.updatedAt) }; });
+  ltFull(grid);
+  grid.innerHTML = ltSort(items, histSort).map(function(x) { return settledRow(x.h, 'hist:' + x.h.id); }).join('');
+}
+
+// ── Judge queue ───────────────────────────────────────────────────────────────
+var JQ_ACCEPTABLE = ['PENDING_JOIN', 'ACTIVE', 'PENDING_RESOLUTION', 'PENDING_PAYMENT', 'DISPUTED', 'PENDING_BOTH', 'PENDING_A', 'PENDING_B'];
+var JQ_DECLINABLE = ['PENDING_JOIN', 'ACTIVE', 'PENDING_RESOLUTION'];
+
+function judgeQueueCard(c) {
+  var raw      = c.rawStatus;
+  var accepted = c.isRefCreated || c.accepted;
+  var live     = raw === 'ACTIVE' || raw === 'PENDING_RESOLUTION';
+  var canAccept  = !c.isRefCreated && !c.accepted && JQ_ACCEPTABLE.indexOf(raw) !== -1;
+  var canDecline = !c.isRefCreated && JQ_DECLINABLE.indexOf(raw) !== -1;
+  var aFirst = esc(dispName(c, 'A'));
+  var bFirst = c.bOpen ? 'Friend B' : esc(dispName(c, 'B'));
+  var head = c.isRefCreated ? '⚖️ You set this up as the judge'
+           : !accepted      ? '⚖️ New nomination'
+           : live           ? '⚖️ Your Turn to Judge'
+           : '⚖️ You are the judge';
+  var friends = '<div class="jq-friends"><span class="jq-friend">' + esc(dispName(c, 'A')) + '<small>' + Number(c.stake || 0).toLocaleString() + '</small></span>' +
+    '<span class="jq-vs">vs</span>' +
+    '<span class="jq-friend">' + (c.bOpen ? 'Waiting for a friend' : esc(dispName(c, 'B'))) + (c.bOpen ? '' : '<small>' + Number(c.stake || 0).toLocaleString() + '</small>') + '</span></div>';
+  var body = '';
+  if (canAccept) {
+    body += '<div class="jq-btns"><button type="button" class="jq-btn b-green" onclick="acceptRefereeRole(\'' + mJsAttr(c.id) + '\')">Accept</button>' +
+      (canDecline ? '<button type="button" class="jq-btn b-ghost" onclick="declineRefereeRole(\'' + mJsAttr(c.id) + '\')">Decline</button>' : '') + '</div>';
+  } else if (accepted && live) {
+    body += '<div class="jq-btns">' +
+      '<button type="button" class="jq-btn" onclick="openResolveModal(\'' + mJsAttr(c.id) + '\')">' + aFirst + ' Won</button>' +
+      '<button type="button" class="jq-btn b-red" onclick="openResolveModal(\'' + mJsAttr(c.id) + '\')">' + bFirst + ' Won</button>' +
+      '<button type="button" class="jq-btn b-gold" onclick="openResolveModal(\'' + mJsAttr(c.id) + '\')">🤝 Tie</button></div>';
+    if (canDecline) body += '<div class="jq-btns"><button type="button" class="jq-btn b-ghost" onclick="declineRefereeRole(\'' + mJsAttr(c.id) + '\')">Decline role</button></div>';
+  } else if (c.isRefCreated) {
+    body += '<div class="jq-wait">' + (raw === 'PENDING_BOTH' ? '⏳ Waiting for both friends to stake.' : raw === 'PENDING_B' ? '⏳ Friend A has staked. Waiting for B.' : '⏳ Friend B has staked. Waiting for A.') + '</div>' +
+      '<div class="jq-btns"><button type="button" class="jq-btn b-red" onclick="judgeCancelQuestion(\'' + mJsAttr(c.id) + '\', \'' + mJsAttr(raw) + '\')">✕ Cancel Question' + (raw === 'PENDING_BOTH' ? ' (No Fee)' : '') + '</button></div>';
+  } else {
+    body += '<div class="jq-wait">⏳ Waiting for the question to start.</div>';
+    if (canDecline) body += '<div class="jq-btns"><button type="button" class="jq-btn b-ghost" onclick="declineRefereeRole(\'' + mJsAttr(c.id) + '\')">Decline role</button></div>';
+  }
+  return '<div class="jq-head">' + head + '</div>' + friends + body +
+    '<div class="jq-note"><span>5% fee · Tie: each friend gets 47.5% of the pool back</span><span>Deadline: ' + esc(c.deadline) + '</span></div>';
+}
+
+function renderRefQueue() {
+  var badgeEl = document.getElementById('refBadge');
+  if (badgeEl) {
+    var n = REF_QUEUE.length;
+    if (n > 0) { badgeEl.textContent = n > 9 ? '9+' : String(n); badgeEl.style.display = 'inline'; }
+    else { badgeEl.style.display = 'none'; }
+  }
+  var grid = document.getElementById('refGrid');
+  if (!grid) return;
+  if (REF_QUEUE.length === 0) {
+    if (__isGuestVisitor()) ltEmpty(grid, 'No judge requests. ' + ltSignIn() + ' to see questions where you have been named the judge.');
+    else ltEmpty(grid, 'No judge requests yet. You will appear here when a friend names you as the judge of their question.');
+    return;
+  }
+  ltFull(grid);
+  var items = REF_QUEUE.map(function(c) { return { c: c, t: ltTs(c.createdAt) }; });
+  grid.innerHTML = ltSort(items, refSort).map(function(x) {
+    return '<div class="lt-row">' + '<div class="lt-q" style="margin-bottom:6px;">“' + esc(x.c.q) + '”</div>' + judgeQueueCard(x.c) + '</div>';
+  }).join('');
+}
+
+// ── List tab switch ───────────────────────────────────────────────────────────
+function switchListTab(tab) {
+  var map = { 'my-challenges': 'ltMy', 'referee': 'ltRef', 'history': 'ltHist' };
+  Object.keys(map).forEach(function(id) {
+    var btn = document.getElementById(map[id]);
+    if (btn) btn.setAttribute('aria-selected', id === tab ? 'true' : 'false');
+    var pane = document.getElementById('tab-' + id);
+    if (pane) pane.style.display = id === tab ? '' : 'none';
+  });
+}
+function switchTab(btn, tab) { switchListTab(tab); }
+
+// ── Settle choice (Mutual Agree / Referee-Judge) ──────────────────────────────
+var settleOpen = null;        // 'mutual' | 'judge' | null
+var judgeMode  = 'self';      // 'self' = I am the judge, 'pick' = someone I pick judges
+function toggleSettle(kind) { settleOpen = settleOpen === kind ? null : kind; renderSettle(); }
+function setJudgeMode(m)    { judgeMode = m; renderSettle(); }
+function applyResType(t) {
+  var b = document.querySelector('.res-type-btn[data-type="' + t + '"]');
+  if (b) selectResType(b, t);
+}
+function renderSettle() {
+  var $ = function(id) { return document.getElementById(id); };
+  $('panelMutual').hidden = settleOpen !== 'mutual';
+  $('panelJudge').hidden  = settleOpen !== 'judge';
+  $('stMutual').setAttribute('aria-expanded', settleOpen === 'mutual' ? 'true' : 'false');
+  $('stJudge').setAttribute('aria-expanded',  settleOpen === 'judge'  ? 'true' : 'false');
+  $('jsSelf').classList.toggle('active', judgeMode === 'self');
+  $('jsPick').classList.toggle('active', judgeMode === 'pick');
+  // One question form serves both "Mutual Agree" and "Someone I pick judges".
+  var wrap = $('challengerWrap');
+  if (settleOpen === 'judge' && judgeMode === 'pick') { $('slotPick').appendChild(wrap); applyResType('referee'); }
+  else { $('slotMutual').appendChild(wrap); applyResType('mutual'); }
+  $('slotPick').style.display = (settleOpen === 'judge' && judgeMode === 'pick') ? '' : 'none';
+  $('slotSelf').style.display = judgeMode === 'self' ? '' : 'none';
+}
+
+// ── Stake chips ───────────────────────────────────────────────────────────────
+var STAKE_CHIPS = [20, 50, 100, 200, 500, 1000];
+function stakeChipsHtml(inputId) {
+  return '<div class="chip-row" data-for="' + inputId + '">' + STAKE_CHIPS.map(function(v) {
+    return '<button type="button" class="stake-chip' + (v === 20 ? ' on' : '') + '" onclick="setStake(\'' + inputId + '\',' + v + ')">' + v + '</button>';
+  }).join('') + '</div>';
+}
+function markChips(inputId) {
+  var el = document.getElementById(inputId);
+  var box = document.querySelector('.chip-row[data-for="' + inputId + '"]');
+  if (!el || !box) return;
+  var v = Number(el.value);
+  Array.prototype.forEach.call(box.querySelectorAll('.stake-chip'), function(b) {
+    b.classList.toggle('on', Number(b.textContent) === v);
+  });
+}
+function setStake(inputId, v) {
+  var el = document.getElementById(inputId);
+  if (!el) return;
+  el.value = v;
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  markChips(inputId);
+}
+
+// ── Dates and duplicate-submit keys ───────────────────────────────────────────
+function localDateStr() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+// One key per Create tap. It is kept after a lost connection so a retry carries the same key
+// (the server then refuses a second copy), and dropped once the server has answered.
+function newSubmitKey() {
+  var a = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', out = '';
+  try {
+    var buf = new Uint8Array(24); crypto.getRandomValues(buf);
+    for (var i = 0; i < buf.length; i++) out += a.charAt(buf[i] % a.length);
+  } catch (e) {
+    for (var j = 0; j < 24; j++) out += a.charAt(Math.floor(Math.random() * a.length));
+  }
+  return out;
+}
+var chalKey = null, refKey = null, lastShare = null;
+// Name a friend goes by on this question: the nickname chosen at creation, else the platform name.
+function dispName(c, side) {
+  var al = side === 'A' ? c.aliasA : c.aliasB;
+  var p  = side === 'A' ? c.a : c.b;
+  return (al && String(al).trim()) || (p && p.name) || ('Friend ' + side);
+}
+
+// ── Join preview card (replaces the browser confirm box) ──────────────────────
+function showJoinPreview(c, stake, onJoin) {
+  var old = document.getElementById('joinPreview'); if (old) old.remove();
+  var ov = document.createElement('div');
+  ov.className = 'jp-overlay'; ov.id = 'joinPreview';
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+  var rows = '<div class="jp-row"><span>Asked by</span><span>' + esc(c.createdBy || 'A friend') + '</span></div>' +
+    '<div class="jp-row"><span>Your stake</span><span>' + Number(stake).toLocaleString() + '</span></div>' +
+    '<div class="jp-row"><span>Settled by</span><span>' + (c.hasReferee ? 'Judge: ' + esc(c.refereeName || 'Assigned') : 'Mutual agreement') + '</span></div>';
+  ov.innerHTML = '<div class="jp-card"><div class="jp-title">Question found</div>' +
+    '<div class="jp-q">“' + esc(c.question) + '”</div><div class="jp-rows">' + rows + '</div>' +
+    '<div class="jp-note">Your stake is taken from your wallet when you join. 5% fee if you agree on the result, 15% if an admin has to step in.</div>' +
+    '<div class="jp-btns"><button type="button" id="jpNo">Not now</button><button type="button" class="jp-go" id="jpYes">Stake ' + Number(stake).toLocaleString() + ' and Join</button></div></div>';
+  document.body.appendChild(ov);
+  var close = function() { ov.remove(); document.removeEventListener('keydown', onKey); };
+  var onKey = function(e) { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  ov.addEventListener('click', function(e) { if (e.target === ov) close(); });
+  document.getElementById('jpNo').onclick = close;
+  document.getElementById('jpYes').onclick = function() { this.disabled = true; close(); onJoin(); };
+  document.getElementById('jpYes').focus();
 }
 
 function challengeCard(c, isMine, isRef = false) {
   const statusBadge = {
-    open:`<span class="cc-badge badge-open">● Live</span>`,
-    pending:`<span class="cc-badge badge-pending">◎ Awaiting B</span>`,
-    awaiting_referee:`<span class="cc-badge badge-pending">⚖️ Ref Needed</span>`,
-    disputed:`<span class="cc-badge badge-disputed">⚠ Disputed</span>`,
+    open:`<span class="cc-badge badge-open">● Active</span>`,
+    pending:`<span class="cc-badge badge-pending">◎ Waiting for friend</span>`,
+    awaiting_referee:`<span class="cc-badge badge-pending">⚖️ Judge needed</span>`,
+    disputed:`<span class="cc-badge badge-disputed">⚠ Admin reviewing</span>`,
     cancelled:`<span class="cc-badge badge-disputed" style="background:rgba(107,114,128,0.1);color:#6b7280;border-color:rgba(107,114,128,0.2);">✕ Cancelled</span>`,
   }[c.status] || '';
 
@@ -1672,17 +2038,17 @@ function challengeCard(c, isMine, isRef = false) {
     ? `<div class="cc-referee">
         <div class="cc-ref-icon">⚖️</div>
         <div>
-          <div class="cc-ref-label">Referee</div>
+          <div class="cc-ref-label">Judge</div>
           <div class="cc-ref-name">${esc(c.referee.name)}</div>
-          <div class="cc-ref-sub">Only the referee can resolve this challenge</div>
+          <div class="cc-ref-sub">Only the judge gives the result</div>
         </div>
        </div>`
     : `<div class="cc-referee">
         <div class="cc-ref-icon">🤝</div>
         <div>
-          <div class="cc-ref-label">Resolution</div>
-          <div class="cc-ref-name">Mutual Consent</div>
-          <div class="cc-ref-sub">Both parties must agree — 5% fee if mutual, 15% if admin</div>
+          <div class="cc-ref-label">Settled by</div>
+          <div class="cc-ref-name">Mutual agreement</div>
+          <div class="cc-ref-sub">You both agree. 5% fee if you agree, 15% if an admin steps in</div>
         </div>
        </div>`;
 
@@ -1694,7 +2060,7 @@ function challengeCard(c, isMine, isRef = false) {
           <button class="btn-resolve btn-resolve-b" onclick="openResolveModal('${mJsAttr(c.id)}')">${esc(c.b.name.split(' ')[0])} Won</button>
           <button class="btn-resolve btn-resolve-tie" onclick="openResolveModal('${mJsAttr(c.id)}')">🤝 Tie</button>
         </div>
-        <div class="fee-note"><span>5% Social Challenge fee · KES 10 each if tie</span><span>Deadline: ${c.deadline}</span></div>
+        <div class="fee-note"><span>5% fee · Tie: each friend gets 47.5% back</span><span>Deadline: ${c.deadline}</span></div>
       </div>`
     : '';
 
@@ -1726,28 +2092,34 @@ function challengeCard(c, isMine, isRef = false) {
   const iAmA = c.a && c.aId === myId;
   const alreadySubmitted = c.status === 'resolving' && (iAmA ? !!c.aConfirm : !!c.bConfirm);
   const mutualBtnLabel = c.status === 'resolving' && !alreadySubmitted
-    ? '🤝 Confirm Outcome — Your turn to agree'
+    ? '🤝 Confirm the answer: your turn'
     : c.status === 'resolving' && alreadySubmitted
-    ? '⏳ Waiting for other party to confirm...'
-    : '🤝 Settle Now — Submit your outcome';
+    ? '⏳ Waiting for your friend to confirm...'
+    : '🤝 Settle Now: give your answer';
   const mutualBtn = showMutual && !alreadySubmitted
     ? `<button class="btn-mutual-resolve" onclick="openMutualResolve('${mJsAttr(c.id)}')">${mutualBtnLabel}</button>`
     : showMutual && alreadySubmitted
-    ? `<div class="resolution-alert" style="background:rgba(109,40,217,0.06);"><div class="resolution-alert-icon">⏳</div><div class="resolution-alert-body"><div class="resolution-alert-title">Waiting for other party</div><div class="resolution-alert-sub">You've submitted your outcome. Once they confirm, funds are released automatically at 5% fee.</div></div></div>`
+    ? `<div class="resolution-alert" style="background:rgba(109,40,217,0.06);"><div class="resolution-alert-icon">⏳</div><div class="resolution-alert-body"><div class="resolution-alert-title">Waiting for your friend</div><div class="resolution-alert-sub">You've given your answer. Once they confirm, the prize is released automatically at a 5% fee.</div></div></div>`
     : '';
 
   // Admin intervention — visible only after first 24h of the 48h window
   // i.e. hoursLeft <= 24 (meaning 24h have already passed since the window opened)
   const windowOpenedHoursAgo = hoursLeft !== null ? 48 - hoursLeft : null;
-  const showAdminBtn = isMine && c.resType !== 'referee' && hoursLeft !== null && hoursLeft > 0
+  const showAdminMutual = isMine && c.resType !== 'referee' && hoursLeft !== null && hoursLeft > 0
                        && windowOpenedHoursAgo !== null && windowOpenedHoursAgo >= 24;
+  // Judge questions: once the event has ended and 24 hours have passed (same rule the server applies).
+  // Only the two friends can ask, not the judge.
+  const hoursSinceEnd = c.expiresAt ? (Date.now() - new Date(c.expiresAt).getTime()) / 3600000 : null;
+  const iAmFriend = !!myId && (c.aId === myId || c.bId === myId);
+  const showAdminJudge = isMine && c.resType === 'referee' && iAmFriend && (c.status === 'open' || c.status === 'resolving')
+                       && hoursSinceEnd !== null && hoursSinceEnd >= 24;
+  const showAdminBtn = showAdminMutual || showAdminJudge;
   const adminBtn = showAdminBtn
     ? `<button class="btn-admin-intervene" onclick="requestAdminIntervention('${mJsAttr(c.id)}', this)">
         🚨 Request Admin Intervention
       </button>
       <div class="admin-intervene-note">
-        Only available after 24h of no resolution. A 15% dispute fee will apply.
-        Admin will review within 12 hours.
+        ${showAdminJudge ? 'Available once the event has ended and 24 hours have passed. A 15% dispute fee will apply. Admin will review within 12 hours.' : 'Only available after 24h of no resolution. A 15% dispute fee will apply. Admin will review within 12 hours.'}
       </div>`
     : '';
 
@@ -1758,8 +2130,8 @@ function challengeCard(c, isMine, isRef = false) {
     ? `<div class="resolution-alert">
         <div class="resolution-alert-icon">⚠️</div>
         <div class="resolution-alert-body">
-          <div class="resolution-alert-title">48-Hour Resolution Window</div>
-          <div class="resolution-alert-sub">Time is running out! Agree now — mutual resolution has a 5% fee. If unresolved after 48h, a 15% dispute fee applies.</div>
+          <div class="resolution-alert-title">48 Hours to Settle</div>
+          <div class="resolution-alert-sub">Time is running out. Agree now for a 5% fee. If it is not settled after 48 hours, a 15% dispute fee applies.</div>
         </div>
       </div>`
     : '';
@@ -1772,8 +2144,8 @@ function challengeCard(c, isMine, isRef = false) {
     ? `<div class="resolution-alert" style="background:rgba(244,185,66,0.08);border-left:3px solid var(--gold);margin-bottom:6px;">
         <div class="resolution-alert-icon">⚠️</div>
         <div class="resolution-alert-body">
-          <div class="resolution-alert-title">Cancel Requested by Opponent</div>
-          <div class="resolution-alert-sub">Accept at 5% fee or refuse (admin intervenes at 15%).</div>
+          <div class="resolution-alert-title">Your Friend Asked to Cancel</div>
+          <div class="resolution-alert-sub">Accept at a 5% fee or refuse (an admin steps in at 15%).</div>
         </div>
        </div>
        <div style="display:flex;gap:6px;margin-bottom:6px;">
@@ -1785,13 +2157,13 @@ function challengeCard(c, isMine, isRef = false) {
         <div class="resolution-alert-icon">⏳</div>
         <div class="resolution-alert-body">
           <div class="resolution-alert-title">Cancel Request Sent</div>
-          <div class="resolution-alert-sub">Waiting for your opponent to accept or refuse.</div>
+          <div class="resolution-alert-sub">Waiting for your friend to accept or refuse.</div>
         </div>
        </div>`
     : '';
 
   const cancelBtn = (c.status === 'open' || c.status === 'resolving') && !cancelPendingByMe && !cancelPendingByOther
-    ? `<button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;margin-top:4px;" onclick="requestCancel('${mJsAttr(c.id)}')">✕ Cancel Challenge</button>`
+    ? `<button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;margin-top:4px;" onclick="requestCancel('${mJsAttr(c.id)}')">✕ Cancel Question</button>`
     : '';
 
   const actions = isMine
@@ -1807,14 +2179,14 @@ function challengeCard(c, isMine, isRef = false) {
           <div class="resolution-alert" style="background:rgba(109,40,217,0.06);border-left:3px solid var(--purple);margin-bottom:8px;">
             <div class="resolution-alert-icon">⚖️</div>
             <div class="resolution-alert-body">
-              <div class="resolution-alert-title">${c.rawStatus === 'PENDING_BOTH' ? 'Referee challenge — stake to join' : c.rawStatus === 'PENDING_B' && iAmA ? 'You staked. Waiting for opponent.' : c.rawStatus === 'PENDING_A' && !iAmA ? 'You staked. Waiting for opponent.' : 'Your turn to stake'}</div>
-              <div class="resolution-alert-sub">Only the referee can resolve this challenge. 5% fee applies on cancellation.</div>
+              <div class="resolution-alert-title">${c.rawStatus === 'PENDING_BOTH' ? 'Judge question — stake to join' : c.rawStatus === 'PENDING_B' && iAmA ? 'You staked. Waiting for your friend.' : c.rawStatus === 'PENDING_A' && !iAmA ? 'You staked. Waiting for your friend.' : 'Your turn to stake'}</div>
+              <div class="resolution-alert-sub">Only the judge gives the result. ${c.rawStatus === 'PENDING_BOTH' ? 'No fee to cancel before anyone stakes.' : 'If cancelled now, the friend who staked gets 95% back (5% fee).'}</div>
             </div>
           </div>
           ${(c.rawStatus === 'PENDING_BOTH') || (c.rawStatus === 'PENDING_B' && !iAmA) || (c.rawStatus === 'PENDING_A' && iAmA) ? `
-            <button class="btn-sm btn-sm-purple" style="margin-bottom:4px;" onclick="joinRefereeChallenge('${mJsAttr(c.code)}')">✓ Accept & Stake KES ${c.stake?.toLocaleString()}</button>
+            <button class="btn-sm btn-sm-purple" style="margin-bottom:4px;" onclick="joinRefereeChallenge('${mJsAttr(c.code)}')">✓ Join and Stake ${c.stake?.toLocaleString()}</button>
           ` : ''}
-          <button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;" onclick="cancelChallenge('${mJsAttr(c.id)}', false)">✕ Cancel</button>
+          <button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;" onclick="cancelWaitingQuestion('${mJsAttr(c.id)}', '${mJsAttr(c.rawStatus)}', ${(c.rawStatus === 'PENDING_B' && iAmA) || (c.rawStatus === 'PENDING_A' && !iAmA) ? 'true' : 'false'})">✕ Cancel Question${c.rawStatus === 'PENDING_BOTH' ? ' (No Fee)' : ''}</button>
         ` : ''}
         ${c.rawStatus === 'PENDING_PAYMENT' && c.isCreator ? `
           <div class="resolution-alert" style="background:rgba(244,185,66,0.08);border-left:3px solid var(--gold);margin-bottom:8px;">
@@ -1829,36 +2201,36 @@ function challengeCard(c, isMine, isRef = false) {
           <button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;" onclick="cancelPendingPaymentChallenge('${mJsAttr(c.id)}')">✕ Cancel (Full Refund)</button>
         ` : c.status === 'cancelled' ? `
           <div style="text-align:center;padding:10px;background:rgba(206,17,38,0.06);border-radius:10px;border:1px solid rgba(206,17,38,0.15);">
-            <div style="font-size:0.78rem;font-weight:700;color:#b91c1c;">✕ Challenge Cancelled</div>
-            <div style="font-size:0.65rem;color:var(--text-dim);margin-top:3px;">This challenge was cancelled.</div>
+            <div style="font-size:0.78rem;font-weight:700;color:#b91c1c;">✕ Question Cancelled</div>
+            <div style="font-size:0.65rem;color:var(--text-dim);margin-top:3px;">This question was cancelled.</div>
           </div>
         ` : c.status === 'pending' && c.isCreator ? `
           <button class="btn-sm btn-sm-ghost" style="margin-bottom:4px;">Wait for Friend →</button>
-          <button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;" onclick="cancelChallenge('${mJsAttr(c.id)}', true)">✕ Cancel Challenge</button>
+          <button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;" onclick="cancelChallenge('${mJsAttr(c.id)}', true)">✕ Cancel Question</button>
         ` : ''}
         ${c.status === 'pending' && !c.isCreator ? `
-          <button class="btn-sm btn-sm-purple" style="margin-bottom:4px;" onclick="acceptChallenge('${mJsAttr(c.code)}',${c.stake})">✓ Accept & Stake KES ${c.stake?.toLocaleString()}</button>
-          <button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;" onclick="declineChallenge('${mJsAttr(c.id)}')">✕ Decline Challenge</button>
+          <button class="btn-sm btn-sm-purple" style="margin-bottom:4px;" onclick="acceptChallenge('${mJsAttr(c.code)}',${c.stake})">✓ Join and Stake ${c.stake?.toLocaleString()}</button>
+          <button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;" onclick="declineChallenge('${mJsAttr(c.id)}')">✕ Decline Question</button>
         ` : ''}
         ${cancelBtn}
       </div>`
     : `<div class="cc-actions">
         <div style="background:rgba(109,40,217,0.08);border:1.5px solid rgba(109,40,217,0.2);border-radius:10px;padding:9px 12px;margin-bottom:8px;text-align:center;">
-          ${c.isRefCreated ? '<div style="font-size:0.78rem;font-weight:800;color:var(--purple);">⚖️ You Created This Challenge</div><div style="font-size:0.65rem;color:var(--text-dim);margin-top:2px;">You are the referee and sole resolver. Neither party knows the other.</div>'
-            : '<div style="font-size:0.78rem;font-weight:800;color:var(--purple);">⚖️ You are the Referee</div><div style="font-size:0.65rem;color:var(--text-dim);margin-top:2px;">Only you can resolve this challenge.</div>'}
+          ${c.isRefCreated ? '<div style="font-size:0.78rem;font-weight:800;color:var(--purple);">⚖️ You set this up as the judge</div><div style="font-size:0.65rem;color:var(--text-dim);margin-top:2px;">Only you give the result. Neither friend knows who they are up against.</div>'
+            : '<div style="font-size:0.78rem;font-weight:800;color:var(--purple);">⚖️ You are the Judge</div><div style="font-size:0.65rem;color:var(--text-dim);margin-top:2px;">Only you give the result.</div>'}
         </div>
         ${resAlert}
         ${(c.rawStatus === 'PENDING_BOTH' || c.rawStatus === 'PENDING_A' || c.rawStatus === 'PENDING_B') ? `
           <div style="font-size:0.72rem;color:var(--text-dim);text-align:center;padding:6px 0;">
-            ${c.rawStatus === 'PENDING_BOTH' ? '⏳ Waiting for both challengers to stake.' : c.rawStatus === 'PENDING_B' ? '⏳ Challenger A has staked. Waiting for B.' : '⏳ Challenger B has staked. Waiting for A.'}
+            ${c.rawStatus === 'PENDING_BOTH' ? '⏳ Waiting for both friends to stake.' : c.rawStatus === 'PENDING_B' ? '⏳ Friend A has staked. Waiting for Friend B.' : '⏳ Friend B has staked. Waiting for Friend A.'}
           </div>
-          <button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;margin-top:4px;" onclick="cancelChallenge('${mJsAttr(c.id)}', false)">✕ Cancel Challenge (No Fee)</button>
-        ` : c.status === 'open' ? `<button class="btn-sm btn-sm-purple" onclick="openResolveModal('${mJsAttr(c.id)}')">⚖️ Submit Ruling</button>` : ''}
+          <button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;margin-top:4px;" onclick="cancelChallenge('${mJsAttr(c.id)}', false)">✕ Cancel Question (No Fee)</button>
+        ` : c.status === 'open' ? `<button class="btn-sm btn-sm-purple" onclick="openResolveModal('${mJsAttr(c.id)}')">⚖️ Give Ruling</button>` : ''}
         ${!c.isRefCreated && c.status === 'pending' ? `
-          <button class="btn-sm btn-sm-purple" style="margin-bottom:4px;" onclick="acceptRefereeRole('${mJsAttr(c.id)}')">✓ Accept Referee Role</button>
-          <button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;" onclick="declineRefereeRole('${mJsAttr(c.id)}')">✕ Decline (Switches to Mutual)</button>
+          <button class="btn-sm btn-sm-purple" style="margin-bottom:4px;" onclick="acceptRefereeRole('${mJsAttr(c.id)}')">✓ Accept Judge Role</button>
+          <button class="btn-sm" style="border:1px solid rgba(206,17,38,0.25);color:#b91c1c;background:rgba(206,17,38,0.05);border-radius:8px;padding:7px 12px;font-size:0.72rem;cursor:pointer;width:100%;" onclick="declineRefereeRole('${mJsAttr(c.id)}')">✕ Decline (Goes to Mutual)</button>
         ` : !c.isRefCreated && c.status !== 'open' ? `
-          <button class="btn-sm btn-sm-ghost" style="color:#b91c1c;border-color:rgba(206,17,38,0.2);" onclick="declineRefereeRole('${mJsAttr(c.id)}')">✕ Decline Role (Switches to Mutual)</button>
+          <button class="btn-sm btn-sm-ghost" style="color:#b91c1c;border-color:rgba(206,17,38,0.2);" onclick="declineRefereeRole('${mJsAttr(c.id)}')">✕ Decline Role (Goes to Mutual)</button>
         ` : ''}
       </div>`;
 
@@ -1871,24 +2243,24 @@ function challengeCard(c, isMine, isRef = false) {
       <div class="cc-q">${esc(c.q)}</div>
       <div class="cc-pool">
         <div class="cc-pool-row">
-          <span class="cc-pool-label">Total Pool</span>
-          <span class="cc-pool-val">KES ${c.pool?.toLocaleString() || '—'}</span>
+          <span class="cc-pool-label">Pool</span>
+          <span class="cc-pool-val">${c.pool?.toLocaleString() || '—'}</span>
         </div>
         <div class="cc-pool-bar"><div class="cc-pool-fill" style="width:${pctFilled}%"></div></div>
         <div class="cc-pool-row" style="margin-bottom:0">
-          <span style="font-size:0.68rem;color:var(--text-dim)">Winner gets KES ${c.winner?.toLocaleString() || '—'} · Fee KES ${c.fee?.toLocaleString() || '—'}</span>
+          <span style="font-size:0.68rem;color:var(--text-dim)">Winner gets ${c.winner?.toLocaleString() || '—'} · Fee ${c.fee?.toLocaleString() || '—'}</span>
         </div>
       </div>
       <div class="cc-participants">
         <div class="cc-participant">
-          <div class="cc-p-role">Challenger A</div>
+          <div class="cc-p-role">Friend A</div>
           <div class="cc-p-name">${esc(c.aliasA || c.a.name)}</div>
-          <div class="cc-p-stake">KES ${c.a.stake.toLocaleString()}</div>
+          <div class="cc-p-stake">${c.a.stake.toLocaleString()}</div>
         </div>
         <div class="cc-participant" style="border-color:${c.status === 'open' || isRef ? 'rgba(109,40,217,0.14)' : 'var(--border)'}">
-          <div class="cc-p-role">Opponent</div>
-          <div class="cc-p-name">${c.status === 'pending' ? esc(c.aliasB || 'Awaiting opponent') : esc(c.aliasB || c.b.name)}</div>
-          <div class="cc-p-stake">${c.status === 'pending' ? '<span style="color:var(--gold)">Awaiting stake</span>' : `KES ${c.b.stake.toLocaleString()}`}</div>
+          <div class="cc-p-role">Friend B</div>
+          <div class="cc-p-name">${c.status === 'pending' ? esc(c.aliasB || 'Waiting for a friend') : esc(c.aliasB || c.b.name)}</div>
+          <div class="cc-p-stake">${c.status === 'pending' ? '<span style="color:var(--gold)">Waiting for stake</span>' : `${c.b.stake.toLocaleString()}`}</div>
         </div>
       </div>
       ${timerBadge}
@@ -1909,11 +2281,11 @@ function historyCard(c) {
       : '<span class="cc-badge" style="background:rgba(107,114,128,0.1);color:#6b7280;border:1px solid rgba(107,114,128,0.2);">✓ Resolved</span>';
     return '<div class="challenge-card" style="opacity:0.8">' +
       '<div class="cc-header">' + refBadge + '<span class="cc-code">' + c.deadline + '</span></div>' +
-      '<div style="font-size:0.72rem;color:var(--purple);font-weight:600;margin-bottom:4px;">⚖️ You refereed this challenge</div>' +
+      '<div style="font-size:0.72rem;color:var(--purple);font-weight:600;margin-bottom:4px;">⚖️ You judged this question</div>' +
       '<div class="cc-q">' + esc(c.q) + '</div>' +
       '<div class="cc-participants">' +
-        '<div class="cc-participant"><div class="cc-p-role">Challenger A</div><div class="cc-p-name">' + esc(c.a.name) + '</div></div>' +
-        '<div class="cc-participant"><div class="cc-p-role">Challenger B</div><div class="cc-p-name">' + esc(c.b.name) + '</div></div>' +
+        '<div class="cc-participant"><div class="cc-p-role">Friend A</div><div class="cc-p-name">' + esc(c.a.name) + '</div></div>' +
+        '<div class="cc-participant"><div class="cc-p-role">Friend B</div><div class="cc-p-name">' + esc(c.b.name) + '</div></div>' +
       '</div></div>';
   }
   const won      = c.status === 'resolved' && c.winner_side === 'A';
@@ -1939,7 +2311,7 @@ function historyCard(c) {
           <div class="cc-p-name">${esc(c.a.name)}</div>
         </div>
         <div class="cc-participant">
-          <div class="cc-p-role">Opponent</div>
+          <div class="cc-p-role">Friend</div>
           <div class="cc-p-name">${esc(c.b.name)}</div>
         </div>
       </div>
@@ -1947,69 +2319,60 @@ function historyCard(c) {
     </div>`;
 }
 
-// ── TABS ──────────────────────────────────────────────────────────────────────
-function switchTab(btn, tab) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  ['my-challenges','referee','history'].forEach(id => {
-    document.getElementById(`tab-${id}`).style.display = id === tab ? '' : 'none';
-  });
-}
-
 // ── PENDING PAYMENT ACTIONS ──────────────────────────────────────────────────
 function retryPayment(id) {
-  if (!confirm('Retry M-Pesa payment?\n\nA new M-Pesa prompt will be sent to your phone.')) return;
+  if (!confirm('Retry the M-Pesa payment?\n\nA new M-Pesa prompt will be sent to your phone.')) return;
   userFetch('/api/challenges/' + id + '/retry-payment', { method: 'POST', body: '{}' })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
     .then(function(res) {
       if (res.ok && res.d.method === 'wallet') {
-        alert('Challenge activated! Your wallet covered the remaining balance.');
+        alert('Your question is live! Your wallet covered the rest.');
         loadChallenges();
       } else if (res.ok && res.d.stkMessage) {
-        alert('📱 ' + res.d.stkMessage + '\n\nEnter your PIN to activate the challenge.');
+        alert('📱 ' + res.d.stkMessage + '\n\nEnter your PIN to make your question live.');
         loadChallenges();
       } else {
-        alert('Error: ' + ((res.d && res.d.error) || 'Could not retry payment.'));
+        alert('Error: ' + ((res.d && res.d.error) || 'Could not retry the payment.'));
       }
     }).catch(function() { alert('Network error. Please try again.'); });
 }
 
 function topUpAndComplete(id, stake, poolSoFar) {
   var shortfall = Math.max(0, stake - poolSoFar);
-  var msg = 'You need to deposit KES ' + shortfall.toLocaleString() + ' more to complete this challenge.\n\n' +
-    'After depositing, return here and click "Retry M-Pesa Payment" or the page will refresh automatically.';
-  if (confirm(msg + '\n\nGo to deposit page now?')) {
+  var msg = 'You need to add ' + shortfall.toLocaleString() + ' more to complete this question.\n\n' +
+    'After adding it, come back here and tap "Retry M-Pesa payment".';
+  if (confirm(msg + '\n\nGo to the deposit page now?')) {
     window.location.href = 'rada-portfolio.html';
   }
 }
 
 function cancelPendingPaymentChallenge(id) {
-  if (!confirm('Cancel this challenge?\n\nYour wallet balance will be refunded in full — no fee applies since the challenge was never live.')) return;
+  if (!confirm('Cancel this question?\n\nYour stake is refunded to your wallet in full. No fee applies because the question never went live.')) return;
   userFetch('/api/challenges/' + id + '/cancel', { method: 'POST', body: '{}' })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
     .then(function(res) {
-      if (res.ok) { alert(res.d.message || 'Challenge cancelled. Full refund credited.'); loadChallenges(); }
+      if (res.ok) { alert(res.d.message || 'Question cancelled. Full refund credited.'); loadChallenges(); }
       else { alert('Error: ' + ((res.d && res.d.error) || 'Could not cancel.')); }
     }).catch(function() { alert('Network error. Please try again.'); });
 }
 
 // ── REFEREE ROLE ─────────────────────────────────────────────────────────────
 function acceptRefereeRole(id) {
-  if (!confirm('Accept the referee role?\n\nYou will judge the outcome. Both challengers will be notified.')) return;
+  if (!confirm('Accept the judge role?\n\nYou will give the result. Both friends will be told.')) return;
   userFetch('/api/challenges/' + id + '/referee', { method: 'POST', body: JSON.stringify({ action: 'ACCEPT' }) })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
     .then(function(res) {
-      if (res.ok) { alert('Referee role accepted. Both challengers have been notified.'); loadChallenges(); }
+      if (res.ok) { alert('You are now the judge. Both friends have been told.'); loadChallenges(); }
       else { alert('Error: ' + (res.d.error || 'Could not accept.')); }
     }).catch(function() { alert('Network error.'); });
 }
 
 function declineRefereeRole(id) {
-  if (!confirm('Decline the referee role?\n\nThis switches the challenge to Mutual Consent resolution.\n\n5% fee if both agree · 15% if admin intervenes\n\nBoth challengers will be notified.')) return;
+  if (!confirm('Decline the judge role?\n\nThis question will be settled by mutual agreement: both friends confirm the result. 5% fee if they agree, 15% if an admin has to step in.\n\nBoth friends will be told.')) return;
   userFetch('/api/challenges/' + id + '/referee', { method: 'POST', body: JSON.stringify({ action: 'DECLINE' }) })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
     .then(function(res) {
-      if (res.ok) { alert('Referee role declined. Challenge switched to Mutual Consent. Challengers notified.'); loadChallenges(); }
+      if (res.ok) { alert('You declined the judge role. This question is now settled by mutual agreement. Both friends have been told.'); loadChallenges(); }
       else { alert('Error: ' + (res.d.error || 'Could not decline.')); }
     }).catch(function() { alert('Network error.'); });
 }
@@ -2020,26 +2383,17 @@ var pairCount   = 0;
 var pairTimersA = {}, pairTimersB = {};
 
 function setCreateMode(mode) {
-  createMode = mode;
-  var isChal = mode === 'challenger';
-  document.getElementById('formView').style.display          = isChal ? 'block' : 'none';
-  document.getElementById('refereeFormView').style.display   = isChal ? 'none' : 'block';
-  document.getElementById('successView').style.display       = 'none';
-  document.getElementById('refereeSuccessView').style.display= 'none';
-  document.getElementById('tabChallenger').classList.toggle('active', isChal);
-  document.getElementById('tabReferee').classList.toggle('active', !isChal);
-  document.getElementById('createCardIcon').textContent = isChal ? '🤝' : '⚖️';
-  document.getElementById('createCardTitle').textContent = isChal ? 'Create a Social Challenge' : 'Referee Challenge';
-  document.getElementById('createCardSub').textContent = isChal
-    ? 'Private · 5% forecasting fee · Max KES 20,000 · Min KES 20'
-    : 'You set up the challenge and judge the outcome — you pay nothing';
+  // Kept for compatibility: the old two-button switch is replaced by the settle cards.
+  if (mode === 'referee') { settleOpen = 'judge'; judgeMode = 'self'; }
+  else { settleOpen = 'mutual'; }
+  renderSettle();
 }
 
 function addPairRow() {
   var container = document.getElementById('pairRowsContainer');
   if (!container) return;
   var existing = container.querySelectorAll('.referee-pair-row').length;
-  if (existing >= 100) { alert('Maximum 100 pairs per challenge.'); return; }
+  if (existing >= 100) { alert('Maximum 100 pairs per question.'); return; }
   pairCount++;
   var id  = pairCount;
   var num = existing + 1;
@@ -2061,10 +2415,9 @@ function addPairRow() {
         '<span class="phone-status" id="pairBStatus-' + id + '" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:0.7rem;"></span>' +
       '</div>' +
     '</div>' +
-    '<div style="display:flex;align-items:center;gap:6px;">' +
-      '<span style="font-size:0.72rem;color:var(--text-dim);white-space:nowrap;">Stake KES</span>' +
-      '<input type="number" class="mf-input" id="pairStake-' + id + '" min="20" max="20000" value="500" oninput="updateRefereeSummary()" style="flex:1;">' +
-    '</div>';
+    '<div class="stake-line"><span class="stake-lbl">Stake (min 20)</span>' +
+      '<input type="number" inputmode="numeric" class="mf-input" id="pairStake-' + id + '" min="20" max="20000" value="20" oninput="updateRefereeSummary();markChips(\'pairStake-' + id + '\')"></div>' +
+    stakeChipsHtml('pairStake-' + id);
   container.appendChild(div);
   updateRefereeSummary();
 }
@@ -2138,7 +2491,7 @@ function getValidPairs() {
     valid.push({
       phoneA:         phoneA,
       phoneB:         phoneB,
-      stakePerPerson: stakeEl ? (parseInt(stakeEl.value) || 500) : 500,
+      stakePerPerson: stakeEl ? (parseInt(stakeEl.value) || 0) : 0,
     });
   });
   return { valid: valid, skipped: skipped };
@@ -2163,10 +2516,14 @@ function createRefereeChallenges() {
   var question = (document.getElementById('refQuestion') || {}).value || '';
   var deadline = (document.getElementById('refDeadline') || {}).value || '';
   var aliasR   = (document.getElementById('refAliasR')   || {}).value || '';
-  if (!question || question.trim().length < 10) { return alert('Please enter a challenge question (at least 10 characters).'); }
-  if (!deadline) { return alert('Please set a resolution deadline.'); }
+  if (!question || question.trim().length < 10) { return alert('Please enter your question (at least 10 characters).'); }
+  if (!deadline) { return alert('Please choose a deadline.'); }
+  if (deadline < localDateStr()) { return alert('The deadline cannot be in the past.'); }
   var result = getValidPairs();
-  if (!result.valid.length) { return alert('Please add at least one valid pair of phone numbers.'); }
+  if (!result.valid.length) { return alert('Please add at least one pair of registered phone numbers.'); }
+  if (result.valid.filter(function(p) { return p.stakePerPerson < 20; }).length) { return alert('The minimum stake is 20 per friend. Please change the stake.'); }
+  if (result.valid.filter(function(p) { return p.stakePerPerson > 20000; }).length) { return alert('The maximum stake is 20,000 per friend. Please change the stake.'); }
+  if (!refKey) refKey = newSubmitKey();
   var btn = document.getElementById('refCreateBtn');
   if (btn) { btn.disabled = true; btn.textContent = 'Creating...'; }
   userFetch('/api/challenges/referee-batch', {
@@ -2176,16 +2533,18 @@ function createRefereeChallenges() {
       pairs:          result.valid,
       eventExpiresAt: new Date(deadline + 'T23:59:00').toISOString(),
       refereeAlias:   aliasR.trim() || undefined,
+      idempotencyKey: refKey,
     }),
   })
-  .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+  .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, status: r.status, d: d }; }); })
   .then(function(res) {
-    if (btn) { btn.disabled = false; btn.textContent = 'Create Challenges as Referee →'; }
+    if (res.status !== 409) refKey = null;
+    if (btn) { btn.disabled = false; btn.textContent = 'Create Question →'; }
     if (res.ok && res.d.success) {
       var n = res.d.created && res.d.created.length;
       var sub = document.getElementById('refereeSuccessSub');
       if (sub) {
-        sub.textContent = n + ' challenge' + (n > 1 ? 's' : '') + ' created. Both challengers in each pair have been notified (blind).';
+        sub.textContent = n + ' question' + (n > 1 ? 's' : '') + ' created. Both friends in each pair have been told. They do not know who they are up against.';
         if (res.d.skipped && res.d.skipped.length > 0) {
           sub.textContent += ' ' + res.d.skipped.length + ' pair(s) were skipped.';
         }
@@ -2206,7 +2565,7 @@ function createRefereeChallenges() {
       alert(fullMsg);
     }
   }).catch(function() {
-    if (btn) { btn.disabled = false; btn.textContent = 'Create Challenges as Referee →'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Create Question →'; }
     alert('Network error. Please try again.');
   });
 }
@@ -2220,20 +2579,21 @@ function resetRefereeForm() {
   var q = document.getElementById('refQuestion'); if (q) q.value = '';
   var d = document.getElementById('refDeadline'); if (d) d.value = '';
   var a = document.getElementById('refAliasR');   if (a) a.value = '';
+  refKey = null;
   var el = document.getElementById('inlineCreateCard');
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function joinRefereeChallenge(code) {
-  if (!confirm('Accept this challenge?\n\nYour stake will be deducted from your wallet. You must have sufficient balance.')) return;
+  if (!confirm('Join this question?\n\nYour stake is taken from your wallet. Make sure your balance covers it.')) return;
   userFetch('/api/challenges/join/' + code, { method: 'POST', body: '{}' })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
     .then(function(res) {
       if (res.ok && res.d.status === 'ACTIVE') {
-        alert('Both challengers have staked! The challenge is now live. Only the referee can resolve it.');
+        alert('Both friends have staked. The question is live. Only the judge gives the result.');
         loadChallenges();
       } else if (res.ok) {
-        alert('You have staked! Waiting for the other challenger to stake.');
+        alert('You have staked. Waiting for the other friend to stake.');
         loadChallenges();
       } else {
         alert('Error: ' + ((res.d && res.d.error) || 'Could not join.'));
@@ -2244,29 +2604,61 @@ function joinRefereeChallenge(code) {
 // ── CANCEL FLOW ──────────────────────────────────────────────────────────────
 // cancelChallenge — PENDING_JOIN: creator cancels before B joins (5% fee)
 function cancelChallenge(id) {
-  if (!confirm('Cancel this challenge?\n\nYou will be charged a 5% fee and refunded 95% of your stake. This cannot be undone.')) return;
+  if (!confirm('Cancel this question?\n\nA 5% fee applies and 95% of your stake is refunded. This cannot be undone.')) return;
   userFetch('/api/challenges/' + id + '/cancel', { method: 'POST', body: '{}' })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
     .then(function(res) {
-      if (res.ok) { alert(res.d.message || 'Challenge cancelled.'); loadChallenges(); }
+      if (res.ok) { alert(res.d.message || 'Question cancelled.'); loadChallenges(); }
       else { alert('Error: ' + (res.d.error || 'Could not cancel.')); }
+    }).catch(function() { alert('Network error. Please try again.'); });
+}
+
+// judgeCancelQuestion — judge of a judge-created question, while the friends are still staking.
+// PENDING_BOTH: nobody has staked, no fee. PENDING_A / PENDING_B: one friend has staked and gets 95% back (5% fee).
+function judgeCancelQuestion(id, raw) {
+  var msg = raw === 'PENDING_BOTH'
+    ? 'Cancel this question?\n\nNobody has staked yet, so there is no fee. Both friends will be told.'
+    : 'Cancel this question?\n\nOne friend has already staked. They get 95% of their stake back (5% fee). Both friends will be told. This cannot be undone.';
+  if (!confirm(msg)) return;
+  userFetch('/api/challenges/' + id + '/cancel', { method: 'POST', body: '{}' })
+    .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+    .then(function(res) {
+      if (res.ok) { alert('Question cancelled.'); loadChallenges(); }
+      else { alert('Error: ' + ((res.d && res.d.error) || 'Could not cancel.')); }
+    }).catch(function() { alert('Network error. Please try again.'); });
+}
+
+// cancelWaitingQuestion — a friend cancels a judge-set question while the friends are still staking.
+// PENDING_BOTH: nobody staked, no fee. PENDING_A / PENDING_B: whoever staked gets 95% back (5% fee).
+function cancelWaitingQuestion(id, raw, iStaked) {
+  var msg = raw === 'PENDING_BOTH'
+    ? 'Cancel this question?\n\nNobody has staked yet, so there is no fee. Your friend and the judge will be told.'
+    : iStaked
+      ? 'Cancel this question?\n\nA 5% fee applies and 95% of your stake is refunded. This cannot be undone.'
+      : 'Cancel this question?\n\nYour friend has already staked. They get 95% of their stake back (5% fee). This cannot be undone.';
+  if (!confirm(msg)) return;
+  userFetch('/api/challenges/' + id + '/cancel', { method: 'POST', body: '{}' })
+    .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+    .then(function(res) {
+      if (res.ok) { alert('Question cancelled.'); loadChallenges(); }
+      else { alert('Error: ' + ((res.d && res.d.error) || 'Could not cancel.')); }
     }).catch(function() { alert('Network error. Please try again.'); });
 }
 
 // declineChallenge — PENDING_JOIN: B declines (A charged 5%)
 function declineChallenge(id) {
-  if (!confirm('Decline this challenge?\n\nThe challenger will be charged a 5% fee and refunded 95%.')) return;
+  if (!confirm('Decline this question?\n\nThe friend who asked pays a 5% fee and gets 95% of their stake back.')) return;
   userFetch('/api/challenges/' + id + '/cancel', { method: 'POST', body: '{}' })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
     .then(function(res) {
-      if (res.ok) { alert('Challenge declined.'); loadChallenges(); }
+      if (res.ok) { alert('Question declined.'); loadChallenges(); }
       else { alert('Error: ' + (res.d.error || 'Could not decline.')); }
     }).catch(function() { alert('Network error. Please try again.'); });
 }
 
 // requestCancel — ACTIVE: initiate cancel request
 function requestCancel(id) {
-  if (!confirm('Request to cancel this challenge?\n\nIf your opponent agrees, 5% fee applies and you each get 47.5% back.\nIf they refuse, admin intervenes at 15% fee.')) return;
+  if (!confirm('Ask to cancel this question?\n\nIf your friend agrees, a 5% fee applies and you each get 47.5% of the pool back.\nIf they refuse, an admin steps in at a 15% fee.')) return;
   userFetch('/api/challenges/' + id + '/cancel', { method: 'POST', body: '{}' })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
     .then(function(res) {
@@ -2277,28 +2669,28 @@ function requestCancel(id) {
 
 // agreeCancel — ACTIVE: accept other party's cancel request (5% fee)
 function agreeCancel(id) {
-  if (!confirm('Accept the cancel request?\n\n5% fee applies. You will each receive 47.5% of the pool back.')) return;
+  if (!confirm('Accept the cancel request?\n\nA 5% fee applies. You each get 47.5% of the pool back.')) return;
   userFetch('/api/challenges/' + id + '/cancel', {
     method: 'POST',
     body:   JSON.stringify({ agree: true }),
   })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
     .then(function(res) {
-      if (res.ok) { alert(res.d.message || 'Challenge cancelled. Refund credited.'); loadChallenges(); }
+      if (res.ok) { alert(res.d.message || 'Question cancelled. Refund credited.'); loadChallenges(); }
       else { alert('Error: ' + (res.d.error || 'Could not process.')); }
     }).catch(function() { alert('Network error. Please try again.'); });
 }
 
 // refuseCancel — ACTIVE: refuse other party's cancel request → admin at 15%
 function refuseCancel(id) {
-  if (!confirm('Refuse the cancel request?\n\nAdmin will intervene. 15% fee applies at resolution. This escalates to a formal dispute.')) return;
+  if (!confirm('Refuse the cancel request?\n\nAn admin will step in and a 15% fee applies. This becomes a formal dispute.')) return;
   userFetch('/api/challenges/' + id + '/cancel', {
     method: 'POST',
     body:   JSON.stringify({ agree: false }),
   })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
     .then(function(res) {
-      if (res.ok) { alert('Cancel refused. Admin has been notified and will review within 12 hours.'); loadChallenges(); }
+      if (res.ok) { alert('Cancel refused. An admin has been told and will review within 12 hours.'); loadChallenges(); }
       else { alert('Error: ' + (res.d.error || 'Could not process.')); }
     }).catch(function() { alert('Network error. Please try again.'); });
 }
@@ -2314,7 +2706,7 @@ function addFriendRow() {
   var container = document.getElementById('friendRowsContainer');
   if (!container) return;
   var existing = container.querySelectorAll('.friend-row').length;
-  if (existing >= MAX_FRIENDS) { alert('Maximum ' + MAX_FRIENDS + ' friends per challenge.'); return; }
+  if (existing >= MAX_FRIENDS) { alert('Maximum ' + MAX_FRIENDS + ' friends per question.'); return; }
   friendRowCount++;
   var id  = friendRowCount;
   var num = existing + 1;
@@ -2334,12 +2726,11 @@ function addFriendRow() {
       '<span class="phone-status" id="phoneStatus-' + id + '" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:0.72rem;"></span>' +
     '</div>' +
     '<div id="lockStatus-' + id + '" style="font-size:0.65rem;color:var(--ke-green);margin-bottom:6px;min-height:0px;"></div>' +
-    '<div style="font-size:0.63rem;color:var(--text-dim);margin-bottom:6px;margin-top:-4px;">Leave blank to create an open challenge — anyone with the code can join.</div>' +
+    '<div style="font-size:0.63rem;color:var(--text-dim);margin-bottom:6px;margin-top:-4px;">Leave blank for an open question: the first person with the code takes the spot. Friends must be registered users.</div>' +
     '<input class="mf-input" id="nick-' + id + '" placeholder="Nickname (optional)" style="margin-bottom:6px;">' +
-    '<div style="display:flex;align-items:center;gap:6px;">' +
-      '<span style="font-size:0.72rem;color:var(--text-dim);white-space:nowrap;">Stake KES</span>' +
-      '<input type="number" class="mf-input" id="stake-' + id + '" min="20" max="20000" value="500" oninput="updateChallengeSummary()" style="flex:1;">' +
-    '</div>';
+    '<div class="stake-line"><span class="stake-lbl">Stake (min 20)</span>' +
+      '<input type="number" inputmode="numeric" class="mf-input" id="stake-' + id + '" min="20" max="20000" value="20" oninput="updateChallengeSummary();markChips(\'stake-' + id + '\')"></div>' +
+    stakeChipsHtml('stake-' + id);
   container.appendChild(div);
   updateChallengeSummary();
   updateCreateBtnLabel();
@@ -2417,7 +2808,7 @@ function getValidFriends() {
     valid.push({
       phone:          phone || undefined,
       nickname:       nickEl  ? nickEl.value.trim()        : '',
-      stakePerPerson: stakeEl ? (parseInt(stakeEl.value) || 500) : 500,
+      stakePerPerson: stakeEl ? (parseInt(stakeEl.value) || 0) : 0,
     });
   });
   return { valid: valid, skipped: skipped };
@@ -2454,9 +2845,9 @@ function updateChallengeSummary() {
   });
 
   var n = friends.length;
-  if (titleEl)  titleEl.textContent  = n + ' Challenge' + (n > 1 ? 's' : '') + ' · KES ' + totalStake.toLocaleString() + ' total';
-  if (walletEl) walletEl.textContent = 'KES ' + totalWallet.toLocaleString();
-  if (mpesaEl)  mpesaEl.textContent  = 'KES ' + totalMpesa.toLocaleString();
+  if (titleEl)  titleEl.textContent  = n + ' Question' + (n > 1 ? 's' : '') + ' · ' + totalStake.toLocaleString() + ' total';
+  if (walletEl) walletEl.textContent = totalWallet.toLocaleString();
+  if (mpesaEl)  mpesaEl.textContent  = totalMpesa.toLocaleString();
   if (mpesaRow) mpesaRow.style.display = totalMpesa > 0 ? '' : 'none';
   if (skippedEl) {
     skippedEl.style.display = result.skipped > 0 ? '' : 'none';
@@ -2470,9 +2861,9 @@ function updateChallengeSummary() {
     if (totalStake === 0) {
       breakdown.textContent = '';
     } else if (totalMpesa > 0) {
-      breakdown.textContent = 'KES ' + totalWallet.toLocaleString() + ' from wallet + KES ' + totalMpesa.toLocaleString() + ' via M-Pesa';
+      breakdown.textContent = totalWallet.toLocaleString() + ' from wallet + ' + totalMpesa.toLocaleString() + ' via M-Pesa';
     } else {
-      breakdown.textContent = 'KES ' + totalWallet.toLocaleString() + ' from wallet · No M-Pesa needed';
+      breakdown.textContent = totalWallet.toLocaleString() + ' from wallet · No M-Pesa needed';
     }
   }
 
@@ -2482,13 +2873,11 @@ function updateCreateBtnLabel() {
   var btn = document.getElementById('createBtn');
   if (!btn) return;
   var n = getValidFriends().valid.length;
-  btn.textContent = n < 1
-    ? 'Create Challenge & Pay →'
-    : 'Create ' + n + ' Challenge' + (n > 1 ? 's' : '') + ' & Pay →';
+  btn.textContent = n < 2 ? 'Create Question →' : 'Create ' + n + ' Questions →';
 }
 
 // ── CREATE FLOW ───────────────────────────────────────────────────────────────
-let friendStake = 500;
+let friendStake = 20;
 let resolutionType = 'referee';
 
 function openCreate() { var el = document.getElementById('inlineCreateCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); updateChallengeWalletBtn(); }
@@ -2564,30 +2953,30 @@ function updateChallengeWalletBtn() {
 
   if (mpesaPays === 0) {
     // Wallet covers full stake
-    btn.textContent = 'Create Challenge →';
+    btn.textContent = 'Create Question →';
     if (bonusUsed > 0 && realUsed > 0) {
-      breakdownText = 'KES ' + realUsed.toLocaleString() + ' wallet + KES ' + bonusUsed.toLocaleString() + ' bonus · No M-Pesa needed';
+      breakdownText = realUsed.toLocaleString() + ' wallet + ' + bonusUsed.toLocaleString() + ' bonus · No M-Pesa needed';
     } else if (bonusUsed > 0) {
-      breakdownText = 'KES ' + bonusUsed.toLocaleString() + ' from bonus balance · No M-Pesa needed';
+      breakdownText = bonusUsed.toLocaleString() + ' from bonus balance · No M-Pesa needed';
     } else {
-      breakdownText = 'KES ' + realUsed.toLocaleString() + ' from Rada wallet · No M-Pesa needed';
+      breakdownText = realUsed.toLocaleString() + ' from Rada wallet · No M-Pesa needed';
     }
   } else if (walletPays > 0) {
     // Partial — wallet + M-Pesa
-    btn.textContent = 'Create Challenge — Pay KES ' + mpesaPays.toLocaleString() + ' via M-Pesa →';
+    btn.textContent = 'Create Question →';
     var walletDesc = '';
     if (bonusUsed > 0 && realUsed > 0) {
-      walletDesc = 'KES ' + realUsed.toLocaleString() + ' wallet + KES ' + bonusUsed.toLocaleString() + ' bonus';
+      walletDesc = realUsed.toLocaleString() + ' wallet + ' + bonusUsed.toLocaleString() + ' bonus';
     } else if (realUsed > 0) {
-      walletDesc = 'KES ' + realUsed.toLocaleString() + ' from wallet';
+      walletDesc = realUsed.toLocaleString() + ' from wallet';
     } else {
-      walletDesc = 'KES ' + bonusUsed.toLocaleString() + ' from bonus';
+      walletDesc = bonusUsed.toLocaleString() + ' from bonus';
     }
-    breakdownText = walletDesc + ' + KES ' + mpesaPays.toLocaleString() + ' via M-Pesa';
+    breakdownText = walletDesc + ' + ' + mpesaPays.toLocaleString() + ' via M-Pesa';
   } else {
     // No wallet balance — full M-Pesa
-    btn.textContent = 'Create Challenge & Pay via M-Pesa →';
-    breakdownText = 'KES ' + stake.toLocaleString() + ' via M-Pesa';
+    btn.textContent = 'Create Question →';
+    breakdownText = stake.toLocaleString() + ' via M-Pesa';
   }
 
   if (breakdown) breakdown.textContent = breakdownText;
@@ -2595,7 +2984,7 @@ function updateChallengeWalletBtn() {
 
 function createChallenges() {
   if (!isLoggedIn) {
-    alert('Please log in to create a challenge.');
+    alert('Please log in to create a question.');
     window.location.href = 'rada-auth.html';
     return;
   }
@@ -2607,21 +2996,25 @@ function createChallenges() {
   var resType  = ((document.querySelector('.res-type-btn.selected') || {}).dataset || {}).type || 'mutual';
 
   if (!question || question.trim().length < 10) {
-    return alert('Please enter a challenge question (at least 10 characters).');
+    return alert('Please enter your question (at least 10 characters).');
   }
-  if (!deadline) { return alert('Please set a resolution deadline.'); }
+  if (!deadline) { return alert('Please choose a deadline.'); }
+  if (deadline < localDateStr()) { return alert('The deadline cannot be in the past.'); }
   if (resType === 'referee' && !referee.trim()) {
-    return alert("Please enter the Referee's phone number.");
+    return alert("Please enter the judge's phone number.");
   }
 
   var friendsResult = getValidFriends();
   var friends = friendsResult.valid;
   if (!friends.length) {
-    return alert("Please add at least one friend's phone number.");
+    return alert("Please add at least one friend.");
   }
   var invalidStake = friends.filter(function(f) { return f.stakePerPerson < 20; });
   if (invalidStake.length) {
-    return alert('Minimum stake is KES 20 per friend. Please update the stake amount.');
+    return alert('The minimum stake is 20 per friend. Please change the stake.');
+  }
+  if (friends.filter(function(f) { return f.stakePerPerson > 20000; }).length) {
+    return alert('The maximum stake is 20,000 per friend. Please change the stake.');
   }
 
   var btn       = document.getElementById('createBtn');
@@ -2637,13 +3030,16 @@ function createChallenges() {
     challengerAAlias: aliasA.trim()  || undefined,
     isPublic:         false,
   };
+  if (!chalKey) chalKey = newSubmitKey();
+  payload.idempotencyKey = chalKey;
 
   userFetch('/api/challenges/batch', {
     method: 'POST',
     body:   JSON.stringify(payload),
   })
-  .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+  .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, status: r.status, d: d }; }); })
   .then(function(res) {
+    if (res.status !== 409) chalKey = null;   // answered: next tap is a new submission (a 409 keeps the key so a repeat stays refused)
     if (btn) btn.disabled = false;
     if (res.ok && res.d.success && res.d.created && res.d.created.length > 0) {
       var created  = res.d.created;
@@ -2659,6 +3055,8 @@ function createChallenges() {
       var codeEl  = document.getElementById('generatedCode');
       var code2   = document.getElementById('challengeCode2');
 
+      lastShare = { q: question.trim(), stake: friends[0].stakePerPerson };
+      var ssQ = document.getElementById('ssQuestion'); if (ssQ) ssQ.textContent = '“' + question.trim() + '”';
       if (n === 1) {
         if (codeEl) codeEl.textContent = created[0].accessCode;
         if (code2)  code2.textContent  = created[0].accessCode;
@@ -2666,7 +3064,7 @@ function createChallenges() {
           if (ssTitle) ssTitle.textContent = 'Check Your Phone';
           if (ssSub) ssSub.innerHTML = '<strong>📱 ' + (stkMsg || 'M-Pesa prompt sent') + '</strong><br><br>Enter your PIN to activate the challenge.';
         } else {
-          if (ssTitle) ssTitle.textContent = 'Challenge Created!';
+          if (ssTitle) ssTitle.textContent = 'Question created';
           if (ssSub) ssSub.textContent = 'Share the code with your friend — they must accept and stake to go live.';
         }
       } else {
@@ -2674,9 +3072,9 @@ function createChallenges() {
         if (code2)  code2.textContent  = created[0].accessCode;
         var codeList = created.map(function(ch, idx) {
           var label = ch.friendPhone ? ch.friendPhone : 'Open challenge ' + (idx + 1);
-          return label + ': <strong>' + ch.accessCode + '</strong> · KES ' + Number(ch.stake || 0).toLocaleString();
+          return label + ': <strong>' + ch.accessCode + '</strong> · ' + Number(ch.stake || 0).toLocaleString();
         }).join('<br>');
-        if (ssTitle) ssTitle.textContent = n + ' Challenges Created!';
+        if (ssTitle) ssTitle.textContent = n + ' Questions created';
         if (ssSub) ssSub.innerHTML =
           (mpesaPending ? '<strong>📱 ' + (stkMsg || 'M-Pesa prompt sent for combined payment') + '</strong><br><br>' : '') +
           'Share each code with the right friend. Your friends have been notified via WhatsApp where applicable.<br><br>' +
@@ -2688,7 +3086,7 @@ function createChallenges() {
       document.getElementById('successView').style.display = 'block';
       loadChallenges();
     } else {
-      if (btn) btn.textContent = 'Create Challenge & Pay →';
+      if (btn) btn.textContent = 'Create Question →';
       var err = res.d && res.d.error;
       var skippedFriends = res.d && res.d.skipped;
       var msg = 'Could not create challenge.';
@@ -2706,7 +3104,7 @@ function createChallenges() {
     }
   })
   .catch(function() {
-    if (btn) { btn.disabled = false; btn.textContent = 'Create Challenge & Pay →'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Create Question →'; }
     alert('Network error. Please try again.');
   });
 }
@@ -2727,7 +3125,8 @@ function resetForm() {
   var r = document.getElementById('cfReferee');  if (r) r.value = '';
   var a = document.getElementById('cfAliasA');   if (a) a.value = '';
   var btn = document.getElementById('createBtn');
-  if (btn) { btn.disabled = false; btn.textContent = 'Create Challenge & Pay →'; }
+  if (btn) { btn.disabled = false; btn.textContent = 'Create Question →'; }
+  chalKey = null;
   var el = document.getElementById('inlineCreateCard');
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -2735,13 +3134,13 @@ function resetForm() {
 // ── JOIN VIA CODE ─────────────────────────────────────────────────────────────
 function acceptChallenge(code, stake) {
   if (!isLoggedIn) {
-    alert('Please log in to accept this challenge.');
+    alert('Please log in to join this question.');
     window.location.href = 'rada-auth.html';
     return;
   }
   var confirmed = confirm(
-    'Accept challenge and stake KES ' + Number(stake).toLocaleString() + '?\n\n' +
-    'This will be deducted from your CheckRada wallet.'
+    'Join and stake ' + Number(stake).toLocaleString() + '?\n\n' +
+    'This is taken from your CheckRada wallet.'
   );
   if (!confirmed) return;
 
@@ -2757,7 +3156,7 @@ function acceptChallenge(code, stake) {
   })
   .then(function(res) {
     if (res.ok) {
-      alert('✓ Challenge accepted! The challenge is now live. Good luck!');
+      alert('You joined the question. It is now live. Good luck!');
       loadChallenges();
     } else {
       var msg = (res.d && typeof res.d.error === 'string') ? res.d.error : 'Could not accept challenge.';
@@ -2769,12 +3168,12 @@ function acceptChallenge(code, stake) {
 
 function joinChallenge() {
   if (!isLoggedIn) {
-    alert('Please log in to join a challenge.');
+    alert('Please log in to join a question.');
     window.location.href = 'rada-auth.html';
     return;
   }
   const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
-  if (code.length !== 6) { return alert('Please enter a valid 6-character invite code.'); }
+  if (code.length !== 6) { return alert('Please enter a valid 6-character question code.'); }
 
   var joinBtn = document.querySelector('.btn-join');
   if (joinBtn) { joinBtn.disabled = true; joinBtn.textContent = 'Looking up...'; }
@@ -2792,8 +3191,7 @@ function joinChallenge() {
     if (res.ok) {
       var c = res.d;
       var stake = Number(c.stakePerPerson || 0);
-      var msg = 'Challenge found!\n\nQuestion: ' + c.question + '\nCreated by: ' + (c.createdBy || 'Anonymous') + '\nStake: KES ' + stake.toLocaleString() + ' per person' + (c.hasReferee ? '\nReferee: ' + (c.refereeName || 'Assigned') : '') + '\n\nTap OK to stake KES ' + stake.toLocaleString() + ' and join.';
-      if (confirm(msg)) {
+      showJoinPreview(c, stake, function() {
         userFetch('/api/challenges/join/' + code, {
           method: 'POST',
           body: JSON.stringify({ walletAmountKes: stake, mpesaAmountKes: 0 }),
@@ -2807,7 +3205,7 @@ function joinChallenge() {
         })
         .then(function(res2) {
           if (res2.ok) {
-            alert('✓ You have joined the challenge! The challenge is now live. Good luck!');
+            alert('You joined the question. It is now live. Good luck!');
             document.getElementById('joinCodeInput').value = '';
             loadChallenges();
           } else {
@@ -2816,7 +3214,7 @@ function joinChallenge() {
           }
         })
         .catch(function() { alert('Network error. Please try again.'); });
-      }
+      });
     } else {
       var msg3 = (res.d && typeof res.d.error === 'string') ? res.d.error : 'Challenge not found.';
       alert('Error: ' + msg3);
@@ -2834,35 +3232,36 @@ function openResolveModal(challengeId) {
   currentResolveId = challengeId;   // store for submitRuling
   const c = [...REF_QUEUE, ...MY_CHALLENGES].find(x => x.id === challengeId) || REF_QUEUE[0];
   document.getElementById('resModalQ').textContent = c.q || 'Challenge question';
-  document.getElementById('resBtn1').textContent = (c.a?.name?.split(' ')[0] || 'A') + ' Won';
-  document.getElementById('resBtn2').textContent = (c.b?.name?.split(' ')[0] || 'B') + ' Won';
+  document.getElementById('resBtn1').textContent = dispName(c, 'A') + ' Won';
+  document.getElementById('resBtn2').textContent = dispName(c, 'B') + ' Won';
   document.getElementById('resParties').innerHTML = `
     <div style="background:var(--bg3);border-radius:8px;padding:12px;">
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-dim);margin-bottom:4px;">Challenger A</div>
-      <div style="font-weight:700">${esc(c.a?.name || 'User A')}</div>
-      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--ke-green)">Staked KES ${c.a?.stake?.toLocaleString() || '—'}</div>
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-dim);margin-bottom:4px;">Friend A</div>
+      <div style="font-weight:700">${esc(dispName(c, 'A'))}</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--ke-green)">Staked ${c.a?.stake?.toLocaleString() || '—'}</div>
     </div>
     <div style="background:var(--bg3);border-radius:8px;padding:12px;">
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-dim);margin-bottom:4px;">Challenger B</div>
-      <div style="font-weight:700">${esc(c.b?.name || 'User B')}</div>
-      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--ke-green)">Staked KES ${c.b?.stake?.toLocaleString() || '—'}</div>
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-dim);margin-bottom:4px;">Friend B</div>
+      <div style="font-weight:700">${esc(dispName(c, 'B'))}</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--ke-green)">Staked ${c.b?.stake?.toLocaleString() || '—'}</div>
     </div>`;
   // Restore referee buttons and title for referee mode
   var refRow = document.getElementById('refereeBtnRow');
   if (refRow) refRow.style.display = 'flex';
   var titleEl = document.querySelector('#resolveModal .modal-title');
-  if (titleEl) titleEl.textContent = '⚖️ Referee Decision';
+  if (titleEl) titleEl.textContent = '⚖️ Judge Decision';
   document.getElementById('resolveModal').classList.add('open');
 }
 function submitRuling(side) {
-  if (!currentResolveId) { alert('Error: no challenge selected. Please try again.'); return; }
+  if (!currentResolveId) { alert('Error: no question selected. Please try again.'); return; }
   if (resolvingIds.has(currentResolveId)) return;
   var thisId  = currentResolveId;
   var outcome = side === 'A' ? 'USER_A' : side === 'B' ? 'USER_B' : 'TIE';
-  var labels  = { USER_A: 'Challenger A wins', USER_B: 'Challenger B wins', TIE: "It's a Tie" };
+  var cq = [].concat(REF_QUEUE, MY_CHALLENGES).filter(function(x) { return x.id === thisId; })[0] || {};
+  var labels  = { USER_A: dispName(cq, 'A') + ' was right', USER_B: dispName(cq, 'B') + ' was right', TIE: "It's a tie" };
   var msg = side === 'TIE'
-    ? 'Confirm Tie?\n\nBoth parties will each receive back 47.5% of their stake (5% fee). This is final.'
-    : 'Confirm: ' + labels[outcome] + '?\n\nWinnings are credited to the winner\'s CheckRada wallet. This is final and irreversible.';
+    ? 'Confirm a tie?\n\nEach friend gets 47.5% of the pool back (5% fee). This is final.'
+    : 'Confirm: ' + labels[outcome] + '?\n\nThe prize is added to their CheckRada wallet. This is final and cannot be undone.';
   if (!confirm(msg)) return;
   resolvingIds.add(thisId);
   closeModal('resolveModal');
@@ -2873,7 +3272,7 @@ function submitRuling(side) {
   .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
   .then(function(res) {
     if (res.ok && res.d.outcome) {
-      showNotifToast('⚖️ Ruling Submitted!', 'Challenge resolved — ' + labels[res.d.outcome] + '. Winnings credited to wallet.');
+      showNotifToast('⚖️ Ruling given', res.d.outcome === 'TIE' ? 'Question settled as a tie. The pool was shared back.' : 'Question settled: ' + esc(labels[res.d.outcome]) + '. The prize was added to their wallet.');
       loadChallenges();
     } else if (res.ok) {
       showNotifToast('✅ Submitted', 'Ruling recorded.');
@@ -2904,8 +3303,8 @@ renderChallenges();
 })();
 
 // Set min date
-const tom = new Date(); tom.setDate(tom.getDate()+1);
-document.getElementById('cfDeadline').min = tom.toISOString().split('T')[0];
+document.getElementById('cfDeadline').min  = localDateStr();
+document.getElementById('refDeadline').min = localDateStr();
 </script>
 
 
@@ -2929,7 +3328,7 @@ function legacyCopy(text, onSuccess) {
 
 // ── CHALLENGE SHARE FUNCTIONS ────────────────────────────────────────────────
 function challengeUrl(slug, code) {
-  return `https://go.checkrada.co.ke/join/${slug}?code=${code}`;
+  return `https://go.checkrada.co.ke/join/${code}`;
 }
 function challengeShareText(slug, code, q, stake) {
   return `Nimekuchallenge kwenye CheckRada! 🤝\n\n"${q || 'a challenge'}"\n\nStake: KES ${stake || ''} — inahifadhiwa kwenye escrow.\n\nJoini hapa:\n${challengeUrl(slug, code)}\n\nCode: ${code}\n\nMay the best one win! 🏆`;
@@ -2985,8 +3384,16 @@ function shareWA() {
   const code  = document.getElementById('generatedCode').textContent;
   const slug  = document.getElementById('challengeSlug').textContent;
   const q     = document.getElementById('cfQuestion') ? document.getElementById('cfQuestion').value : 'a challenge';
-  const stake = friendStake;
-  radaFriendShare('Rada Challenge', challengeShareText(slug, code, q, stake), challengeUrl(slug, code));
+  const stake = (lastShare && lastShare.stake) || friendStake;
+  const qq    = (lastShare && lastShare.q) || q;
+  radaFriendShare('Rada Challenge', challengeShareText(slug, code, qq, stake), challengeUrl(slug, code));
+}
+function shareToWhatsApp() {
+  const code  = document.getElementById('generatedCode').textContent;
+  const slug  = document.getElementById('challengeSlug').textContent;
+  const q     = (lastShare && lastShare.q) || (document.getElementById('cfQuestion') ? document.getElementById('cfQuestion').value : 'a challenge');
+  const stake = (lastShare && lastShare.stake) || friendStake;
+  window.open('https://wa.me/?text=' + encodeURIComponent(challengeShareText(slug, code, q, stake)), '_blank', 'noopener');
 }
 
 function shareViaSMS() { shareWA(); }
@@ -3054,8 +3461,8 @@ function openMutualResolve(id) {
       <div style="font-weight:700;font-size:1rem;margin-bottom:6px">Submit Your Outcome</div>
       <div style="font-size:0.82rem;color:var(--text-mid);margin-bottom:20px;line-height:1.5">"${esc(ch.q || 'The Challenge')}"<br>Pick the outcome you believe is correct. If the other party agrees, funds release instantly at 5% fee.</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-        <button class="btn-resolve btn-resolve-a" onclick="submitMutual('${mJsAttr(id)}','a')">🏆 ${esc(ch.a?.name?.split(' ')[0] || 'A')} Won</button>
-        <button class="btn-resolve btn-resolve-b" onclick="submitMutual('${mJsAttr(id)}','b')">🏆 ${esc(ch.b?.name?.split(' ')[0] || 'B')} Won</button>
+        <button class="btn-resolve btn-resolve-a" onclick="submitMutual('${mJsAttr(id)}','a')">🏆 ${esc(dispName(ch, 'A'))} Won</button>
+        <button class="btn-resolve btn-resolve-b" onclick="submitMutual('${mJsAttr(id)}','b')">🏆 ${esc(dispName(ch, 'B'))} Won</button>
       </div>
       <button class="btn-resolve btn-resolve-tie" onclick="submitMutual('${mJsAttr(id)}','tie')">🤝 It's a Tie</button>
     </div>`;
@@ -3083,15 +3490,15 @@ function submitMutual(id, winner) {
   .then(function(res) {
     if (res.ok) {
       if (res.d.outcome) {
-        showNotifToast('🏆 Challenge Resolved!', 'Both parties agreed. Winnings credited to your wallet at 5% fee.');
+        showNotifToast('🏆 Question settled', 'You both agreed. The prize was added to the winner\'s wallet. 5% fee applied.');
       } else if (res.d.alreadyResolved) {
-        showNotifToast('✅ Already Resolved', 'This challenge was already settled.');
+        showNotifToast('✅ Already settled', 'This question is already settled.');
       } else {
-        showNotifToast('✅ Resolution submitted!', 'Waiting for the other party to confirm. 5% fee if they agree, 15% if admin intervenes.');
+        showNotifToast('✅ Answer recorded', 'Waiting for your friend to confirm. 5% fee if you agree, 15% if an admin steps in.');
       }
       loadChallenges();
     } else {
-      showNotifToast('❌ Error', res.d.error || 'Could not submit resolution.');
+      showNotifToast('❌ Error', res.d.error || 'Could not submit your answer.');
     }
   })
   .catch(function() {
@@ -3149,7 +3556,7 @@ setInterval(checkResolutionWindows, 30 * 60 * 1000);
 const _origCreateChallenge = typeof createChallenge === 'function' ? createChallenge : null;
 function createChallengeWithNotifs() {
   const refPhone  = normalisePhone(document.getElementById('cfReferee')?.value || '');
-  const nameA     = document.getElementById('cfNameA')?.value || 'Challenger';
+  const nameA     = document.getElementById('cfNameA')?.value || 'Your friend';
   const question  = document.getElementById('cfQuestion')?.value || '';
   const code      = Math.random().toString(36).substr(2,6).toUpperCase();
 
@@ -3170,9 +3577,9 @@ function createChallengeWithNotifs() {
 // Calls POST /api/challenges/{id}/request-admin
 function requestAdminIntervention(id, btn) {
   if (!confirm(
-    'Request admin intervention for this challenge?\n\n' +
-    'A 15% dispute fee will apply to the total pool.\n' +
-    'Admin will review within 12 hours and contact both participants.'
+    'Ask an admin to step in?\n\n' +
+    'A 15% dispute fee applies to the whole pool.\n' +
+    'An admin will review within 12 hours and contact both friends.'
   )) return;
 
   btn.disabled = true;
@@ -3184,16 +3591,16 @@ function requestAdminIntervention(id, btn) {
       if (res.ok) {
         btn.textContent = '✅ Admin Notified';
         showNotifToast(
-          '🚨 Admin Intervention Requested',
-          'Rada admin has been notified and will review your challenge within 12 hours. ' +
-          'Both participants will receive an SMS confirmation.',
+          '🚨 Admin help requested',
+          'An admin has been told and will review your question within 12 hours. ' +
+          'Both friends will be told.',
           6000
         );
         loadChallenges();
       } else {
         btn.disabled = false;
         btn.textContent = '🚨 Request Admin Intervention';
-        showNotifToast('❌ Error', res.d.error || 'Could not request admin intervention.', 6000);
+        showNotifToast('❌ Error', res.d.error || 'Could not ask for admin help.', 6000);
       }
     })
     .catch(function() {
@@ -3212,7 +3619,7 @@ function requestAdminIntervention(id, btn) {
 
 <div class="m-bot-nav" id="mBotNav"><button class="m-bot-item" id="botHomeBtn" onclick="botHomeClick()"><span class="mbi">🏠</span><span>Home</span></button><button class="m-bot-item" id="botSearchBtn" onclick="botSearchClick()"><span class="mbi">🔍</span><span>Search Events</span></button><button class="m-bot-fab" onclick="openPredictSheet()"><div class="m-fab-circle">✦<div class="m-fab-badge" id="mFabBadge">0</div></div><span>Predict</span></button><button class="m-bot-item" id="botLiveBtn" onclick="botLiveClick()"><span class="mbi">📡</span><span>Live</span></button><button class="m-bot-item" id="botAccountBtn" onclick="openAccountTray()"><span class="mbi">👤</span><span>Account</span></button></div>
 <div class="notif-overlay" id="notifOverlay" onclick="if(event.target===this)closeNotifTray()"><div class="notif-tray"><div class="notif-tray-head"><div class="notif-tray-title">🔔 Notifications</div><button class="notif-mark-read" onclick="markAllRead()">Mark all read</button></div><div class="notif-tray-body" id="notifTrayBody"><div class="notif-empty">Loading...</div></div></div></div>
-<div class="predict-overlay" id="predictOverlay" onclick="if(event.target===this)closePredictSheet()"><div class="predict-sheet"><div class="predict-sheet-handle"></div><div class="predict-sheet-title">What would you like to do?</div><div class="predict-option" onclick="closePredictSheet();window.location.href='rada-markets.html?filter=trending'"><div class="predict-opt-icon">◈</div><div><div class="predict-opt-title">Forecast a Market</div><div class="predict-opt-sub">Pick YES or NO on any open market. Win KES when you're right.</div></div></div><div class="predict-option" onclick="closePredictSheet();window.location.href='rada-friends.html'"><div class="predict-opt-icon">🤝</div><div><div class="predict-opt-title">Create a Social Challenge</div><div class="predict-opt-sub">Challenge a friend privately. Stake KES 20–20,000.</div></div></div><div class="predict-option" id="predictMultiOpt" onclick="openMultiSheet()"><div class="predict-opt-icon">📋</div><div><div class="predict-opt-title">Submit Multi-Forecast</div><div class="predict-opt-sub" id="predictMultiSub">0 markets queued.</div></div></div></div></div>
+<div class="predict-overlay" id="predictOverlay" onclick="if(event.target===this)closePredictSheet()"><div class="predict-sheet"><div class="predict-sheet-handle"></div><div class="predict-sheet-title">What would you like to do?</div><div class="predict-option" onclick="closePredictSheet();window.location.href='rada-markets.html?filter=trending'"><div class="predict-opt-icon">◈</div><div><div class="predict-opt-title">Forecast a Market</div><div class="predict-opt-sub">Pick YES or NO on any open question. Win Cash when you're right.</div></div></div><div class="predict-option" onclick="closePredictSheet();window.location.href='rada-friends.html'"><div class="predict-opt-icon">🤝</div><div><div class="predict-opt-title">Create a Private Question</div><div class="predict-opt-sub">Ask a friend privately. Stake 20–20,000.</div></div></div><div class="predict-option" id="predictMultiOpt" onclick="openMultiSheet()"><div class="predict-opt-icon">📋</div><div><div class="predict-opt-title">Submit Multi-Forecast</div><div class="predict-opt-sub" id="predictMultiSub">0 markets queued.</div></div></div></div></div>
 <div class="multi-overlay" id="multiOverlay" onclick="if(event.target===this)closeMultiSheet()"><div class="multi-sheet"><div class="multi-sheet-handle"></div><div class="multi-sheet-head"><div class="multi-sheet-title">📋 Multi-Forecast</div><div class="multi-sheet-sub">Each forecast is independent — one wrong call does not affect the rest</div></div><div class="multi-sheet-body" id="multiSheetBody"><div class="multi-empty">No forecasts queued. Tap &quot;+ Multi&quot; on any market card.</div></div><div class="multi-sheet-foot"><div class="multi-totals"><div class="multi-total-row"><span class="mtr-label">Total stake</span><span class="mtr-val" id="multiTotalStake">KES 0</span></div><div class="multi-total-row"><span class="mtr-label">Fees (5% each)</span><span class="mtr-val" id="multiTotalFee">KES 0</span></div></div><div class="multi-payment-info" id="multiPayInfo"></div><button class="btn-submit-multi" id="multiSubmitBtn" disabled onclick="submitMultiForecast()">Submit All via M-Pesa &rarr;</button></div></div></div>
 <div class="account-overlay" id="accountOverlay" onclick="if(event.target===this)closeAccountTray()"><div class="account-sheet"><div class="acc-sheet-handle"></div><div id="accLoggedOut"><div class="acc-head"><div class="acc-avatar">👤</div><div><div class="acc-name-txt">Welcome to CheckRada</div><div class="acc-bal-txt" style="color:#665b8a">Sign in to start forecasting</div></div></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-auth.html'"><span class="acc-row-icon">🔑</span><span class="acc-row-label">Log In</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-auth.html'"><span class="acc-row-icon">✨</span><span class="acc-row-label">Create Account</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-about.html'"><span class="acc-row-icon">ℹ️</span><span class="acc-row-label">About CheckRada</span><span class="acc-row-arrow">&#8250;</span></div>
 <div class="acc-row" onclick="closeAccountTray();openGetHelp()"><span class="acc-row-icon">🆘</span><span class="acc-row-label">Get Help</span><span class="acc-row-arrow">&#8250;</span></div>
@@ -3777,7 +4184,7 @@ function initCarousel() {
     // On error (demo mode), show sample slides
     promoSlides = [
       { tag:'🆕 New Market', title:'Will Ruto Complete His Full Term?', subtitle:'Join 1,200+ forecasters already staking', ctaText:'Forecast Now →', ctaLink:'rada-markets.html', bgColour:'#1a1035' },
-      { tag:'🤝 Social Challenge', title:'Challenge a Friend. Settle It Fairly.', subtitle:'From KES 20. Referee or mutual resolution.', ctaText:'Create Challenge →', ctaLink:'rada-friends.html', bgColour:'#1e1b4b' },
+      { tag:'🤝 Private Question', title:'Ask a Friend. Settle It Fairly.', subtitle:'From 20. Judge or mutual agreement.', ctaText:'Create Question →', ctaLink:'rada-friends.html', bgColour:'#1e1b4b' },
     ];
     renderCarousel();
     startCarouselAuto();
