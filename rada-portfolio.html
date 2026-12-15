@@ -23,7 +23,7 @@ window.addEventListener('pageshow', function (e) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- ═══ SEO META TAGS ═══ -->
-  <meta name="description" content="Track your CheckRada forecast positions, winnings and accuracy score. Your personal performance dashboard on Africa's first crowd intelligence platform.">
+  <meta name="description" content="Track your CheckRada forecast positions, earnings and accuracy score. Your personal performance dashboard on Africa's first crowd intelligence platform.">
   <meta name="keywords" content="prediction markets Kenya, forecasting platform Kenya, Kenya crowd intelligence, National Sentiment Index Kenya, Africa first prediction market, M-Pesa forecasting, crowd forecasting Kenya, Kenya political risk data">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://checkrada.co.ke/rada-portfolio.html">
@@ -32,7 +32,7 @@ window.addEventListener('pageshow', function (e) {
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CheckRada">
   <meta property="og:title" content="CheckRada — My Portfolio">
-  <meta property="og:description" content="Track your CheckRada forecast positions, winnings and accuracy score. Your personal performance dashboard on Africa's first crowd intelligence platform.">
+  <meta property="og:description" content="Track your CheckRada forecast positions, earnings and accuracy score. Your personal performance dashboard on Africa's first crowd intelligence platform.">
   <meta property="og:url" content="https://checkrada.co.ke/rada-portfolio.html">
   <meta property="og:image" content="https://checkrada.co.ke/assets/og/og-markets.png">
   <meta property="og:image:width" content="1200">
@@ -43,7 +43,7 @@ window.addEventListener('pageshow', function (e) {
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CheckRada — My Portfolio">
-  <meta name="twitter:description" content="Track your CheckRada forecast positions, winnings and accuracy score. Your personal performance dashboard on Africa's first crowd intelligence platform.">
+  <meta name="twitter:description" content="Track your CheckRada forecast positions, earnings and accuracy score. Your personal performance dashboard on Africa's first crowd intelligence platform.">
   <meta name="twitter:image" content="https://checkrada.co.ke/assets/og/og-markets.png">
   <meta name="twitter:site" content="@checkrada">
   <!-- ═══════════════════════ -->
@@ -1131,6 +1131,9 @@ nav a.active { color: #8b5cf6 !important; background: rgba(109,40,217,0.12) !imp
 .pf-selwrap:after{content:'\25BE';position:absolute;right:11px;pointer-events:none;color:var(--text-mid);font-size:12px}
 .pf-gold{min-height:38px;padding:0 13px;border-radius:12px;background:var(--pf-gold);color:var(--pf-gold-ink);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;border:0;text-decoration:none}
 .pf-gold:hover{filter:brightness(.97)}
+.pf-gold-ic{display:block;width:22px;height:auto;flex:none}
+.pf-lg-only{display:none}
+@media (min-width:768px){.pf-sm-only{display:none}.pf-lg-only{display:inline}}
 .pf-seg{display:inline-flex;background:var(--bg3);border-radius:11px;padding:3px}
 .pf-seg button{min-height:32px;padding:0 11px;border-radius:8px;font-size:12px;font-weight:700;color:var(--text-dim);background:none;border:0}
 .pf-seg button[aria-pressed="true"]{background:#fff;color:var(--primary);box-shadow:0 1px 3px rgba(109,40,217,.18)}
@@ -1358,7 +1361,7 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
 
   <div id="pfSignedOut" class="pf-signedout" style="display:none">
     <h2>Sign in to see your portfolio</h2>
-    <p>Your wallet, forecasts, challenges and money history are all here once you are signed in.</p>
+    <p>Your wallet, forecasts, private questions and money history are all here once you are signed in.</p>
     <button class="pf-btn pf-b1" style="max-width:280px;margin:0 auto" onclick="window.location.href='rada-auth.html'">Sign in or create an account</button>
   </div>
 
@@ -1400,11 +1403,11 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
 
     <div class="pf-main">
       <div id="disputeBanners"></div>
-      <div class="pf-alert" id="pfRefAlert" style="display:none"><span>&#9878;&#65039; <b id="pfRefAlertN">0</b> <span id="pfRefAlertTxt">referee requests need your decision</span></span><button class="pf-link" type="button" data-act="judge">Review</button></div>
+      <div class="pf-alert" id="pfRefAlert" style="display:none"><span>&#9878;&#65039; <b id="pfRefAlertN">0</b> <span id="pfRefAlertTxt">judge requests need your decision</span></span><button class="pf-link" type="button" data-act="judge">Review</button></div>
 
       <div class="pf-tabs" role="tablist" aria-label="Portfolio sections" id="pfTabs">
         <button class="pf-tab" role="tab" id="pfTab-forecasts" aria-controls="pfPanel-forecasts" aria-selected="true" data-act="tab" data-v="forecasts" type="button">Forecasts</button>
-        <button class="pf-tab" role="tab" id="pfTab-challenges" aria-controls="pfPanel-challenges" aria-selected="false" tabindex="-1" data-act="tab" data-v="challenges" type="button">Challenges<i id="pfTabBadge" style="display:none">0</i></button>
+        <button class="pf-tab" role="tab" id="pfTab-challenges" aria-controls="pfPanel-challenges" aria-selected="false" tabindex="-1" data-act="tab" data-v="challenges" type="button">Private<i id="pfTabBadge" style="display:none">0</i></button>
         <button class="pf-tab" role="tab" id="pfTab-money" aria-controls="pfPanel-money" aria-selected="false" tabindex="-1" data-act="tab" data-v="money" type="button">Money</button>
         <button class="pf-tab" role="tab" id="pfTab-performance" aria-controls="pfPanel-performance" aria-selected="false" tabindex="-1" data-act="tab" data-v="performance" type="button">Performance</button>
       </div>
@@ -1420,10 +1423,10 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
       </section>
 
       <section class="pf-panel" role="tabpanel" id="pfPanel-challenges" aria-labelledby="pfTab-challenges" hidden>
-        <div class="pf-chips" id="pfChChips" role="group" aria-label="Filter challenges"></div>
+        <div class="pf-chips" id="pfChChips" role="group" aria-label="Filter private questions"></div>
         <div class="pf-row2">
-          <span class="pf-selwrap"><label class="pf-sr" for="pfChSort">Sort challenges</label><select class="pf-sel" id="pfChSort" data-act="chsort"><option value="new">Newest first</option><option value="time">Ending soon</option><option value="pool">Biggest pool</option></select></span>
-          <a class="pf-gold" href="rada-friends.html#create">&#129309; New Challenge</a>
+          <span class="pf-selwrap"><label class="pf-sr" for="pfChSort">Sort private questions</label><select class="pf-sel" id="pfChSort" data-act="chsort"><option value="new">Newest first</option><option value="time">Ending soon</option><option value="pool">Biggest pool</option></select></span>
+          <a class="pf-gold" href="rada-friends.html#create"><img class="pf-gold-ic" src="assets/icons/pinky-promise-84.png" srcset="assets/icons/pinky-promise-84.png 1x, assets/icons/pinky-promise-168.png 2x" width="22" height="13" alt="">New Private Question</a>
         </div>
         <div class="pf-list" id="pfChList"><div class="pf-skel"></div><div class="pf-skel"></div></div>
         <button class="pf-more" id="pfChMore" type="button" data-act="chmore" style="display:none">Show more</button>
@@ -1971,21 +1974,21 @@ var PFC = (function () {
     } else if (ty === 'REFUND') {
       r.icon = '\u21A9\uFE0F'; r.dir = 'in';
       if (/^Resolution reversal/.test(d)) { r.cat = 'payout'; r.dir = 'out'; r.title = 'Payout reversed'; r.sub = q ? 'Corrected by CheckRada \u00B7 \u201C' + q + '\u201D' : 'Corrected by CheckRada'; r.icon = '\u21A9\uFE0F'; }
-      else if (/challenge cancelled/i.test(d)) { r.cat = 'challenge'; r.title = 'Challenge cancelled: refund'; r.sub = /mutual agreement/.test(d) ? 'Agreed by both players' : '';
+      else if (/challenge cancelled/i.test(d)) { r.cat = 'challenge'; r.title = 'Private question cancelled: refund'; r.titleShort = 'Private: refund'; r.sub = /mutual agreement/.test(d) ? 'Agreed by both friends' : '';
         var cb = d.match(/Bonus:\s*KES\s*([\d,.]+)/i); if (cb) r.credits = Math.min(amt, num(cb[1].replace(/,/g, ''))); }   // "Real: KES r, Bonus: KES b" (cancel route)
       else { r.cat = 'payout'; r.title = 'Refund: question cancelled'; var vb = d.match(/KES\s*([\d,.]+)\s*returned to bonus balance/i); if (vb) r.credits = Math.min(amt, num(vb[1].replace(/,/g, '')));  /* the void route names the credits part */ var rq = scrub((d.match(/(?:cancelled|voided)\s*[\u2014:-]\s*(.*?)(?:\.\s*Reason|\.?$)/) || [])[1] || q); r.sub = rq ? '\u201C' + clip(rq, 70) + '\u201D' : ''; }
     } else if (ty === 'CHALLENGE_STAKE') {
       r.cat = 'challenge'; r.icon = '\uD83E\uDD1D'; r.dir = 'out';
-      if (/^Joined/.test(d)) { r.title = 'Challenge joined'; r.sub = q ? '\u201C' + q + '\u201D' : (/referee challenge/i.test(d) ? 'Referee challenge' : ''); }
-      else { r.title = 'Challenge stake'; r.sub = q ? '\u201C' + q + '\u201D' : ''; }
+      if (/^Joined/.test(d)) { r.title = 'Joined a private question'; r.titleShort = 'Private: joined'; r.sub = q ? '\u201C' + q + '\u201D' : (/referee challenge/i.test(d) ? 'Judge-set question' : ''); }
+      else { r.title = 'Private question stake'; r.titleShort = 'Private: stake'; r.sub = q ? '\u201C' + q + '\u201D' : ''; }
     } else if (ty === 'BONUS_USED') {
       // the server writes the Reward Credits part of a challenge stake as its own record (create, join, retry, batch)
-      r.cat = 'challenge'; r.icon = '\uD83E\uDD1D'; r.dir = 'out'; r.cash = false; r.title = 'Challenge stake (Reward Credits)';
-      r.sub = q ? '\u201C' + q + '\u201D' : (/retry/i.test(d) ? 'Payment retry' : /referee challenge/i.test(d) ? 'Referee challenge' : '');
+      r.cat = 'challenge'; r.icon = '\uD83E\uDD1D'; r.dir = 'out'; r.cash = false; r.title = 'Private question stake (Reward Credits)'; r.titleShort = 'Private: stake (credits)';
+      r.sub = q ? '\u201C' + q + '\u201D' : (/retry/i.test(d) ? 'Payment retry' : /referee challenge/i.test(d) ? 'Judge-set question' : '');
     } else if (ty === 'CHALLENGE_PAYOUT') {
       r.cat = 'challenge'; r.icon = '\uD83C\uDFC6'; r.dir = 'in';
-      var tie = /\(TIE\)/.test(d), how = /REFEREE/.test(d) ? 'Decided by the referee' : /ADMIN/.test(d) ? 'Decided by CheckRada' : /MUTUAL/.test(d) ? 'Agreed by both players' : '';
-      r.title = tie ? 'Challenge tie: refund' : 'Challenge winnings'; r.sub = how;
+      var tie = /\(TIE\)/.test(d), how = /REFEREE/.test(d) ? 'Decided by the judge' : /ADMIN/.test(d) ? 'Decided by CheckRada' : /MUTUAL/.test(d) ? 'Agreed by both friends' : '';
+      r.title = tie ? 'Private question tie: refund' : 'Private question prize'; r.titleShort = tie ? 'Private: tie refund' : 'Private: prize'; r.sub = how;
     } else if (ty === 'SUGGESTION_REWARD') {
       r.cat = 'reward'; r.icon = '\uD83C\uDF81'; r.dir = 'in'; r.title = 'Suggestion reward'; r.sub = q ? 'Approved: \u201C' + q + '\u201D' : 'Your question was approved';
     } else if (ty === 'REFERRAL_REWARD') {
@@ -2002,7 +2005,7 @@ var PFC = (function () {
   }
 
   var CAT_ORDER = ['deposit', 'withdrawal', 'stake', 'payout', 'challenge', 'reward', 'adjust'];
-  var CAT_LABEL = { deposit: 'Deposits', withdrawal: 'Withdrawals', stake: 'Stakes', payout: 'Payouts', challenge: 'Challenges', reward: 'Rewards', adjust: 'Adjustments' };
+  var CAT_LABEL = { deposit: 'Deposits', withdrawal: 'Withdrawals', stake: 'Stakes', payout: 'Payouts', challenge: 'Private questions', reward: 'Rewards', adjust: 'Adjustments' };
 
   var PERIOD_DAYS = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
   function inPeriod(ts, period, now) { var days = PERIOD_DAYS[period]; if (!days) return true; return ts >= (now || Date.now()) - days * 86400000; }
@@ -2173,10 +2176,10 @@ var PFC = (function () {
     var st = S.stats, pnl = $('pfTilePnl'), psub = $('pfTilePnlSub'), win = $('pfTileWin'), ws = $('pfTileWinSub');
     // The two tiles follow the tab: Forecasts = forecasts, Challenges = challenges, Money and Performance = both together.
     var sc = S.tab === 'forecasts' ? 'f' : S.tab === 'challenges' ? 'c' : 'all';
-    if (psub) psub.textContent = sc === 'f' ? 'from forecasts' : sc === 'c' ? 'from challenges' : 'forecasts + challenges';
+    if (psub) { if (sc === 'c') psub.innerHTML = '<span class="pf-sm-only">from private</span><span class="pf-lg-only">from private questions</span>'; else psub.textContent = sc === 'f' ? 'from forecasts' : 'forecasts + private'; }
     // Active follows the tab like the other two: money staked in open forecasts, in challenges (stake already paid), or both.
     var a = $('pfTileActive'), asub = $('pfTileActiveSub');
-    if (asub) asub.textContent = sc === 'all' ? 'forecasts + challenges' : 'staked';
+    if (asub) asub.textContent = sc === 'all' ? 'forecasts + private' : 'staked';
     if (a) {
       var fOk = S.fcLoaded, cOk = S.chLoaded;
       var need = sc === 'f' ? fOk : sc === 'c' ? cOk : (fOk && cOk);
@@ -2199,7 +2202,7 @@ var PFC = (function () {
     if (win) {
       if (sc !== 'f' && !haveC) { win.textContent = '\u2014'; if (ws) ws.textContent = '\u00A0'; }
       else if (w + l > 0) { win.textContent = Math.round(100 * w / (w + l)) + '%'; if (ws) ws.textContent = w + 'W \u00B7\u00A0' + l + 'L' + (t > 0 ? ' \u00B7\u00A0' + t + 'T' : ''); }   /* each dot stays with the item after it, so a narrow tile breaks as "5W \u00B7 10L" / "\u00B7 1T" */
-      else { win.textContent = '\u2014'; if (ws) ws.textContent = sc === 'f' ? 'no settled forecasts' : sc === 'c' ? 'no settled challenges' : 'nothing settled yet'; }
+      else { win.textContent = '\u2014'; if (ws) { if (sc === 'c') ws.innerHTML = '<span class="pf-sm-only">nothing settled yet</span><span class="pf-lg-only">no settled private questions</span>'; else ws.textContent = sc === 'f' ? 'no settled forecasts' : 'nothing settled yet'; } }
     }
     fitTiles();
   }
@@ -2317,28 +2320,28 @@ var PFC = (function () {
   window.loadRefereeQueue = loadReferee;   // the dashboard's accept/decline code calls this after it succeeds
   function renderReferee() {
     var n = S.refq.length, al = $('pfRefAlert'), bd = $('pfTabBadge');
-    if (al) { al.style.display = n > 0 ? '' : 'none'; var an = $('pfRefAlertN'); if (an) an.textContent = n; var at = $('pfRefAlertTxt'); if (at) at.textContent = n === 1 ? 'referee request needs your decision' : 'referee requests need your decision'; }
+    if (al) { al.style.display = n > 0 ? '' : 'none'; var an = $('pfRefAlertN'); if (an) an.textContent = n; var at = $('pfRefAlertTxt'); if (at) at.textContent = n === 1 ? 'judge request needs your decision' : 'judge requests need your decision'; }
     if (bd) { bd.style.display = n > 0 ? '' : 'none'; bd.textContent = n; }
   }
   function refItem(c) {
     var from = c.userA ? (P.str(c.userA.name) || maskPhone(c.userA.phone)) : 'Someone';
     var ago = c.createdAt ? Math.max(0, Math.round((Date.now() - new Date(c.createdAt).getTime()) / 3600000)) + 'h ago' : '';
-    return '<div class="ref-item"><div class="ri-from">Nomination from <strong>' + esc(from) + '</strong> \u00B7 ' + esc(ago) + '</div><div class="ri-q">\u201C' + esc(c.question) + '\u201D</div><div class="ri-btns">' + (c.refereeAccepted
-      ? '<a class="pf-act" href="rada-friends.html">You accepted \u00B7 decide the result on the Social page</a>'
+    return '<div class="ref-item"><div class="ri-from">Judge request from <strong>' + esc(from) + '</strong> \u00B7 ' + esc(ago) + '</div><div class="ri-q">\u201C' + esc(c.question) + '\u201D</div><div class="ri-btns">' + (c.refereeAccepted
+      ? '<a class="pf-act" href="rada-friends.html">You accepted \u00B7 give the result on the Private page</a>'
       : '<button type="button" class="btn-ref-accept" data-cid="' + esc(c.id) + '" data-action="ACCEPT">Accept</button><button type="button" class="btn-ref-decline" data-cid="' + esc(c.id) + '" data-action="DECLINE">Decline</button>') + '</div></div>';
   }
   function chCard(x) {
     var right = '', pills = '', acts = '', done = x.state === 'settled' || x.state === 'cancelled';
-    var base = '<span class="pf-pill">Pool: ' + P.kes(x.pool) + '</span>' + (x.referee ? '<span class="pf-pill">Referee: ' + esc(x.referee) + '</span>' : '<span class="pf-pill">No Referee</span>');
+    var base = '<span class="pf-pill">Pool: ' + P.kes(x.pool) + '</span>' + (x.referee ? '<span class="pf-pill">Judge: ' + esc(x.referee) + '</span>' : '<span class="pf-pill">Mutual agreement</span>');
     if (x.state === 'settled') {
       if (x.outcome === 'won') right = '<span class="pf-pos">Won</span> <small>' + signed(x.amt) + '</small>';
       else if (x.outcome === 'lost') right = '<span class="pf-neg">Lost</span> <small>' + signed(x.amt) + '</small>';
       else if (x.outcome === 'tie') right = '<span class="pf-pur">Tie</span> <small>' + signed(x.amt) + '</small>';
-      else if (x.outcome === 'judged') right = '<span class="pf-pur">Judged</span> <small>as referee</small>';
+      else if (x.outcome === 'judged') right = '<span class="pf-pur">Judged</span> <small>as judge</small>';
       else right = '<span class="pf-pur">Settled</span>';
       pills = '<span class="pf-pill">\u2713 Settled</span>' + base; acts = '<a class="pf-act" href="rada-friends.html">View Receipt</a>';
     } else if (x.state === 'cancelled') { right = '<span class="pf-goldt">Cancelled</span>'; pills = '<span class="pf-pill">Cancelled</span>' + base; acts = '<a class="pf-act" href="rada-friends.html">View Details</a>'; }
-    else if (x.state === 'dispute') { right = '<span class="pf-goldt">Dispute window</span> <small>' + esc(P.timeLeft(x.disputeMs > 0 ? x.disputeMs : x.expMs)) + ' left</small>'; pills = '<span class="pf-pill g">\u26A0 Dispute Window</span>' + base + '<span class="pf-pill">Fee: 5% \u2192 15%</span>'; acts = '<a class="pf-act pf-green" href="rada-friends.html">Resolve Now (5%)</a><a class="pf-act" href="rada-friends.html">View Details</a>'; }
+    else if (x.state === 'dispute') { right = '<span class="pf-goldt">Dispute window</span> <small>' + esc(P.timeLeft(x.disputeMs > 0 ? x.disputeMs : x.expMs)) + ' left</small>'; pills = '<span class="pf-pill g">\u26A0 Dispute Window</span>' + base + '<span class="pf-pill">Fee: 5% \u2192 15%</span>'; acts = '<a class="pf-act pf-green" href="rada-friends.html">Settle Now (5%)</a><a class="pf-act" href="rada-friends.html">View Details</a>'; }
     else if (x.state === 'pending') { right = '<span class="pf-goldt">Waiting</span> <small>to start</small>'; pills = '<span class="pf-pill g">Pending</span>' + base; acts = '<a class="pf-act" href="rada-friends.html">View Details</a>'; }
     else { right = x.expMs > 0 ? '<span style="color:var(--blue)">' + esc(P.timeLeft(x.expMs)) + '</span> <small>remaining</small>' : '<span style="color:var(--blue)">Ended</span> <small>awaiting result</small>'; pills = '<span class="pf-pill a">\u25CF Active</span>' + base; acts = '<button type="button" class="pf-act" data-act="share">Share</button><a class="pf-act" href="rada-friends.html">View Details</a>'; }
     return '<div class="pf-cc' + (done ? ' pf-done' : '') + '" data-id="' + esc(x.id) + '"><div class="pf-cct"><div class="pf-ccq">\u201C' + esc(x.question) + '\u201D</div><div class="pf-ccr">' + right + '</div></div><div class="pf-pills">' + pills + '</div><div class="pf-acts">' + acts + '</div></div>';
@@ -2354,9 +2357,9 @@ var PFC = (function () {
     if (c.cancelled > 0) h += chip('Cancelled', c.cancelled, f === 'cancelled', 'chf', 'cancelled');
     if (c.judge > 0) h += chip('\u2696\uFE0F To judge', c.judge, f === 'judge', 'chf', 'judge', 'pf-red');
     chips.innerHTML = h;
-    if (f === 'judge') { list.innerHTML = S.refq.length ? S.refq.map(refItem).join('') : '<div class="pf-empty">No referee requests right now.</div>'; if (more) more.style.display = 'none'; return; }
+    if (f === 'judge') { list.innerHTML = S.refq.length ? S.refq.map(refItem).join('') : '<div class="pf-empty">No judge requests right now.</div>'; if (more) more.style.display = 'none'; return; }
     var rows = P.chSort(P.chFilter(S.ch, f), S.chSort), shown = rows.slice(0, S.chN);
-    if (!S.ch.length) list.innerHTML = '<div class="pf-empty">No challenges yet. <a href="rada-friends.html#create">Start one with a friend</a></div>';
+    if (!S.ch.length) list.innerHTML = '<div class="pf-empty">No private questions yet. <a href="rada-friends.html#create">Ask a friend one</a></div>';
     else if (!rows.length) list.innerHTML = '<div class="pf-empty">Nothing here yet.</div>';
     else list.innerHTML = shown.map(chCard).join('');
     if (more) { more.style.display = rows.length > shown.length ? '' : 'none'; more.textContent = 'Show more (' + (rows.length - shown.length) + ' left)'; }
@@ -2366,7 +2369,7 @@ var PFC = (function () {
     el.innerHTML = S.ch.filter(function (x) { return x.state === 'dispute'; }).map(function (x) {
       var ms = Math.max(0, x.disputeMs > 0 ? x.disputeMs : x.expMs), h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000), s = Math.floor((ms % 60000) / 1000);
       function z(n) { return String(n).padStart(2, '0'); }
-      return '<div class="dispute-banner"><div class="db-icon">\u23F3</div><div class="db-body"><div class="db-label">Friends Challenge \u2014 Dispute Window Open</div>\u201C' + esc(x.question) + '\u201D \u00B7 Awaiting mutual agreement. Agree now at <strong>5% fee</strong> or admin resolves at <strong>15% fee</strong>.</div><div><div class="db-countdown">' + z(h) + ':' + z(m) + ':' + z(s) + '</div><div class="db-countdown-sub">remaining</div></div></div>';
+      return '<div class="dispute-banner"><div class="db-icon">\u23F3</div><div class="db-body"><div class="db-label">Private Question \u2014 48 Hours to Settle</div>\u201C' + esc(x.question) + '\u201D \u00B7 Waiting for you both to agree. Agree now at a <strong>5% fee</strong>, or an admin settles it at a <strong>15% fee</strong>.</div><div><div class="db-countdown">' + z(h) + ':' + z(m) + ':' + z(s) + '</div><div class="db-countdown-sub">remaining</div></div></div>';
     }).join('');
   }
 
@@ -2380,7 +2383,7 @@ var PFC = (function () {
     var cr = !v.cash, open = S.txOpen === v.key, amtCls = cr ? 'cr' : (v.dir === 'in' ? 'pf-pos' : 'pf-neg');
     var small = cr ? '<small>Reward Credits</small>' : (v.credits ? '<small>incl. ' + P.kes(v.credits) + ' Reward Credits</small>' : '');
     var subTxt = (v.p ? v.p.hh + ':' + v.p.mm : '') + (v.sub ? ' \u00B7 ' + v.sub : '');
-    var h = '<button type="button" class="pf-tx" data-act="txopen" data-k="' + esc(v.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '"><div class="pf-ico ' + (cr ? 'cr' : v.dir === 'in' ? 'in' : 'out') + '" aria-hidden="true">' + v.icon + '</div><div class="pf-tb"><div class="pf-tt">' + esc(v.title) + '</div><div class="pf-tsb">' + esc(subTxt) + '</div></div><div class="pf-ta ' + amtCls + '">' + (v.dir === 'in' ? '+' : '\u2212') + 'KES ' + P.fmt(v.amt) + (small ? ' ' + small : '') + '</div></button>';
+    var h = '<button type="button" class="pf-tx" data-act="txopen" data-k="' + esc(v.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '"><div class="pf-ico ' + (cr ? 'cr' : v.dir === 'in' ? 'in' : 'out') + '" aria-hidden="true">' + v.icon + '</div><div class="pf-tb"><div class="pf-tt">' + (v.titleShort ? '<span class="pf-sm-only">' + esc(v.titleShort) + '</span><span class="pf-lg-only">' + esc(v.title) + '</span>' : esc(v.title)) + '</div><div class="pf-tsb">' + esc(subTxt) + '</div></div><div class="pf-ta ' + amtCls + '">' + (v.dir === 'in' ? '+' : '\u2212') + 'KES ' + P.fmt(v.amt) + (small ? ' ' + small : '') + '</div></button>';
     if (open) {
       h += '<div class="pf-det"><div>Type<b>' + esc(v.title) + '</b></div><div>When<b>' + esc(P.when(v.p)) + '</b></div>' + (v.receipt ? '<div>M-Pesa receipt<b>' + esc(v.receipt) + '</b></div>' : '') + '<div>Status<b>Completed</b></div>' + (v.balOk ? '<div>' + (cr ? 'Reward Credits after' : 'Balance after') + '<b>' + money(v.bal) + '</b></div>' : '') + '</div>';
     }
