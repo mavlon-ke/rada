@@ -1717,11 +1717,11 @@ function renderMarkets(data) {
       <div class="empty-state">
         <div class="empty-icon">${emoji}</div>
         <div class="empty-title">No markets yet in ${catLabel}</div>
-        <div class="empty-sub">Be the first to shape the conversation — propose a YES/NO question and earn a royalty on every trade while it's active.</div>
+        <div class="empty-sub">Be the first to shape the conversation — propose a YES/NO question and earn a royalty on every prediction others make on it.</div>
         <button class="empty-cta" onclick="window.location='rada-creator.html'">
           💡 Propose a Market
         </button>
-        <div class="empty-reward-tag">🎁 <span>Earn <span id="cfgRatePctMarkets">0.5%</span> per trade</span> — credited to your CheckRada wallet while the market is active. 5% platform fee applies per position.</div>
+        <div class="empty-reward-tag">🎁 <span>Earn <span id="cfgRatePctMarkets">1%</span> per prediction</span> — paid into your CheckRada wallet when the question is settled. 5% platform fee applies per position.</div>
       </div>
     `;
     return;
@@ -1930,11 +1930,11 @@ function searchMarkets(q) {
       grid.innerHTML = '<div class="empty-state">' +
         '<div class="empty-icon">🔍</div>' +
         '<div class="empty-title">No results for \"' + q.trim() + '\"</div>' +
-        '<div class="empty-sub">No markets match your search. Be the first to propose this as a YES/NO question and earn a royalty on every trade.</div>' +
+        '<div class="empty-sub">No markets match your search. Be the first to propose this as a YES/NO question and earn a royalty on every prediction others make on it.</div>' +
         '<button class="empty-cta" onclick="window.location=\'rada-creator.html\'">' +
         '  💡 Propose a Market' +
         '</button>' +
-        '<div class="empty-reward-tag">🎁 <span>Earn ' + (window.__cfgRoyaltyPct || '0.5%') + ' per trade</span> — credited to your CheckRada wallet</div>' +
+        '<div class="empty-reward-tag">🎁 <span>Earn ' + (window.__cfgRoyaltyPct || '0.5%') + ' per prediction</span> — paid into your CheckRada wallet when the question is settled</div>' +
         '</div>';
     }
     return;

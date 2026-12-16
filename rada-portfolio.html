@@ -750,7 +750,7 @@ nav a.active { color: #8b5cf6 !important; background: rgba(109,40,217,0.12) !imp
 .m-bal-chip { display:flex;align-items:center;gap:5px;background:#f0edff;border:1px solid #e5e0ff;border-radius:8px;padding:5px 10px;font-size:0.65rem;font-weight:800;color:#6d28d9;cursor:pointer; }
 .m-bal-dot { width:5px;height:5px;border-radius:50%;background:#16a34a;flex-shrink:0; }
 .m-notif-btn { width:30px;height:30px;border-radius:8px;background:#f0edff;border:1px solid #e5e0ff;display:flex;align-items:center;justify-content:center;font-size:0.82rem;cursor:pointer;position:relative;flex-shrink:0; }
-.m-notif-badge { position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ce1126;color:#fff;font-size:0.42rem;font-weight:900;display:none;align-items:center;justify-content:center;border:1.5px solid #fff; }
+.m-notif-badge { position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ce1126;color:#fff;font-size:10px;font-weight:900;display:none;align-items:center;justify-content:center;border:1.5px solid #fff; }
 .m-notif-badge.show { display:flex; }
 .m-sec-nav { display:none;position:fixed;top:50px;left:0;right:0;z-index:190;background:#fff;border-bottom:2px solid #e5e0ff;overflow-x:auto;scrollbar-width:none;padding:0; justify-content:center; }
 @media(max-width:767px){ .m-sec-nav { display:flex; } }
@@ -792,9 +792,9 @@ nav a.active { color: #8b5cf6 !important; background: rgba(109,40,217,0.12) !imp
 .notif-content { flex:1;min-width:0; }
 .notif-title-txt { font-size:0.68rem;font-weight:800;color:#1a1035;margin-bottom:2px; }
 .notif-msg-txt { font-size:0.6rem;color:#7c6fa0;line-height:1.4; }
-.notif-time-txt { font-size:0.55rem;color:#b0a4cc;margin-top:3px; }
+.notif-time-txt { font-size:10px;color:#665b8a;margin-top:3px; }
 .notif-unread-dot { width:7px;height:7px;border-radius:50%;background:#6d28d9;flex-shrink:0;margin-top:6px; }
-.notif-empty { text-align:center;padding:40px 20px;font-size:0.7rem;color:#b0a4cc;font-weight:600; }
+.notif-empty { text-align:center;padding:40px 20px;font-size:0.7rem;color:#665b8a;font-weight:600; }
 /* Predict sheet */
 .predict-overlay { display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px); }
 .predict-overlay.open { display:flex;align-items:flex-end;justify-content:center; }
@@ -1241,6 +1241,21 @@ nav a.active { color: #8b5cf6 !important; background: rgba(109,40,217,0.12) !imp
 body .modal-overlay{visibility:hidden;transition:opacity 0.25s,visibility 0s linear 0.25s}
 body .modal-overlay.open{visibility:visible;transition:opacity 0.25s,visibility 0s}
 
+/* ── Header that fits tablets and small laptops (same as the Questions page) ── */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .site-header { flex-wrap: wrap; height: auto; padding: 8px 20px 4px; row-gap: 2px; justify-content: space-between; }
+  .site-header .h-nav { order: 3; width: 100%; justify-content: center; margin: 0; }
+  .site-header .h-nav a { padding: 6px 8px; font-size: 0.82rem; }
+}
+@media (min-width: 1200px) and (max-width: 1365px) {
+  .site-header { padding: 0 14px; }
+  .site-header .h-logo-sub { display: none; }
+  .site-header .h-nav a { padding: 7px 5px; }
+  .site-header .h-actions { gap: 5px; }
+  .site-header .h-btn { padding: 7px 10px; }
+  .site-header .h-balance { padding: 6px 10px; }
+}
+@media (min-width: 1366px) and (max-width: 1439px) { .site-header .h-nav a { padding: 7px 10px; } }
 </style>
 <!-- Google Analytics GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C7QXV6BHCN"></script>
@@ -2774,8 +2789,8 @@ function loadNotifications() {
       <div class="notif-item ${n.read ? '' : 'unread'}" data-notif-id="${esc(n.id)}" onclick="tapNotif(event, '${pfJsAttr(n.id)}','${pfJsAttr(n.link||'')}')">
         <div class="notif-icon">${icons[n.type] || '🔔'}</div>
         <div class="notif-content">
-          <div class="notif-title-txt">${esc(n.title||'')} </div>
-          <div class="notif-msg-txt">${esc(n.message||'')} </div>
+          <div class="notif-title-txt">${rcEscEnt(n.title)}</div>
+          <div class="notif-msg-txt">${rcEscEnt(n.message)}</div>
           <div class="notif-time-txt">${timeAgo(n.createdAt)}</div>
         </div>
         ${!n.read ? '<div class="notif-unread-dot"></div>' : ''}
@@ -2787,6 +2802,7 @@ function loadNotifications() {
 function pfJsAttr(v) { return String(v == null ? '' : v).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\x22').replace(/</g, '\\x3c').replace(/>/g, '\\x3e').replace(/&/g, '\\x26').replace(/[\r\n\u2028\u2029]/g, ' '); }
 function tapNotif(event, id, link) {
   closeNotifTray();
+  var readP = null;
 
   // Mark this single notification as read on the backend.
   // We use event.currentTarget to find the row that was tapped — robust
@@ -2795,11 +2811,11 @@ function tapNotif(event, id, link) {
   if (id) {
     var row = (event && event.currentTarget) ||
               document.querySelector('.notif-item[data-notif-id="' + id + '"]');
-    fetch(API_BASE + '/api/users/me/notifications/' + encodeURIComponent(id) + '/read', {
+    readP = fetch(API_BASE + '/api/users/me/notifications/' + encodeURIComponent(id) + '/read', {
       method: 'PATCH',
       credentials: 'include',
       headers: {}
-    }).then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
+    }); readP.then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
       if (!d) return;
       // Update the badge from authoritative server response.
       var count = d.unreadCount || 0;
@@ -2817,8 +2833,12 @@ function tapNotif(event, id, link) {
     }).catch(function() { /* best-effort — don't block navigation */ });
   }
 
-  // only links inside this site are followed: "javascript:" or another site is ignored
-  if (link && /^\/(?!\/)[\w\-.\/?=&#%]*$/.test(String(link))) window.location.href = link;
+  // only links inside this site are followed: "javascript:" or another site is ignored.
+  // The page changes only after the "mark as read" call has finished (at most 1.5 s), so the next page shows the right unread count.
+  if (link && /^\/(?!\/)[\w\-.\/?=&#%]*$/.test(String(link))) {
+    var go = function () { window.location.href = link; };
+    if (readP) { Promise.race([readP.catch(function () {}), new Promise(function (r) { setTimeout(r, 1500); })]).then(go); } else go();
+  }
 }
 function markAllRead() {
   fetch(API_BASE + '/api/users/me/notifications/read', {

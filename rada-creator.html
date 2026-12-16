@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- ═══ SEO META TAGS ═══ -->
-  <meta name="description" content="Propose a YES/NO market, get approved, earn 0.5% of every trade. Africa's first creator-driven prediction market. Monetise your insights on CheckRada.">
+  <meta name="description" content="Propose a YES/NO question and earn from every prediction on it. Africa's first creator-driven crowd prediction platform.">
   <meta name="keywords" content="prediction markets Kenya, forecasting platform Kenya, Kenya crowd intelligence, National Sentiment Index Kenya, Africa first prediction market, M-Pesa forecasting, crowd forecasting Kenya, Kenya political risk data">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://checkrada.co.ke/rada-creator.html">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CheckRada">
   <meta property="og:title" content="CheckRada — Creator Hub">
-  <meta property="og:description" content="Propose a YES/NO market, get approved, earn 0.5% of every trade. Africa's first creator-driven prediction market. Monetise your insights on CheckRada.">
+  <meta property="og:description" content="Propose a YES/NO question and earn from every prediction on it. Africa's first creator-driven crowd prediction platform.">
   <meta property="og:url" content="https://checkrada.co.ke/rada-creator.html">
   <meta property="og:image" content="https://checkrada.co.ke/assets/og/og-markets.png">
   <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CheckRada — Creator Hub">
-  <meta name="twitter:description" content="Propose a YES/NO market, get approved, earn 0.5% of every trade. Africa's first creator-driven prediction market. Monetise your insights on CheckRada.">
+  <meta name="twitter:description" content="Propose a YES/NO question and earn from every prediction on it. Africa's first creator-driven crowd prediction platform.">
   <meta name="twitter:image" content="https://checkrada.co.ke/assets/og/og-markets.png">
   <meta name="twitter:site" content="@checkrada">
   <!-- ═══════════════════════ -->
@@ -47,7 +47,7 @@ html { font-size: 106.25%; }
   --ke-green-glow:rgba(109,40,217,0.08);
   --ke-red:#CE1126;
   --ke-red-dim:rgba(206,17,38,0.07);
-  --gold:#c97d0a;
+  --gold:#8f5400;
   --gold-dim:rgba(201,125,10,0.08);
   --purple:#7c3aed;
   --purple-dim:rgba(109,40,217,0.07);
@@ -60,7 +60,7 @@ html { font-size: 106.25%; }
   --border:rgba(109,40,217,0.12);
   --border-bright:rgba(109,40,217,0.30);
   --text:#1a1035;
-  --text-dim:#9284b8;
+  --text-dim:#665b8a;
   --text-mid:#5b21b6;
   --font:'Outfit',sans-serif;
   --mono:'Archivo',sans-serif;
@@ -170,7 +170,7 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
 .status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:100px;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;}
 .status-live{background:var(--ke-green-glow);color:var(--ke-green);border:1px solid rgba(109,40,217,0.14);}
 .status-pending{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(244,185,66,0.2);}
-.status-review{background:rgba(100,100,255,0.08);color:#8080ff;border:1px solid rgba(100,100,255,0.2);}
+.status-review{background:rgba(100,100,255,0.08);color:#4f46e5;border:1px solid rgba(100,100,255,0.2);}
 .earn-val{font-family:var(--mono);color:var(--gold);}
 .copy-link-btn{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:0.65rem;font-weight:700;color:var(--text-mid);cursor:pointer;font-family:var(--font);transition:all 0.15s;}
 .copy-link-btn:hover{border-color:var(--border-bright);color:var(--ke-green);}
@@ -283,10 +283,10 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
   padding: 4px 9px; border-radius: 6px; letter-spacing: 0.04em;
 }
 .site-header .h-logo-text { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
-.site-header .h-logo-sub  { font-size: 0.55rem; font-weight: 600; letter-spacing: 0.1em; color: #9284b8; font-family: 'Archivo', sans-serif; }
+.site-header .h-logo-sub  { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: #665b8a; font-family: 'Archivo', sans-serif; }
 .site-header .h-nav { display: flex; gap: 2px; align-items: center; margin: 0 auto; }
 .site-header .h-nav a {
-  color: #9284b8; text-decoration: none;
+  color: #665b8a; text-decoration: none;
   font-size: 0.85rem; font-weight: 500;
   padding: 7px 13px; border-radius: 8px;
   transition: all 0.18s; white-space: nowrap;
@@ -433,7 +433,7 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
   box-shadow: none;
 }
 @media(max-width:767px){ .m-top-bar { display: flex; } }
-.m-top-badge { background:#6d28d9;color:#fff;font-size:0.55rem;font-weight:900;padding:3px 7px;border-radius:5px;letter-spacing:0.08em;flex-shrink:0; }
+.m-top-badge { background:#6d28d9;color:#fff;font-size:10px;font-weight:900;padding:3px 7px;border-radius:5px;letter-spacing:0.08em;flex-shrink:0; }
 .m-top-name { font-size:0.88rem;font-weight:800;color:#1a1035;letter-spacing:-0.02em; }
 .m-top-right { margin-left:auto;display:flex;align-items:center;gap:6px; }
 .m-btn-login { padding:5px 12px;border-radius:8px;border:1.5px solid #6d28d9;background:transparent;color:#6d28d9;font-size:0.62rem;font-weight:700;cursor:pointer;font-family:inherit; }
@@ -441,24 +441,24 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
 .m-bal-chip { display:flex;align-items:center;gap:5px;background:#f0edff;border:1px solid #e5e0ff;border-radius:8px;padding:5px 10px;font-size:0.65rem;font-weight:800;color:#6d28d9;cursor:pointer; }
 .m-bal-dot { width:5px;height:5px;border-radius:50%;background:#16a34a;flex-shrink:0; }
 .m-notif-btn { width:30px;height:30px;border-radius:8px;background:#f0edff;border:1px solid #e5e0ff;display:flex;align-items:center;justify-content:center;font-size:0.82rem;cursor:pointer;position:relative;flex-shrink:0; }
-.m-notif-badge { position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ce1126;color:#fff;font-size:0.42rem;font-weight:900;display:none;align-items:center;justify-content:center;border:1.5px solid #fff; }
+.m-notif-badge { position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ce1126;color:#fff;font-size:10px;font-weight:900;display:none;align-items:center;justify-content:center;border:1.5px solid #fff; }
 .m-notif-badge.show { display:flex; }
 .m-sec-nav { display:none;position:fixed;top:50px;left:0;right:0;z-index:190;background:#fff;border-bottom:2px solid #e5e0ff;overflow-x:auto;scrollbar-width:none;padding:0; justify-content:center; }
 @media(max-width:767px){ .m-sec-nav { display:flex; } }
 .m-sec-nav::-webkit-scrollbar { display:none; }
-.m-sec-item { display:flex;flex-direction:column;align-items:center;padding:7px 8px 5px;gap:2px;font-size:0.56rem;font-weight:700;color:#9284b8;white-space:nowrap;flex:1;min-width:0;border-bottom:2.5px solid transparent;margin-bottom:-2px;cursor:pointer;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;background:none;border-left:none;border-right:none;border-top:none;font-family:inherit;transition:color 0.15s;justify-content:center; }
+.m-sec-item { display:flex;flex-direction:column;align-items:center;padding:7px 8px 5px;gap:2px;font-size:10px;font-weight:700;color:#665b8a;white-space:nowrap;flex:1;min-width:0;border-bottom:2.5px solid transparent;margin-bottom:-2px;cursor:pointer;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;background:none;border-left:none;border-right:none;border-top:none;font-family:inherit;transition:color 0.15s;justify-content:center; }
 .m-sec-item .msi { font-size:0.9rem;line-height:1; }
 .m-sec-item .msi-img { display:block;width:26px;height:auto; }
 .m-sec-item.active { color:#6d28d9;border-bottom-color:#6d28d9; }
 .m-bot-nav { display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-top:1.5px solid #e5e0ff;padding:6px 4px env(safe-area-inset-bottom,10px);box-shadow:0 -4px 20px rgba(109,40,217,0.07);align-items:flex-end; }
 @media(max-width:767px){ .m-bot-nav { display:flex; } }
-.m-bot-item { flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:0.5rem;font-weight:700;color:#9284b8;text-transform:uppercase;letter-spacing:0.03em;position:relative;padding:2px 0;background:none;border:none;font-family:inherit;text-decoration:none;transition:color 0.15s; }
+.m-bot-item { flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:10px;font-weight:700;color:#665b8a;text-transform:uppercase;letter-spacing:0.03em;position:relative;padding:2px 0;background:none;border:none;font-family:inherit;text-decoration:none;transition:color 0.15s; }
 .m-bot-item.active { color:#6d28d9; }
 .m-bot-item .mbi { font-size:1.05rem;line-height:1; }
 .m-bot-active-bar { position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:22px;height:3px;background:#6d28d9;border-radius:2px; }
-.m-bot-fab { flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:0.5rem;font-weight:800;color:#6d28d9;text-transform:uppercase;letter-spacing:0.03em;background:none;border:none;font-family:inherit;position:relative; }
+.m-bot-fab { flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:10px;font-weight:800;color:#6d28d9;text-transform:uppercase;letter-spacing:0.03em;background:none;border:none;font-family:inherit;position:relative; }
 .m-fab-circle { width:46px;height:46px;border-radius:16px;background:#6d28d9;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-top:-14px;box-shadow:0 6px 20px rgba(109,40,217,0.45);transition:transform 0.15s; }
-.m-fab-badge { position:absolute;top:-5px;right:calc(50% - 28px);width:16px;height:16px;border-radius:50%;background:#ce1126;color:#fff;font-size:0.48rem;font-weight:900;display:none;align-items:center;justify-content:center;border:2px solid #fff; }
+.m-fab-badge { position:absolute;top:-5px;right:calc(50% - 28px);width:16px;height:16px;border-radius:50%;background:#ce1126;color:#fff;font-size:10px;font-weight:900;display:none;align-items:center;justify-content:center;border:2px solid #fff; }
 .m-fab-badge.show { display:flex; }
 @media(max-width:767px){
   body { padding-top:100px !important; padding-bottom:80px; }
@@ -483,9 +483,9 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
 .notif-content { flex:1;min-width:0; }
 .notif-title-txt { font-size:0.68rem;font-weight:800;color:#1a1035;margin-bottom:2px; }
 .notif-msg-txt { font-size:0.6rem;color:#7c6fa0;line-height:1.4; }
-.notif-time-txt { font-size:0.55rem;color:#b0a4cc;margin-top:3px; }
+.notif-time-txt { font-size:10px;color:#665b8a;margin-top:3px; }
 .notif-unread-dot { width:7px;height:7px;border-radius:50%;background:#6d28d9;flex-shrink:0;margin-top:6px; }
-.notif-empty { text-align:center;padding:40px 20px;font-size:0.7rem;color:#b0a4cc;font-weight:600; }
+.notif-empty { text-align:center;padding:40px 20px;font-size:0.7rem;color:#665b8a;font-weight:600; }
 /* Predict sheet */
 .predict-overlay { display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px); }
 .predict-overlay.open { display:flex;align-items:flex-end;justify-content:center; }
@@ -498,7 +498,7 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
 .predict-option:last-child { border-bottom:none;padding-bottom:20px; }
 .predict-opt-icon { width:46px;height:46px;border-radius:14px;background:#f0edff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0; }
 .predict-opt-title { font-size:0.75rem;font-weight:800;color:#1a1035;margin-bottom:3px; }
-.predict-opt-sub { font-size:0.62rem;color:#9284b8;line-height:1.4; }
+.predict-opt-sub { font-size:0.62rem;color:#665b8a;line-height:1.4; }
 /* Multi sheet */
 .multi-overlay { display:none;position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px); }
 .multi-overlay.open { display:flex;align-items:flex-end;justify-content:center; }
@@ -507,7 +507,7 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
 .multi-sheet-handle { width:36px;height:4px;background:rgba(109,40,217,0.2);border-radius:2px;margin:12px auto 0;flex-shrink:0; }
 .multi-sheet-head { padding:12px 20px;border-bottom:1px solid #f0edff;flex-shrink:0; }
 .multi-sheet-title { font-size:0.78rem;font-weight:800;color:#1a1035;margin-bottom:2px; }
-.multi-sheet-sub { font-size:0.62rem;color:#9284b8; }
+.multi-sheet-sub { font-size:0.62rem;color:#665b8a; }
 .multi-sheet-body { flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px; }
 .multi-item { background:#f8f6ff;border-radius:12px;padding:11px 12px;border:1.5px solid #e5e0ff; }
 .mi-question { font-size:0.65rem;font-weight:700;color:#1a1035;margin-bottom:8px;line-height:1.35; }
@@ -517,20 +517,20 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
 .mi-side-btn.yes.selected { background:rgba(22,163,74,0.12);border-color:#16a34a;color:#16a34a; }
 .mi-side-btn.no.selected { background:rgba(206,17,38,0.08);border-color:#ce1126;color:#ce1126; }
 .mi-stake-wrap { display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #e5e0ff;border-radius:8px;padding:5px 9px;flex:1; }
-.mi-stake-prefix { font-size:0.58rem;font-weight:700;color:#9284b8;white-space:nowrap; }
+.mi-stake-prefix { font-size:10px;font-weight:700;color:#665b8a;white-space:nowrap; }
 .mi-stake-input { flex:1;background:none;border:none;outline:none;font-size:0.78rem;font-weight:800;color:#6d28d9;font-family:monospace;min-width:0;text-align:right;-moz-appearance:textfield; }
 .mi-stake-input::-webkit-outer-spin-button,.mi-stake-input::-webkit-inner-spin-button { -webkit-appearance:none; }
-.mi-payout { font-size:0.55rem;color:#9284b8;margin-top:5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px; }
+.mi-payout { font-size:10px;color:#665b8a;margin-top:5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px; }
 .mi-remove-btn { background:none;border:none;color:#ce1126;font-size:0.8rem;cursor:pointer;flex-shrink:0;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center; }
 .multi-sheet-foot { padding:12px 16px 4px;border-top:1px solid #f0edff;flex-shrink:0; }
 .multi-totals { display:flex;flex-direction:column;gap:4px;margin-bottom:10px; }
 .multi-total-row { display:flex;justify-content:space-between;font-size:0.65rem; }
-.mtr-label { color:#9284b8;font-weight:600; }
+.mtr-label { color:#665b8a;font-weight:600; }
 .mtr-val { color:#1a1035;font-weight:800; }
 .mtr-val.green { color:#16a34a; }
 .multi-payment-info { background:#f0edff;border-radius:10px;padding:9px 12px;font-size:0.62rem;color:#6d28d9;margin-bottom:10px;line-height:1.5; }
 .btn-submit-multi { width:100%;padding:14px;border-radius:12px;border:none;background:#6d28d9;color:#fff;font-size:0.82rem;font-weight:800;cursor:pointer;font-family:inherit; }
-.btn-submit-multi:disabled { background:#ddd6ff;color:#9284b8;cursor:not-allowed; }
+.btn-submit-multi:disabled { background:#ddd6ff;color:#665b8a;cursor:not-allowed; }
 /* Account sheet */
 .account-overlay { display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px); }
 .account-overlay.open { display:flex;align-items:flex-end;justify-content:center; }
@@ -557,7 +557,7 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
 .promo-slide-bg { position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(0.5); }
 .promo-slide-overlay { position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.15) 100%); }
 .promo-slide-content { position:relative;z-index:2;flex:1; }
-.promo-slide-tag { font-size:0.54rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;display:inline-block;padding:2px 8px;border-radius:4px; }
+.promo-slide-tag { font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;display:inline-block;padding:2px 8px;border-radius:4px; }
 .promo-slide-title { font-size:0.86rem;font-weight:900;line-height:1.25;margin-bottom:5px; }
 .promo-slide-sub { font-size:0.6rem;font-weight:600;opacity:0.88;margin-bottom:9px;line-height:1.4; }
 .promo-slide-cta { display:inline-block;padding:7px 16px;border-radius:9px;font-size:0.62rem;font-weight:800;border:none;cursor:pointer;font-family:inherit; }
@@ -568,13 +568,13 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
 /* Live filter */
 .live-pill { animation:livePulse 2s infinite;background:rgba(206,17,38,0.08) !important;border-color:rgba(206,17,38,0.3) !important;color:#ce1126 !important; }
 @keyframes livePulse { 0%,100%{opacity:1}50%{opacity:0.7} }
-.live-closing-tag { display:none;align-items:center;gap:5px;font-size:0.56rem;font-weight:800;color:#ce1126;margin-bottom:4px; }
+.live-closing-tag { display:none;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#ce1126;margin-bottom:4px; }
 .live-closing-dot { width:6px;height:6px;border-radius:50%;background:#ce1126;animation:livePulse 1.5s infinite;flex-shrink:0; }
 /* Multi add button */
-.card-multi-btn { background:#f0edff;border:1.5px solid #ddd6ff;border-radius:8px;padding:4px 8px;font-size:0.58rem;font-weight:800;color:#6d28d9;cursor:pointer;font-family:inherit;transition:all 0.2s;flex-shrink:0; }
+.card-multi-btn { background:#f0edff;border:1.5px solid #ddd6ff;border-radius:8px;padding:4px 8px;font-size:10px;font-weight:800;color:#6d28d9;cursor:pointer;font-family:inherit;transition:all 0.2s;flex-shrink:0; }
 .card-multi-btn.added { background:#6d28d9;border-color:#6d28d9;color:#fff; }
 /* Bonus balance */
-.bonus-bal-chip { background:rgba(249,227,0,0.15);border:1px solid rgba(249,227,0,0.3);border-radius:6px;padding:2px 7px;font-size:0.58rem;font-weight:700;color:#92400e;margin-left:6px; }
+.bonus-bal-chip { background:rgba(249,227,0,0.15);border:1px solid rgba(249,227,0,0.3);border-radius:6px;padding:2px 7px;font-size:10px;font-weight:700;color:#92400e;margin-left:6px; }
 
 
 /* ── BULLETPROOF BOTTOM NAV ── */
@@ -657,14 +657,14 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
 
 /* How it works */
 .refer-how { margin-bottom:16px; }
-.refer-how-title { font-size:0.65rem;font-weight:700;color:#9284b8;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px; }
+.refer-how-title { font-size:0.65rem;font-weight:700;color:#665b8a;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px; }
 .refer-steps { display:flex; gap:8px; }
 .refer-step {
   flex:1;background:#f8f6ff;border-radius:12px;padding:12px 8px;
   text-align:center;
 }
 .refer-step-icon { font-size:1.2rem;margin-bottom:5px; }
-.refer-step-text { font-size:0.58rem;font-weight:700;color:#1a1035;line-height:1.4; }
+.refer-step-text { font-size:10px;font-weight:700;color:#1a1035;line-height:1.4; }
 
 /* Stats */
 .refer-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
@@ -672,10 +672,10 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
   background:#f0edff;border-radius:12px;padding:12px 8px;text-align:center;
 }
 .refer-stat-val { font-size:1.1rem;font-weight:900;color:#6d28d9;margin-bottom:2px; }
-.refer-stat-lbl { font-size:0.55rem;font-weight:700;color:#9284b8;text-transform:uppercase;letter-spacing:0.05em; }
+.refer-stat-lbl { font-size:10px;font-weight:700;color:#665b8a;text-transform:uppercase;letter-spacing:0.05em; }
 
 /* Footer note */
-.refer-note { font-size:0.58rem;color:#b0a4cc;text-align:center;line-height:1.6; }
+.refer-note { font-size:10px;color:#665b8a;text-align:center;line-height:1.6; }
 
 
 /* ── Mobile: hide ticker, keep nav stack clean ── */
@@ -685,6 +685,73 @@ td{padding:14px 16px;font-size:0.8rem;border-bottom:1px solid rgba(109,40,217,0.
   body { padding-top: 100px !important; }
 }
 
+/* ── Header that fits tablets and small laptops (same as the Questions page) ── */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .site-header { flex-wrap: wrap; height: auto; padding: 8px 20px 4px; row-gap: 2px; justify-content: space-between; }
+  .site-header .h-nav { order: 3; width: 100%; justify-content: center; margin: 0; }
+  .site-header .h-nav a { padding: 6px 8px; font-size: 0.82rem; }
+}
+@media (min-width: 1200px) and (max-width: 1365px) {
+  .site-header { padding: 0 14px; }
+  .site-header .h-logo-sub { display: none; }
+  .site-header .h-nav a { padding: 7px 5px; }
+  .site-header .h-actions { gap: 5px; }
+  .site-header .h-btn { padding: 7px 10px; }
+  .site-header .h-balance { padding: 6px 10px; }
+}
+@media (min-width: 1366px) and (max-width: 1439px) { .site-header .h-nav a { padding: 7px 10px; } }
+/* ── Creator explainer: 2x2 on tablets, one row of four on laptops ── */
+.hero-tag { display:flex; width:fit-content; margin-left:auto; margin-right:auto; }
+@media (min-width: 768px) and (max-width: 1023px) { .how-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .how-grid { grid-template-columns: repeat(4, 1fr); } }
+/* ── Phones: compact top section, swipeable steps, earnings side by side, so the form shows sooner ── */
+@media (max-width: 767px) {
+  .page-wrap { padding-top: 16px; }
+  .hero-tag { margin-bottom: 10px; font-size: 0.62rem; padding: 4px 11px; }
+  .page-title { font-size: 1.6rem; margin-bottom: 8px; }
+  .page-sub { font-size: 0.85rem; line-height: 1.5; margin-bottom: 16px; }
+  .how-grid { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+              margin: 0 -24px 16px; padding: 2px 24px 6px; scroll-padding-left: 24px; scrollbar-width: none; }
+  .how-grid::-webkit-scrollbar { display: none; }
+  .how-card { flex: 0 0 80%; max-width: 300px; scroll-snap-align: start; padding: 12px 14px 14px; }
+  .how-card::before { font-size: 3rem; top: -4px; right: 10px; }
+  .how-icon { display: inline-block; font-size: 1.1rem; margin: 0 6px 6px 0; vertical-align: middle; }
+  .how-title { display: inline-block; vertical-align: middle; margin-bottom: 6px; }
+  .how-body { font-size: 0.75rem; line-height: 1.45; }
+  .bounty-stats { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; margin-bottom: 16px; text-align: center; }
+  .b-stat-val { font-size: 1rem; }
+  .b-stat-lbl { font-size: 10px; letter-spacing: 0.04em; line-height: 1.3; }
+  /* phones: the form comes straight after the steps; your earnings sit above My Creator Markets */
+  .page-wrap { display: flex; flex-direction: column; }
+  .page-wrap > .bounty-stats { order: 1; }
+  .page-wrap > .my-markets { order: 2; }
+  /* each step card keeps its own height */
+  .how-grid { align-items: flex-start; }
+}
+/* ── Readable colours (contrast 4.5:1 or better) ── */
+.btn-submit { background: #c97d0a; } /* black text on the lighter gold reads best */
+.mi-side-btn.yes.selected { color: #107937; }
+.mtr-val.green { color: #117c38 !important; }
+.acc-bal-txt { color: #12873d; }
+.csb.wa { color: #15803d; }
+/* ── Earnings tile note, list filter, earned note, copy message ── */
+.success-panel { margin-bottom: 44px; } /* same space below as the form it replaces */
+.b-stat-note { font-size: 10px; color: var(--text-dim); margin-top: 3px; line-height: 1.3; }
+.mq-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 22px; border-bottom: 1px solid rgba(109,40,217,0.12); }
+.mq-filters[hidden] { display: none; }
+.mq-chip { flex: 0 0 auto; min-height: 34px; padding: 6px 13px; border-radius: 100px; border: 1px solid var(--border-bright);
+           background: var(--bg2); color: var(--text-mid); font-family: var(--font); font-size: 0.75rem; font-weight: 600;
+           cursor: pointer; white-space: nowrap; }
+.mq-chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.mq-chip:focus-visible, .copy-link-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.earn-note { display: block; font-family: var(--font); font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+#creatorCopyToast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 88px; z-index: 9999; margin: 0;
+                    padding: 9px 16px; background: #ede9fe; box-shadow: 0 6px 20px rgba(26,16,53,0.18); }
+@media (min-width: 768px) { #creatorCopyToast { bottom: 28px; } }
+@media (max-width: 767px) {
+  .mq-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 10px 16px; }
+  .mq-filters::-webkit-scrollbar { display: none; }
+}
 </style>
 <!-- Google Analytics GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C7QXV6BHCN"></script>
@@ -804,31 +871,30 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
 <div class="page-wrap">
 
   <!-- HERO -->
-  <div class="hero-tag"><div class="hero-dot"></div>Creator Bounty Programme · Active</div>
   <h1 class="page-title" style="text-align:center;">Create. Share. Earn.<br><em>Get Paid for Every Question.</em></h1>
-  <p class="page-sub" style="text-align:center;max-width:600px;margin-left:auto;margin-right:auto;">Got a prediction? Submit a YES/NO question. When others predict on your question, you earn <strong style="color:var(--gold)"><span id="cfgRatePctHero">0.5%</span> of the fees</strong>. Submit your question, get approved, share the link to your question and watch your royalties grow.</p>
+  <p class="page-sub" style="text-align:center;max-width:600px;margin-left:auto;margin-right:auto;">Got a prediction? Submit a YES/NO question. Once it's approved and reaches KES <span class="cfg-thr">1,000</span> in predictions, you earn <strong style="color:var(--gold)"><span class="cfg-rate" id="cfgRatePctHero">1%</span></strong> of every prediction others make on it.<br>Share it and watch your earnings grow.</p>
 
   <!-- HOW IT WORKS -->
   <div class="how-grid">
     <div class="how-card" data-n="1">
       <div class="how-icon">💡</div>
       <div class="how-title">Propose</div>
-      <div class="how-body">Submit a clear YES/NO question with a verifiable truth source (e.g., EPRA website, CBK data, KMD bulletins).</div>
+      <div class="how-body">Submit a clear YES/NO question with a public source that will confirm the answer (e.g. EPRA website, CBK data, etc).</div>
     </div>
     <div class="how-card" data-n="2">
       <div class="how-icon">✅</div>
       <div class="how-title">Get Approved</div>
-      <div class="how-body">Our team reviews within 48h. Markets must be clearly resolvable, locally relevant, and have an unambiguous truth source.</div>
+      <div class="how-body">Our team reviews within 48 hours. Questions must have a clear answer and use a trusted source. Get Rewarded when the question is approved.</div>
     </div>
     <div class="how-card" data-n="3">
       <div class="how-icon">🔗</div>
-      <div class="how-title">Share Your Link</div>
-      <div class="how-body">You receive a unique shareable link. Every trade via your link is tracked back to you for royalty attribution — for as long as the market is active.</div>
+      <div class="how-title">Share Your Question</div>
+      <div class="how-body">Once it's live, copy its link from My Creator Questions below and share it anywhere. Every prediction on it counts toward your earnings.</div>
     </div>
     <div class="how-card" data-n="4">
       <div class="how-icon">💰</div>
       <div class="how-title">Earn Royalties</div>
-      <div class="how-body"><span id="cfgRatePctHowItWorks">0.5%</span> of every trade's net amount on your market is credited to your CheckRada wallet while the market is active. Once the market resolves, royalties stop. You can withdraw your balance to M-Pesa at any time.</div>
+      <div class="how-body">From KES <span class="cfg-thr">1,000</span> in predictions, you earn <span class="cfg-rate" id="cfgRatePctHowItWorks">1%</span> of every prediction after the platform fee. Your earnings are paid into your CheckRada wallet when the question is settled, then you can withdraw.</div>
     </div>
   </div>
 
@@ -836,15 +902,16 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
   <div class="bounty-stats">
     <div>
       <div class="b-stat-val" id="bsThisMonth">KES —</div>
-      <div class="b-stat-lbl">Your Earnings This Month</div>
+      <div class="b-stat-lbl">Paid to You This Month</div>
     </div>
     <div>
       <div class="b-stat-val" id="bsLiveMarkets">—</div>
-      <div class="b-stat-lbl">Your Live Markets</div>
+      <div class="b-stat-lbl">Your Live Questions</div>
     </div>
     <div>
       <div class="b-stat-val" id="bsTotalEarned">KES —</div>
-      <div class="b-stat-lbl">Your Total Earned</div>
+      <div class="b-stat-lbl">Total Earned</div>
+      <div class="b-stat-note">Includes earnings not yet paid on live questions</div>
     </div>
   </div>
 
@@ -853,8 +920,8 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
     <div class="form-card-head">
       <div class="form-card-icon">📋</div>
       <div>
-        <div class="form-card-title">Propose Your Forecast Market</div>
-        <div class="form-card-sub">All fields are required. Proposals are reviewed within 48 hours.</div>
+        <div class="form-card-title">Propose Your Question</div>
+        <div class="form-card-sub">All fields are required. We review proposals within 48 hours.</div>
       </div>
     </div>
     <div class="form-body">
@@ -888,9 +955,9 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
           </select>
         </div>
         <div class="form-field">
-          <label class="field-label">Suggested Resolution Date</label>
+          <label class="field-label">Suggested Closing Date</label>
           <input class="field-input" id="resDate" type="date">
-          <span class="field-hint">When can this be definitively answered? Admin will confirm or adjust.</span>
+          <span class="field-hint">The day the answer will be known. Predictions close then. Our team will confirm or adjust it.</span>
         </div>
       </div>
 
@@ -898,13 +965,13 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
       <div class="form-row single">
         <div class="form-field">
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-            <label class="field-label" style="margin-bottom:0;">Truth Source (Resolution Source)</label>
+            <label class="field-label" style="margin-bottom:0;">Answer Source</label>
             <span class="char-count" id="truthCount">0 / 300</span>
           </div>
           <input class="field-input" id="truthSource" maxlength="300"
             placeholder="https://www.epra.go.ke/petroleum-prices  (official source URL or description)"
             oninput="updateTruthCount(this.value)">
-          <span class="field-hint">Link to the official website, database, or public record that will determine the outcome. No social media.</span>
+          <span class="field-hint">Link to the official website, database or public record that will confirm the answer. No social media.</span>
         </div>
       </div>
 
@@ -912,13 +979,13 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
       <div class="form-row single">
         <div class="form-field">
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-            <label class="field-label" style="margin-bottom:0;">Iko CheckRada? — Why will Kenyans care about this?</label>
+            <label class="field-label" style="margin-bottom:0;">Iko CheckRada? — Why will people care about this?</label>
             <span class="char-count" id="whyCount">0 / 5,000</span>
           </div>
           <textarea class="field-textarea" id="whyCare" maxlength="5000"
             placeholder="EPRA reviews fuel prices every 2 weeks. With inflation still high, every matatu operator and driver is watching this. It's one of the most-discussed topics on Kenyan Twitter right now..."
             oninput="updateWhyCount(this.value)"></textarea>
-          <span class="field-hint">Convince us this market will attract both YES and NO forecasters. Markets that attract both sides generate the most accurate data.</span>
+          <span class="field-hint">Tell us why people will predict both YES and NO. Questions that split opinion give the most accurate results.</span>
         </div>
       </div>
 
@@ -928,13 +995,12 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
       <div class="agreement-box">
         <input type="checkbox" class="agreement-checkbox" id="agreeCheck">
         <div class="agreement-text">
-          I agree to the <a href="#">Rada Creator Agreement</a>. By submitting, I grant Rada the exclusive right to host this market. I confirm the resolution source is publicly accessible and the question has a clear YES/NO answer. A 5% forecasting fee is applied to every position taken. Creator royalties (from 0.1% to 4% of net trade volume) are credited to your CheckRada wallet once your market exceeds KES 1,000* in total volume. Royalties are earned only while the market is active and stop when the market resolves. Wallet balances can be withdrawn to M-Pesa at any time. Amounts may be subject to withholding tax.
-          <div style="font-size:0.65rem;color:var(--text-dim);margin-top:8px;">*subject to change</div>
+          I agree to the <a href="rada-terms.html#s6" target="_blank" rel="noopener">CheckRada Creator terms</a>. By submitting, I grant CheckRada the exclusive right to host this question. I confirm the answer source is public and the question has a clear YES or NO answer. A platform fee applies to every prediction. Creator earnings (<span class="cfg-rate">1%</span> of each prediction after the fee) start once the question reaches KES <span class="cfg-thr">1,000</span> in predictions and are paid into my CheckRada wallet when the question is settled. Nothing is paid if the question is cancelled. Rates may change; the current rate is always shown on this page. Earnings may be subject to withholding tax.
         </div>
       </div>
 
       <button class="btn-submit" id="submitBtn" onclick="submitProposal()">
-        Submit Market Proposal → Start Earning
+        Submit Question for Review
       </button>
     </div>
   </div>
@@ -944,33 +1010,35 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
     <div class="success-icon">🎉</div>
     <div class="success-title">Rada Safi! Your Proposal Is In Review.</div>
     <div class="success-sub">
-      We'll review your market within 48 hours. If approved, you'll receive an SMS confirmation and your unique creator link. Start building your audience now — the more people you bring to the market, the more you earn.
+      We'll review your question within 48 hours. Check its status in My Creator Questions below. <span id="cfgRewardSuccess">Once it's approved you get KES <span class="cfg-reward">20</span> in your wallet and a Copy link button to share it.</span> The more people predict on it, the more you earn.
     </div>
-    <div class="share-link-label">Pending Review</div>
+    <div class="share-link-label">In Review</div>
     <div class="share-link-box" id="shareLink" style="cursor:default;">
-      Your unique creator link will be sent via SMS once approved.
-      <div style="font-size:0.62rem;color:var(--text-dim);margin-top:4px;">Typical review: within 48h</div>
+      Your share link will appear in My Creator Questions once approved.
+      <div style="font-size:0.62rem;color:var(--text-dim);margin-top:4px;">Typical review: within 48 hours</div>
     </div>
-    <div class="copy-toast-c" id="creatorCopyToast">✓ Link copied!</div>
-    <button class="btn-another" onclick="resetForm()">Propose Another Market</button>
+    <button class="btn-another" onclick="resetForm()">Propose Another Question</button>
   </div>
+
+  <div class="copy-toast-c" id="creatorCopyToast" role="status" aria-live="polite">✓ Link copied!</div>
 
   <!-- MY MARKETS -->
   <div class="my-markets" style="margin-top:16px;">
     <div class="section-head">
       <div>
-        <div class="section-title">My Creator Markets</div>
-        <div class="section-sub">Track earnings and status for all your proposed markets</div>
+        <div class="section-title">My Creator Questions</div>
+        <div class="section-sub">Status and earnings for every question you've proposed</div>
       </div>
     </div>
+    <div class="mq-filters" id="mqFilters" role="group" aria-label="Filter your questions" hidden></div>
     <table id="myMarketsTable">
       <thead>
         <tr>
-          <th>Market</th>
+          <th>Question</th>
           <th>Status</th>
-          <th>Volume</th>
-          <th>Earned (KES)</th>
-          <th>Creator Link</th>
+          <th>Predictions</th>
+          <th>Earned</th>
+          <th>Share</th>
         </tr>
       </thead>
       <tbody id="myMarketsBody">
@@ -1033,6 +1101,9 @@ function userFetch(path, options) {
 //   - items: unified array of {kind:approved|pending|rejected, ...}
 //     sorted newest-first across all kinds (single table, mixed states).
 var MY_CREATOR_ITEMS = [];
+// Creator settings shown on the page. Starts at the live values (15 Dec 2026) and is replaced from /api/config/public.
+var CREATOR_CFG = { threshold: 1000 };
+function fmtThr(n) { return Math.round(Number(n) || 0).toLocaleString('en-KE'); }
 
 function fmtKes(n) {
   var v = Number(n) || 0;
@@ -1076,15 +1147,14 @@ function loadMyMarkets() {
     if (body) {
       body.innerHTML =
         '<tr><td colspan="5" class="empty-row">' +
-          'Once your market is approved, it will appear here. ' +
           '<a href="rada-auth.html" style="color:var(--primary);font-weight:600;text-decoration:none;">Sign in</a> ' +
-          'to track your markets and earnings.' +
+          'to see the questions you\'ve proposed and your earnings.' +
         '</td></tr>';
     }
     return;
   }
 
-  if (body) body.innerHTML = '<tr><td colspan="5" class="empty-row">Loading your markets...</td></tr>';
+  if (body) body.innerHTML = '<tr><td colspan="5" class="empty-row">Loading your questions...</td></tr>';
 
   userFetch('/api/users/me/creator-stats')
   .then(function(r) {
@@ -1106,7 +1176,7 @@ function loadMyMarkets() {
     renderMyMarkets();
   })
   .catch(function() {
-    if (body) body.innerHTML = '<tr><td colspan="5" class="empty-row">Could not load your markets. Please refresh.</td></tr>';
+    if (body) body.innerHTML = '<tr><td colspan="5" class="empty-row">Couldn\'t load your questions. Please refresh.</td></tr>';
     var bsThis  = document.getElementById('bsThisMonth');
     var bsLive  = document.getElementById('bsLiveMarkets');
     var bsTotal = document.getElementById('bsTotalEarned');
@@ -1116,43 +1186,99 @@ function loadMyMarkets() {
   });
 }
 
+// Which filter each list item belongs to.
+function mqGroup(it) {
+  if (it.kind === 'pending')  return 'review';
+  if (it.kind === 'rejected') return 'rejected';
+  if (it.kind === 'approved') {
+    if (it.status === 'OPEN')      return 'live';
+    if (it.status === 'CLOSED')    return 'awaiting';
+    if (it.status === 'RESOLVED')  return 'settled';
+    if (it.status === 'CANCELLED') return 'cancelled';
+  }
+  return 'other';
+}
+var MQ_FILTERS = [
+  ['all', 'All'], ['live', 'Live'], ['review', 'In Review'], ['awaiting', 'Awaiting Result'],
+  ['settled', 'Settled'], ['rejected', 'Not Approved'], ['cancelled', 'Cancelled']
+];
+var MQ_FILTER = 'all';
+function setMqFilter(key) {
+  MQ_FILTER = key;
+  renderMyMarkets();
+}
+function renderMqFilters() {
+  var box = document.getElementById('mqFilters');
+  if (!box) return;
+  if (!MY_CREATOR_ITEMS.length) { box.hidden = true; box.innerHTML = ''; return; }
+  var counts = { all: MY_CREATOR_ITEMS.length };
+  MY_CREATOR_ITEMS.forEach(function(it) { var g = mqGroup(it); counts[g] = (counts[g] || 0) + 1; });
+  if (MQ_FILTER !== 'all' && !counts[MQ_FILTER]) MQ_FILTER = 'all';
+  box.innerHTML = MQ_FILTERS.filter(function(f) { return counts[f[0]]; }).map(function(f) {
+    var on = (f[0] === MQ_FILTER);
+    return '<button type="button" class="mq-chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-mq="' + f[0] + '">' +
+      f[1] + ' <span class="mq-n">(' + counts[f[0]] + ')</span></button>';
+  }).join('');
+  box.hidden = false;
+}
+function mqEarnedCell(it) {
+  var earned = Number(it.bountyEarnedKes) || 0;
+  var dim = 'font-size:0.78rem;color:var(--text-dim)';
+  if (it.status === 'OPEN' && earned === 0) {
+    var thr = Number(CREATOR_CFG.threshold) || 0;
+    if (thr > 0 && (Number(it.totalVolumeKes) || 0) < thr) {
+      return '<td data-th="Earned" style="' + dim + '">Starts at KES ' + escapeHtml(fmtThr(thr)) + '</td>';
+    }
+  }
+  if (earned > 0 && (it.status === 'OPEN' || it.status === 'CLOSED')) {
+    return '<td data-th="Earned" class="earn-val"><span>' + fmtEarned(earned) +
+      '<span class="earn-note">paid when settled</span></span></td>';
+  }
+  return '<td data-th="Earned" class="earn-val">' + fmtEarned(earned) + '</td>';
+}
 function renderMyMarkets() {
   var body = document.getElementById('myMarketsBody');
   if (!body) return;
+  renderMqFilters();
   if (!MY_CREATOR_ITEMS.length) {
-    body.innerHTML = '<tr><td colspan="5" class="empty-row">No proposals yet. Submit one above to start earning!</td></tr>';
+    body.innerHTML = '<tr><td colspan="5" class="empty-row">No questions yet. Propose one above to start earning.</td></tr>';
+    return;
+  }
+  var items = MY_CREATOR_ITEMS.filter(function(it) { return MQ_FILTER === 'all' || mqGroup(it) === MQ_FILTER; });
+  if (!items.length) {
+    body.innerHTML = '<tr><td colspan="5" class="empty-row">No questions here yet.</td></tr>';
     return;
   }
 
-  body.innerHTML = MY_CREATOR_ITEMS.map(function(it) {
+  body.innerHTML = items.map(function(it) {
     var kind = it.kind;
     var titleHtml = escapeHtml(it.title || '');
 
     if (kind === 'approved') {
       var statusLabel = (it.status === 'OPEN')      ? '<span class="status-badge status-live">● Live</span>'
-                      : (it.status === 'CLOSED')    ? '<span class="status-badge status-pending">⊙ Closed</span>'
-                      : (it.status === 'RESOLVED')  ? '<span class="status-badge status-review">✓ Resolved</span>'
+                      : (it.status === 'CLOSED')    ? '<span class="status-badge status-pending">⊙ Awaiting Result</span>'
+                      : (it.status === 'RESOLVED')  ? '<span class="status-badge status-review">✓ Settled</span>'
                       : (it.status === 'CANCELLED') ? '<span class="status-badge status-pending">✕ Cancelled</span>'
                       : '<span class="status-badge status-pending">' + escapeHtml(it.status) + '</span>';
       var action = (it.status === 'OPEN' && it.slug)
-        ? '<button class="copy-link-btn" data-slug="' + escapeHtml(it.slug) + '">Copy Link</button>'
+        ? '<button type="button" class="copy-link-btn" data-slug="' + escapeHtml(it.slug) + '">Copy link</button>'
         : '<span style="font-size:0.7rem;color:var(--text-dim)">—</span>';
       return '<tr>' +
-        '<td data-th="Market" style="max-width:240px;line-height:1.45">' + titleHtml + '</td>' +
+        '<td data-th="Question" style="max-width:240px;line-height:1.45">' + titleHtml + '</td>' +
         '<td data-th="Status">' + statusLabel + '</td>' +
-        '<td data-th="Volume" style="font-family:var(--mono);font-size:0.78rem">' + fmtVol(it.totalVolumeKes) + '</td>' +
-        '<td data-th="Earned" class="earn-val">' + fmtEarned(it.bountyEarnedKes) + '</td>' +
-        '<td data-th="Action">' + action + '</td>' +
+        '<td data-th="Predictions" style="font-family:var(--mono);font-size:0.78rem">' + fmtVol(it.totalVolumeKes) + '</td>' +
+        mqEarnedCell(it) +
+        '<td data-th="Share">' + action + '</td>' +
       '</tr>';
     }
 
     if (kind === 'pending') {
       return '<tr>' +
-        '<td data-th="Market" style="max-width:240px;line-height:1.45">' + titleHtml + '</td>' +
-        '<td data-th="Status"><span class="status-badge status-pending">◎ Pending Review</span></td>' +
-        '<td data-th="Volume" style="font-size:0.78rem;color:var(--text-dim)">—</td>' +
+        '<td data-th="Question" style="max-width:240px;line-height:1.45">' + titleHtml + '</td>' +
+        '<td data-th="Status"><span class="status-badge status-pending">◎ In Review</span></td>' +
+        '<td data-th="Predictions" style="font-size:0.78rem;color:var(--text-dim)">—</td>' +
         '<td data-th="Earned" style="font-size:0.78rem;color:var(--text-dim)">—</td>' +
-        '<td data-th="Action"><span style="font-size:0.7rem;color:var(--text-dim)">Awaiting approval</span></td>' +
+        '<td data-th="Share"><span style="font-size:0.7rem;color:var(--text-dim)">After approval</span></td>' +
       '</tr>';
     }
 
@@ -1161,11 +1287,11 @@ function renderMyMarkets() {
         ? '<div style="font-size:0.65rem;color:var(--text-dim);margin-top:4px;font-style:italic;">Reason: ' + escapeHtml(it.rejectionReason) + '</div>'
         : '';
       return '<tr>' +
-        '<td data-th="Market" style="max-width:240px;line-height:1.45">' + titleHtml + reasonHtml + '</td>' +
+        '<td data-th="Question" style="max-width:240px;line-height:1.45">' + titleHtml + reasonHtml + '</td>' +
         '<td data-th="Status"><span class="status-badge status-review" style="background:rgba(206,17,38,0.1);color:#ce1126;">✕ Not Approved</span></td>' +
-        '<td data-th="Volume" style="font-size:0.78rem;color:var(--text-dim)">—</td>' +
+        '<td data-th="Predictions" style="font-size:0.78rem;color:var(--text-dim)">—</td>' +
         '<td data-th="Earned" style="font-size:0.78rem;color:var(--text-dim)">—</td>' +
-        '<td data-th="Action"><span style="font-size:0.7rem;color:var(--text-dim)">—</span></td>' +
+        '<td data-th="Share"><span style="font-size:0.7rem;color:var(--text-dim)">—</span></td>' +
       '</tr>';
     }
 
@@ -1219,14 +1345,14 @@ function submitProposal() {
   var why    = document.getElementById('whyCare').value.trim();
   var agreed = document.getElementById('agreeCheck').checked;
 
-  if (!q || q.length < 20)       { shake('qInput');      alert('Please enter a more detailed question (min 20 chars)'); return; }
+  if (!q || q.length < 20)       { shake('qInput');      alert('Please make your question a little longer (at least 20 characters).'); return; }
   if (q.length > 120)             { shake('qInput');      alert('Question is too long. Please keep it under 120 characters.'); return; }
-  if (!cat)                       { shake('catSelect');   alert('Please select a category'); return; }
-  if (!date)                      { shake('resDate');     alert('Please set a resolution date'); return; }
-  if (!truth || truth.length < 5) { shake('truthSource'); alert('Please provide a resolution source (min 5 chars)'); return; }
-  if (truth.length > 300)         { shake('truthSource'); alert('Truth source is too long. Please keep it under 300 characters.'); return; }
-  if (why.length > 5000)          { shake('whyCare');     alert('Your "Why does this matter?" note is too long. Please keep it under 5,000 characters (currently ' + why.length.toLocaleString() + ').'); return; }
-  if (!agreed)                    { shake('agreeCheck');  alert('Please agree to the Creator Agreement'); return; }
+  if (!cat)                       { shake('catSelect');   alert('Please choose a category.'); return; }
+  if (!date)                      { shake('resDate');     alert('Please choose a closing date.'); return; }
+  if (!truth || truth.length < 5) { shake('truthSource'); alert('Please add an answer source (at least 5 characters).'); return; }
+  if (truth.length > 300)         { shake('truthSource'); alert('Your answer source is too long. Please keep it under 300 characters.'); return; }
+  if (why.length > 5000)          { shake('whyCare');     alert('Your "Why will people care" note is too long. Please keep it under 5,000 characters (currently ' + why.length.toLocaleString() + ').'); return; }
+  if (!agreed)                    { shake('agreeCheck');  alert('Please tick the box to agree to the Creator terms.'); return; }
 
   // Auth gate at submit time, not on page load. A logged-out visitor can
   // read the page and fill out the form; only when they tap Submit do we
@@ -1238,7 +1364,7 @@ function submitProposal() {
   // is consistent regardless of <script> load order.
   var __hasToken = !!(window.localStorage && localStorage.getItem('rada_user'));
   if (!__hasToken) {
-    var ok = confirm("You need a free CheckRada account to submit a market suggestion. Sign in or create one — it takes 30 seconds. Continue?");
+    var ok = confirm("You need a free CheckRada account to submit a question. Sign in or create one — it takes 30 seconds. Continue?");
     if (ok) {
       window.location.href = 'rada-auth.html?next=rada-creator.html';
     }
@@ -1268,10 +1394,19 @@ function submitProposal() {
   })
   .then(function(res) {
     btn.disabled = false;
-    btn.textContent = 'Submit Market Proposal → Start Earning';
+    btn.textContent = 'Submit Question for Review';
     if (res.ok) {
       document.getElementById('proposalForm').style.display = 'none';
       document.getElementById('successPanel').classList.add('show');
+      // bring the whole message into view, just under the fixed header (after its 0.4 s fade-in, which moves it)
+      setTimeout(function() { try {
+        var sp = document.getElementById('successPanel'), hb = 0;
+        document.querySelectorAll('.m-top-bar, .m-sec-nav, .site-header').forEach(function(h) {
+          var pos = getComputedStyle(h).position, r = h.getBoundingClientRect();
+          if ((pos === 'fixed' || pos === 'sticky') && r.height > 0 && r.bottom > hb) hb = r.bottom;
+        });
+        window.scrollTo({ top: Math.max(0, sp.getBoundingClientRect().top + window.scrollY - hb - 12), behavior: 'smooth' });
+      } catch (e) {} }, 450);
       loadMyMarkets();
     } else {
       var err = res.d && res.d.error;
@@ -1288,22 +1423,22 @@ function submitProposal() {
       // through to the raw message for anything we don't recognise.
       var humanMsg = msg;
       if (/whyCareNote.*at most/i.test(msg)) {
-        humanMsg = 'Your "Why does this matter?" note is too long. Please keep it under 5,000 characters.';
+        humanMsg = 'Your "Why will people care" note is too long. Please keep it under 5,000 characters.';
       } else if (/question.*at most/i.test(msg)) {
         humanMsg = 'Your question is too long. Please keep it under 120 characters.';
       } else if (/resolutionSource.*at most/i.test(msg)) {
-        humanMsg = 'The resolution source URL is too long. Please keep it under 300 characters.';
+        humanMsg = 'Your answer source is too long. Please keep it under 300 characters.';
       } else if (/at most.*character/i.test(msg)) {
         humanMsg = 'One of your fields is too long. Please shorten it and try again.';
       } else if (/Resolution date must be in the future/i.test(msg)) {
-        humanMsg = 'Resolution date must be in the future.';
+        humanMsg = 'The closing date must be in the future.';
       }
       alert(humanMsg);
     }
   })
   .catch(function() {
     btn.disabled = false;
-    btn.textContent = 'Submit Market Proposal → Start Earning';
+    btn.textContent = 'Submit Question for Review';
     alert('Network error. Please try again.');
   });
 }
@@ -1318,16 +1453,9 @@ function shake(id) {
 
 
 function copySlug(slug) {
-  // Build the share URL using the authenticated user's phone for attribution.
-  // If radaUser/phone is missing (rare), fall back to a no-attribution URL
-  // rather than emitting a broken literal placeholder.
+  // The question's public link. No phone number is added: earnings do not depend on the link.
   if (!slug) return;
-  var phone = (typeof radaUser !== 'undefined' && radaUser && radaUser.phone)
-    ? String(radaUser.phone).replace(/^\+/, '')
-    : null;
-  var link = phone
-    ? 'https://go.checkrada.co.ke/m/' + slug + '?c=' + encodeURIComponent(phone)
-    : 'https://go.checkrada.co.ke/m/' + slug;
+  var link = 'https://go.checkrada.co.ke/m/' + encodeURIComponent(slug);
 
   // Try modern clipboard API first; fall back to a textarea trick for older
   // browsers (uncommon on Android Chrome but free defence-in-depth).
@@ -1365,7 +1493,7 @@ function resetForm() {
   document.getElementById('successPanel').classList.remove('show');
   document.getElementById('proposalForm').style.display = '';
   document.getElementById('submitBtn').disabled = false;
-  document.getElementById('submitBtn').textContent = 'Submit Market Proposal → Start Earning';
+  document.getElementById('submitBtn').textContent = 'Submit Question for Review';
   document.getElementById('qInput').value = '';
   document.getElementById('whyCare').value = '';
   document.getElementById('agreeCheck').checked = false;
@@ -1388,6 +1516,12 @@ function resetForm() {
     var slug = btn.getAttribute('data-slug');
     if (slug) copySlug(slug);
   });
+  var fbox = document.getElementById('mqFilters');
+  if (fbox) fbox.addEventListener('click', function(e) {
+    var chip = e.target && e.target.closest && e.target.closest('.mq-chip');
+    if (!chip) return;
+    setMqFilter(chip.getAttribute('data-mq') || 'all');
+  });
 })();
 
 // ── Load public platform config and substitute dynamic copy ────────────────
@@ -1400,14 +1534,24 @@ function resetForm() {
     .then(function(cfg) {
       if (!cfg) return;
       var rate = Number(cfg.creatorRoyaltyRate);
-      if (isNaN(rate)) return;
-      var ratePct = (rate * 100).toFixed(rate < 0.01 ? 2 : 1).replace(/0+$/, '').replace(/\.$/, '') + '%';
-      var heroEl = document.getElementById('cfgRatePctHero');
-      var howEl  = document.getElementById('cfgRatePctHowItWorks');
-      if (heroEl) heroEl.textContent = ratePct;
-      if (howEl)  howEl.textContent  = ratePct;
+      if (!isNaN(rate) && rate >= 0) {
+        var ratePct = (rate * 100).toFixed(rate < 0.01 ? 2 : 1).replace(/0+$/, '').replace(/\.$/, '') + '%';
+        document.querySelectorAll('.cfg-rate').forEach(function(el) { el.textContent = ratePct; });
+      }
+      var thr = Number(cfg.creatorRoyaltyThresholdKes);
+      if (!isNaN(thr) && thr >= 0) {
+        CREATOR_CFG.threshold = thr;
+        document.querySelectorAll('.cfg-thr').forEach(function(el) { el.textContent = fmtThr(thr); });
+        if (MY_CREATOR_ITEMS.length) renderMyMarkets();
+      }
+      var reward = Number(cfg.suggestionRewardKes);
+      if (!isNaN(reward)) {
+        document.querySelectorAll('.cfg-reward').forEach(function(el) { el.textContent = fmtThr(reward); });
+        var rs = document.getElementById('cfgRewardSuccess');
+        if (rs && reward <= 0) rs.textContent = "Once it's approved you get a Copy link button to share it.";
+      }
     })
-    .catch(function() { /* leave placeholder defaults in place */ });
+    .catch(function() { /* keep the values already on the page */ });
 })();
 
 loadMyMarkets();
@@ -1519,7 +1663,7 @@ function creatorNativeShare(){ copyLink(); }
 <div class="notif-overlay" id="notifOverlay" onclick="if(event.target===this)closeNotifTray()"><div class="notif-tray"><div class="notif-tray-head"><div class="notif-tray-title">🔔 Notifications</div><button class="notif-mark-read" onclick="markAllRead()">Mark all read</button></div><div class="notif-tray-body" id="notifTrayBody"><div class="notif-empty">Loading...</div></div></div></div>
 <div class="predict-overlay" id="predictOverlay" onclick="if(event.target===this)closePredictSheet()"><div class="predict-sheet"><div class="predict-sheet-handle"></div><div class="predict-sheet-title">What would you like to do?</div><div class="predict-option" onclick="closePredictSheet();window.location.href='rada-markets.html?filter=trending'"><div class="predict-opt-icon">◈</div><div><div class="predict-opt-title">Forecast a Market</div><div class="predict-opt-sub">Pick YES or NO on any open question. Win Cash when you're right.</div></div></div><div class="predict-option" onclick="closePredictSheet();window.location.href='rada-friends.html'"><div class="predict-opt-icon">🤝</div><div><div class="predict-opt-title">Create a Private Question</div><div class="predict-opt-sub">Ask a friend privately. Stake 20–20,000.</div></div></div><div class="predict-option" id="predictMultiOpt" onclick="openMultiSheet()"><div class="predict-opt-icon">📋</div><div><div class="predict-opt-title">Submit Multi-Forecast</div><div class="predict-opt-sub" id="predictMultiSub">0 markets queued.</div></div></div></div></div>
 <div class="multi-overlay" id="multiOverlay" onclick="if(event.target===this)closeMultiSheet()"><div class="multi-sheet"><div class="multi-sheet-handle"></div><div class="multi-sheet-head"><div class="multi-sheet-title">📋 Multi-Forecast</div><div class="multi-sheet-sub">Each forecast is independent — one wrong call does not affect the rest</div></div><div class="multi-sheet-body" id="multiSheetBody"><div class="multi-empty">No forecasts queued. Tap &quot;+ Multi&quot; on any market card.</div></div><div class="multi-sheet-foot"><div class="multi-totals"><div class="multi-total-row"><span class="mtr-label">Total stake</span><span class="mtr-val" id="multiTotalStake">KES 0</span></div><div class="multi-total-row"><span class="mtr-label">Fees (5% each)</span><span class="mtr-val" id="multiTotalFee">KES 0</span></div></div><div class="multi-payment-info" id="multiPayInfo"></div><button class="btn-submit-multi" id="multiSubmitBtn" disabled onclick="submitMultiForecast()">Submit All via M-Pesa &rarr;</button></div></div></div>
-<div class="account-overlay" id="accountOverlay" onclick="if(event.target===this)closeAccountTray()"><div class="account-sheet"><div class="acc-sheet-handle"></div><div id="accLoggedOut"><div class="acc-head"><div class="acc-avatar">👤</div><div><div class="acc-name-txt">Welcome to CheckRada</div><div class="acc-bal-txt" style="color:#9284b8">Sign in to start forecasting</div></div></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-auth.html'"><span class="acc-row-icon">🔑</span><span class="acc-row-label">Log In</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-auth.html'"><span class="acc-row-icon">✨</span><span class="acc-row-label">Create Account</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-about.html'"><span class="acc-row-icon">ℹ️</span><span class="acc-row-label">About CheckRada</span><span class="acc-row-arrow">&#8250;</span></div>
+<div class="account-overlay" id="accountOverlay" onclick="if(event.target===this)closeAccountTray()"><div class="account-sheet"><div class="acc-sheet-handle"></div><div id="accLoggedOut"><div class="acc-head"><div class="acc-avatar">👤</div><div><div class="acc-name-txt">Welcome to CheckRada</div><div class="acc-bal-txt" style="color:#665b8a">Sign in to start forecasting</div></div></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-auth.html'"><span class="acc-row-icon">🔑</span><span class="acc-row-label">Log In</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-auth.html'"><span class="acc-row-icon">✨</span><span class="acc-row-label">Create Account</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-about.html'"><span class="acc-row-icon">ℹ️</span><span class="acc-row-label">About CheckRada</span><span class="acc-row-arrow">&#8250;</span></div>
 <div class="acc-row" onclick="closeAccountTray();openGetHelp()"><span class="acc-row-icon">🆘</span><span class="acc-row-label">Get Help</span><span class="acc-row-arrow">&#8250;</span></div>
 </div><div id="accLoggedIn" style="display:none"><div class="acc-head"><div class="acc-avatar">🧑🏾</div><div><div class="acc-name-txt" id="accUserName">Forecaster</div><div class="acc-bal-txt" id="accUserBal">&#9679; KES 0 available</div></div></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-portfolio.html'"><span class="acc-row-icon">◎</span><span class="acc-row-label">My Portfolio</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-portfolio.html#deposit'"><span class="acc-row-icon">📥</span><span class="acc-row-label">Deposit via M-Pesa</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();window.location.href='rada-portfolio.html#withdraw'"><span class="acc-row-icon">📤</span><span class="acc-row-label">Withdraw</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row acc-refer-row" onclick="openReferSheet()" style="display:none"><span class="acc-row-icon">🎁</span><span class="acc-row-label">Refer a Friend</span><span class="acc-row-arrow">&#8250;</span></div><div class="acc-row" onclick="closeAccountTray();openGetHelp()"><span class="acc-row-icon">🆘</span><span class="acc-row-label">Get Help</span><span class="acc-row-arrow">&#8250;</span></div>
 <div class="acc-row danger" onclick="logOut()"><span class="acc-row-icon">🚪</span><span class="acc-row-label">Log Out</span><span class="acc-row-arrow">&#8250;</span></div></div></div></div><script>function logOut(){fetch('https://api.checkrada.co.ke/api/auth/logout',{method:'POST',credentials:'include'}).finally(function(){localStorage.removeItem("rada_user");localStorage.removeItem("rada_token");closeAccountTray();window.location.href="rada-auth.html";});}</script>
@@ -1659,11 +1803,11 @@ function loadNotifications() {
       REFEREE_NOMINATED:'⚖️', PROMO:'📢', MARKET_PROBABILITY_SHIFT:'📈'
     };
     body.innerHTML = notifs.map(n => `
-      <div class="notif-item ${n.read ? '' : 'unread'}" data-notif-id="${n.id}" onclick="tapNotif(event, '${n.id}','${n.link||''}')">
+      <div class="notif-item ${n.read ? '' : 'unread'}" data-notif-id="${esc(n.id)}" onclick="tapNotif(event, '${mJsAttr(n.id)}','${mJsAttr(n.link||'')}')">
         <div class="notif-icon">${icons[n.type] || '🔔'}</div>
         <div class="notif-content">
-          <div class="notif-title-txt">${esc(n.title||'')}</div>
-          <div class="notif-msg-txt">${esc(n.message||'')}</div>
+          <div class="notif-title-txt">${rcEscEnt(n.title)}</div>
+          <div class="notif-msg-txt">${rcEscEnt(n.message)}</div>
           <div class="notif-time-txt">${timeAgo(n.createdAt)}</div>
         </div>
         ${!n.read ? '<div class="notif-unread-dot"></div>' : ''}
@@ -1674,6 +1818,7 @@ function loadNotifications() {
 }
 function tapNotif(event, id, link) {
   closeNotifTray();
+  var readP = null;
 
   // Mark this single notification as read on the backend.
   // We use event.currentTarget to find the row that was tapped — robust
@@ -1682,11 +1827,11 @@ function tapNotif(event, id, link) {
   if (id) {
     var row = (event && event.currentTarget) ||
               document.querySelector('.notif-item[data-notif-id="' + id + '"]');
-    fetch(API_BASE + '/api/users/me/notifications/' + encodeURIComponent(id) + '/read', {
+    readP = fetch(API_BASE + '/api/users/me/notifications/' + encodeURIComponent(id) + '/read', {
       method: 'PATCH',
       credentials: 'include',
       headers: {}
-    }).then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
+    }); readP.then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
       if (!d) return;
       // Update the badge from authoritative server response.
       var count = d.unreadCount || 0;
@@ -1704,8 +1849,14 @@ function tapNotif(event, id, link) {
     }).catch(function() { /* best-effort — don't block navigation */ });
   }
 
-  if (link) window.location.href = link;
+  // only links inside this site are followed: "javascript:" or another site is ignored.
+  // The page changes only after the "mark as read" call has finished (at most 1.5 s), so the next page shows the right unread count.
+  if (link && /^\/(?!\/)[\w\-.\/?=&#%]*$/.test(String(link))) {
+    var go = function () { window.location.href = link; };
+    if (readP) { Promise.race([readP.catch(function () {}), new Promise(function (r) { setTimeout(r, 1500); })]).then(go); } else go();
+  }
 }
+function mJsAttr(v) { return String(v == null ? '' : v).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\x22').replace(/</g, '\\x3c').replace(/>/g, '\\x3e').replace(/&/g, '\\x26').replace(/[\r\n\u2028\u2029]/g, ' '); }
 function markAllRead() {
   fetch(API_BASE + '/api/users/me/notifications/read', {
     method: 'PATCH',
@@ -1763,7 +1914,7 @@ function openAccountTray() {
       var bonusBal = Number(radaUser.bonusBalanceKes || 0);
       balEl.textContent = '● KES ' + realBal.toLocaleString() + ' available';
       if (bonusBal > 0) {
-        balEl.innerHTML += ' <span style="font-size:0.58rem;color:#92400e;background:rgba(249,227,0,0.15);padding:1px 6px;border-radius:4px;margin-left:4px;">+KES ' + bonusBal.toLocaleString() + ' bonus</span>';
+        balEl.innerHTML += ' <span style="font-size:10px;color:#92400e;background:rgba(249,227,0,0.15);padding:1px 6px;border-radius:4px;margin-left:4px;">+KES ' + bonusBal.toLocaleString() + ' bonus</span>';
       }
     }
     // Refer row visibility
@@ -2307,7 +2458,7 @@ function botLiveClick() {
           <div class="refer-stat-lbl">Pending</div>
         </div>
       </div>
-      <div id="referNoStats" style="display:none;text-align:center;padding:8px 0 12px;font-size:0.68rem;color:#b0a4cc;">
+      <div id="referNoStats" style="display:none;text-align:center;padding:8px 0 12px;font-size:0.68rem;color:#665b8a;">
         No referrals yet. Share your code to start earning.
       </div>
 

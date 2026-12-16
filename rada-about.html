@@ -684,8 +684,8 @@ function rcSafeBg(c) { return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.te
     <div style="display:flex;align-items:center;gap:14px;flex:1">
       <div class="creator-card-icon">💡</div>
       <div>
-        <div class="creator-card-title">Propose a Question · Earn <span id="cfgRatePctAboutTitle">0.5%</span> Per Trade</div>
-        <div class="creator-card-sub">Submit a YES/NO question. If approved and it hits <span id="cfgThresholdAbout">KES 1,000</span> in volume, you earn <span id="cfgRatePctAboutSub">0.5%</span> of every trade fee — credited to your CheckRada wallet while the market is active. Withdraw to M-Pesa anytime.</div>
+        <div class="creator-card-title">Propose a Question · Earn <span id="cfgRatePctAboutTitle">1%</span> Per Prediction</div>
+        <div class="creator-card-sub">Submit a YES/NO question. Once it's approved and reaches <span id="cfgThresholdAbout">KES 1,000</span> in predictions, you earn <span id="cfgRatePctAboutSub">1%</span> of every prediction others make on it — paid into your CheckRada wallet when the question is settled.</div>
       </div>
     </div>
     <button class="btn-creator" onclick="window.location='rada-creator.html'">Become a Creator →</button>
@@ -1659,7 +1659,7 @@ function openGetHelp() {
 
 // ── Load public platform config and substitute dynamic copy ────────────────
 //   Single fetch at page load. On failure, placeholder text remains as
-//   default (0.5% / KES 1,000) which keeps the page functional even if
+//   the live values (1% / KES 1,000 on 15 Dec 2026), which keeps the page functional even if
 //   the config endpoint is down.
 (function loadPublicConfig() {
   fetch(API_BASE + '/api/config/public', { credentials: 'omit' })
